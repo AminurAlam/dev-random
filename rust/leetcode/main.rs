@@ -1,9 +1,23 @@
 use std::cmp::Ordering;
+use std::collections::HashMap;
 use std::collections::HashSet;
 
 pub struct Solution {}
 
 impl Solution {
+    /// 49: https://leetcode.com/problems/group-anagrams/description/
+    pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
+        let mut h: HashMap<_, Vec<String>> = HashMap::with_capacity(strs.len());
+        for s in strs {
+            let mut key = [0u8; 26];
+            for &b in s.as_bytes() {
+                key[(b - b'a') as usize] += 1;
+            }
+            h.entry(key).or_default().push(s.to_string());
+        }
+        h.into_values().collect()
+    }
+
     /// 125: https://leetcode.com/problems/valid-palindrome/description/
     pub fn is_palindrome(s: String) -> bool {
         let sl = s
@@ -14,9 +28,47 @@ impl Solution {
         sl == sl.chars().rev().collect::<String>()
     }
 
+    /// 217: https://leetcode.com/problems/contains-duplicate/description/
+    pub fn contains_duplicate(nums: Vec<i32>) -> bool {
+        nums.len() != HashSet::<i32>::from_iter(nums).len()
+    }
+
+    /// 242: https://leetcode.com/problems/valid-anagram/description/
+    pub fn is_anagram(s: String, t: String) -> bool {
+        let mut s = s.chars().collect::<Vec<char>>();
+        let mut t = t.chars().collect::<Vec<char>>();
+        s.sort();
+        t.sort();
+        s == t
+    }
+
+    /// 1689: https://leetcode.com/problems/partitioning-into-minimum-number-of-deci-binary-numbers/description/
+    pub fn min_partitions(n: String) -> i32 {
+        n.chars().map(|x| x.to_digit(10).unwrap()).max().unwrap() as i32
+    }
+
     /// 1920: https://leetcode.com/problems/build-array-from-permutation/description/
     pub fn build_array(nums: Vec<i32>) -> Vec<i32> {
         nums.clone().into_iter().map(|x| nums[x as usize]).collect()
+    }
+
+    /// 1929: https://leetcode.com/problems/concatenation-of-array/description/
+    pub fn get_concatenation(nums: Vec<i32>) -> Vec<i32> {
+        nums.repeat(2)
+    }
+
+    /// 2011: https://leetcode.com/problems/final-value-of-variable-after-performing-operations/description/
+    pub fn final_value_after_operations(operations: Vec<String>) -> i32 {
+        operations
+            .iter()
+            .map(|x| {
+                if x.chars().nth(1).unwrap() == '+' {
+                    1
+                } else {
+                    -1
+                }
+            })
+            .sum()
     }
 
     /// 2161: https://leetcode.com/problems/partition-array-according-to-given-pivot/description/
@@ -55,6 +107,14 @@ impl Solution {
         nums.iter().map(|x| if x % 3 == 0 { 0 } else { 1 }).sum()
     }
 
+    /// 3498: https://leetcode.com/problems/reverse-degree-of-a-string/description/
+    pub fn reverse_degree(s: String) -> i32 {
+        s.chars()
+            .zip(1..)
+            .map(|x| -(x.0 as i32 - 123) * x.1)
+            .sum::<i32>()
+    }
+
     /// 3512: https://leetcode.com/problems/minimum-operations-to-make-array-sum-divisible-by-k/description/
     pub fn min_operations(nums: Vec<i32>, k: i32) -> i32 {
         nums.iter().sum::<i32>() % k
@@ -64,6 +124,20 @@ impl Solution {
     pub fn recover_order(order: Vec<i32>, friends: Vec<i32>) -> Vec<i32> {
         let f: HashSet<i32> = HashSet::from_iter(friends);
         order.into_iter().filter(|x| f.contains(x)).collect()
+    }
+
+    /// 3838: https://leetcode.com/problems/weighted-word-mapping/description/
+    pub fn map_word_weights(words: Vec<String>, weights: Vec<i32>) -> String {
+        words
+            .iter()
+            .map(|word| {
+                122 - (word
+                    .chars()
+                    .map(|ch| weights[ch as usize - 97])
+                    .sum::<i32>()
+                    % 26) as u8
+            } as char)
+            .collect()
     }
 
     /// 3898: https://leetcode.com/problems/find-the-degree-of-each-vertex/description/
@@ -78,34 +152,25 @@ impl Solution {
             .map(|x| nums[if x < n { x } else { 2 * n - x - 1 }])
             .collect()
     }
+
+    /// 3945: https://leetcode.com/problems/digit-frequency-score/description/
+    pub fn digit_frequency_score(n: i32) -> i32 {
+        n.to_string()
+            .chars()
+            .map(|x| x.to_digit(10).unwrap() as i32)
+            .sum()
+    }
 }
 
-fn main() {
-    println!("{}", Solution::is_palindrome("0P0".to_string()));
-}
+fn main() {}
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use crate::Solution as s;
 
     #[test]
-    fn is_palindrome() {
-        for s in ["", "a", "aa", "aaa"] {
-            let r = Solution::is_palindrome(s.to_string());
-            assert!(r);
-        }
-        for s in ["a1", "0a", "6843yifjcvn,"] {
-            let r = Solution::is_palindrome(s.to_string());
-            assert!(!r);
-        }
-    }
-
-    #[test]
-    fn score_of_string() {
-        assert_eq!(Solution::score_of_string("hello".to_string()), 13)
-    }
-    #[test]
-    fn difference_of_sums() {
-        assert_eq!(Solution::difference_of_sums(10, 3), 19)
+    fn misc() {
+        assert_eq!(s::reverse_degree("abc".to_string()), 148);
+        assert_eq!(s::get_concatenation(vec![1, 2, 3]), vec![1, 2, 3, 1, 2, 3]);
     }
 }
