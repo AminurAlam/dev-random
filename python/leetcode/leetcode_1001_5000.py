@@ -9,6 +9,11 @@ class Solution:
             out.append(nums[i + n])
         return out
 
+    def subsetXORSum(self, nums: list[int]) -> int:  # 1863
+        n = len(nums)
+        rxl = lambda i: reduce(xor, [x[1] for x in enumerate(nums) if str(bin(i))[2:].zfill(n)[x[0]] == "1"])
+        return sum([rxl(i) for i in range(1, 2**n)])
+
     def stoneGameVIII(self, stones: List[int]) -> int:  # 1872
 
         def turn(player: int, pick: int, scores: list[int], stones: list[int], depth: int) -> int:
@@ -64,6 +69,9 @@ class Solution:
     def scoreOfString(self, s: str) -> int:  # 3110
         return sum(map(lambda x: abs(ord(x[0]) - ord(x[1])), zip(s[:-1], s[1:])))
 
+    def reverseDegree(self, s: str) -> int:  # 3498
+        return sum((-ord(x[1]) + 123) * (x[0] + 1) for x in enumerate(s))
+
     def checkDivisibility(self, n: int) -> bool:  # 3622
         d = list(map(int, list(str(n))))
         d = sum(d) + math.prod(d)
@@ -111,22 +119,9 @@ class Solution:
 
 
 test(
-    Solution().mapWordWeights,
+    Solution().reverseDegree,
     [
-        (
-            ["abcd", "def", "xyz"],
-            [5, 3, 12, 14, 1, 2, 3, 2, 10, 6, 6, 9, 7, 8, 7, 10, 8, 9, 6, 9, 9, 8, 3, 7, 7, 2],
-            "rij",
-        ),
-        (
-            ["a", "b", "c"],
-            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-            "yyy",
-        ),
-        (
-            ["abcd"],
-            [7, 5, 3, 4, 3, 5, 4, 9, 4, 2, 2, 7, 10, 2, 5, 10, 6, 1, 2, 2, 4, 1, 3, 4, 4, 5],
-            "g",
-        ),
+        ("abc", 148),
+        ("zaza", 160),
     ],
 )

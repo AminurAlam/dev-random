@@ -1,6 +1,9 @@
 import math
 import re
 import sys
+from collections import Counter
+from functools import reduce
+from operator import xor, mul
 from types import GeneratorType
 from typing import List, Optional
 

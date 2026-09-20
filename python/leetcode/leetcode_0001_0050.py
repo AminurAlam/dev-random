@@ -264,6 +264,17 @@ class Solution:
             return True
         return False
 
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:  # 49
+        sm = {}
+        for s in strs:
+            cs = "".join(sorted(s))
+            if sm.get(cs, False):
+                sm[cs].append(s)
+            else:
+                sm[cs] = [s]
+
+        return [x for x in sm.values()]
+
 
 test(
     Solution().generateParenthesis,

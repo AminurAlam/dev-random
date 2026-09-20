@@ -22,6 +22,10 @@ class Solution:
         print(f"ended {low}")
         return low
 
+    def subsets(self, nums: list[int]) -> list[list[int]]:  # 78
+        n = len(nums)
+        return [[x[1] for x in enumerate(nums) if str(bin(i))[2:].zfill(n)[x[0]] == "1"] for i in range(2**n)]
+
     def deleteDuplicates(self, head: Optional[ListNode]) -> Optional[ListNode]:  # 83
         s = set()
         while head:
@@ -115,12 +119,22 @@ class Solution:
     def countBits(self, n: int) -> List[int]:  # TODO: 338
         return [(bin(i)).count("1") for i in range(n + 1)]
 
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:  # 347
+        return (
+            nums
+            if len(nums) == k
+            else [x[0] for x in sorted(Counter(nums).items(), reverse=True, key=lambda x: x[1])[:k]]
+        )
+
     def isRectangleOverlap(self, rec1: List[int], rec2: List[int]) -> bool:  # 836
         bound = lambda l1, r1, l2, r2: (r1 - l1) + (r2 - l2) > max(r1, r2) - min(l1, l2)
         return bound(*rec1[::2], *rec2[::2]) and bound(*rec1[1::2], *rec2[1::2])
 
 
 test(
-    Solution().mySqrt,
-    [],
+    Solution().subsets,
+    [
+        ([1, 2, 3], [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]),
+        ([0], [[], [0]]),
+    ],
 )
