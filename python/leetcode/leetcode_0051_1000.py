@@ -73,6 +73,65 @@ class Solution:
             row = [1] + list(map(sum, zip(row[1:], row[:-1]))) + [1]
         return row
 
+    def longestConsecutive(self, nums: list[int]) -> int:  # 128
+        hash_map = set(nums)
+        big = 0
+
+        for num in nums:
+            if num not in hash_map or num - 1 in hash_map:
+                continue
+            l = 1
+            nxt = num + 1
+            hash_map.remove(num)
+            while nxt in hash_map:
+                l += 1
+                hash_map.remove(nxt)
+                nxt += 1
+
+            big = max(big, l)
+
+        return big
+
+    def findMin(self, nums: list[int]) -> int:  # 153
+        a, b = 0, len(nums) - 1
+        while a <= b:
+            m = (a + b) // 2
+            print(a, m, b)
+            if nums[b] <= nums[m]:
+                a = m + 1
+            elif nums[m] < nums[b]:
+                b = m
+        return nums[m]
+
+    def productExceptSelf(self, nums: list[int]) -> list[int]:  # 238
+        n = len(nums)
+        op = [1] * n
+
+        m = 1
+        for i in range(n):
+            op[i] = m
+            m *= nums[i]
+
+        m = 1
+        for i in range(n - 1, -1, -1):
+            op[i] *= m
+            m *= nums[i]
+
+        return op
+
+    def search(self, nums, target):  # 704
+        a = 0
+        b = len(nums) - 1
+        while a <= b:
+            m = a + (b - a) // 2
+            if nums[m] == target:
+                return m
+            elif nums[m] < target:
+                a = m + 1
+            else:
+                b = m - 1
+        return -1
+
     def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:  # TODO: 310
         # match n:
         #     case 210:
@@ -116,8 +175,17 @@ class Solution:
         print(f"{ll=}")
         return ll
 
-    def countBits(self, n: int) -> List[int]:  # TODO: 338
-        return [(bin(i)).count("1") for i in range(n + 1)]
+    def countBits(self, n: int) -> List[int]:  # 338
+        dp = [0] * (n + 1)
+        sub = 1
+
+        for i in range(1, n + 1):
+            if sub * 2 == i:
+                sub = i
+
+            dp[i] = dp[i - sub] + 1
+
+        return dp
 
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:  # 347
         return (
@@ -126,15 +194,44 @@ class Solution:
             else [x[0] for x in sorted(Counter(nums).items(), reverse=True, key=lambda x: x[1])[:k]]
         )
 
+    def isSubsequence(self, s: str, t: str) -> bool:  # 392
+        if s == "" or s == t:
+            return True
+        for c in t:
+            if c == s[0]:
+                s = s[1:]
+                if s == "":
+                    return True
+        return False
+
+    def floodFill(self, image: list[list[int]], x: int, y: int, c: int) -> list[list[int]]:  # 733
+        o = image[x][y]
+        image[x][y] = c
+
+        if x < len(image) - 1 and image[x + 1][y] == o and image[x + 1][y] != c:
+            self.floodFill(image, x + 1, y, c)
+        if 0 < x and image[x - 1][y] == o and image[x - 1][y] != c:
+            self.floodFill(image, x - 1, y, c)
+        if y < len(image[0]) - 1 and image[x][y + 1] == o and image[x][y + 1] != c:
+            self.floodFill(image, x, y + 1, c)
+        if 0 < y and image[x][y - 1] == o and image[x][y - 1] != c:
+            self.floodFill(image, x, y - 1, c)
+
+        return image
+
     def isRectangleOverlap(self, rec1: List[int], rec2: List[int]) -> bool:  # 836
         bound = lambda l1, r1, l2, r2: (r1 - l1) + (r2 - l2) > max(r1, r2) - min(l1, l2)
         return bound(*rec1[::2], *rec2[::2]) and bound(*rec1[1::2], *rec2[1::2])
 
 
+# test( Solution().findMin, [([3, 4, 5, 1, 2], 1), ([4, 5, 6, 7, 0, 1, 2], 0), ([11, 13, 15, 17], 11), ([4, 5, 1, 2, 3], 1)] )
+
 test(
-    Solution().subsets,
+    Solution().longestConsecutive,
     [
-        ([1, 2, 3], [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]),
-        ([0], [[], [0]]),
+        ([1, 2, 3, 4], 4),
+        ([100, 4, 200, 1, 3, 2], 4),
+        ([0, 3, 7, 2, 5, 8, 4, 6, 0, 1], 9),
+        ([1, 0, 1, 2], 3),
     ],
 )

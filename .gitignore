@@ -27,6 +27,7 @@ node_modules/*
 /latex/*.synctex.gz
 /latex/code/*
 
+/python/img/uv.lock
 /python/img/assets/*
 /python/img/src/img
 

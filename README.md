@@ -22,6 +22,6 @@
   - [x] lua
   - (50%) make
   - [x] python
-  - (10%) rust
+  - (20%) rust
   - (30%) sql
   - (50%) typst
