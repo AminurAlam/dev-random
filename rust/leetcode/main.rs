@@ -9,6 +9,15 @@ pub struct Solution {}
 #[allow(clippy::needless_pass_by_value)]
 #[allow(clippy::cast_possible_truncation)]
 impl Solution {
+    /// 1: <https://leetcode.com/problems/two-sum/description/>
+    pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
+        let mut ns = HashMap::<usize, &i32>::from_iter(nums.iter().enumerate());
+        for n in nums {
+            if ns.contains_key(k)
+        }
+        vec![0, 1]
+    }
+
     /// 49: <https://leetcode.com/problems/group-anagrams/description/>
     pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
         let mut h: HashMap<_, Vec<String>> = HashMap::with_capacity(strs.len());
@@ -202,6 +211,20 @@ impl Solution {
             .sum()
     }
 
+    /// 2089: <https://leetcode.com/problems/find-target-indices-after-sorting-array/description/>
+    pub fn target_indices(nums: Vec<i32>, target: i32) -> Vec<i32> {
+        let mut pre = 0;
+        let mut eq = 0;
+        for n in nums {
+            if n == target {
+                eq += 1;
+            } else if n < target {
+                pre += 1;
+            }
+        }
+        (pre..(pre + eq)).collect()
+    }
+
     /// 2161: <https://leetcode.com/problems/partition-array-according-to-given-pivot/description/>
     pub fn pivot_array(nums: Vec<i32>, pivot: i32) -> Vec<i32> {
         let mut l = Vec::new();
@@ -238,6 +261,20 @@ impl Solution {
     /// 2894: <https://leetcode.com/problems/divisible-and-non-divisible-sums-difference/description/>
     pub fn difference_of_sums(n: i32, m: i32) -> i32 {
         (1..=n).map(|x| if x % m == 0 { -x } else { x }).sum()
+    }
+
+    /// 2913: <https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-i/description/>
+    pub fn sum_counts(nums: Vec<i32>) -> i32 {
+        let n = nums.len();
+        let mut s = 0;
+        for i in 0..n {
+            let mut ss = HashSet::<&i32>::new();
+            for uh in nums.iter().take(n).skip(i) {
+                ss.replace(uh);
+                s += ss.len().pow(2);
+            }
+        }
+        s.cast_signed() as i32
     }
 
     /// 3110: <https://leetcode.com/problems/score-of-a-string/description/>
