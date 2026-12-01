@@ -16,6 +16,7 @@
   - (40%) html
   - (15%) java
   - (25%) javascript
+  - (50%) jq
   - (05%) kotlin
   - (35%) latex
   - (05%) lisp
