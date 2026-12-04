@@ -1,21 +1,31 @@
-def count_square(data: list[str]) -> int:
+def count_square(data: list[str], spin: bool) -> int:
     n = len(data)
     count = 0
     for x in range(n - 1):
         for y in range(n - 1):
             if data[x][y] == "#":
-                s = 1
-                # check different sized squares, size=1..$
-                while x + s < n and y + s < n:
-                    if data[x + s][y + s] == "#" and data[x + s][y] == "#" and data[x][y + s] == "#":
-                        count += 1
-                    s += 1
+                # check different rotations of squares, rot=0..<n
+                for rot in range(n if spin else 1):
+                    s = 1
+                    # check different sized squares, size=1..$
+                    while x + rot + s < n and y + s < n and 0 <= y - rot:
+                        if (
+                            data[x + rot + s][y - rot + s] == "#"  # diag < n
+                            and data[x + rot][y + s] == "#"  # tr
+                            and data[x + s][y - rot] == "#"  # bl
+                        ):
+                            count += 1
+                        s += 1
     return count
 
 
 with open("03.txt") as file:
     data = file.read().split()
-    assert count_square(data) == 392
+    fixed = count_square(data, False)
+    spin = count_square(data, True)
+    print(fixed, spin)
+    assert fixed == 392
+    assert spin == 1976
 
 
 def test(func, cases: list[tuple]):
@@ -27,8 +37,18 @@ def test(func, cases: list[tuple]):
 test(
     count_square,
     [
-        (["#...#", ".....", ".....", ".....", "#...#"], 1),
-        ([".#..#", ".....", ".....", ".#..#", "....."], 1),
-        (["#####", "#####", "#####", "#####", "#####"], 30),
+        # fixed
+        (["#...#", ".....", ".....", ".....", "#...#"], False, 1),
+        ([".#..#", ".....", ".....", ".#..#", "....."], False, 1),
+        (["#####", "#####", "#####", "#####", "#####"], False, 30),
+        # # spinning
+        (["#...#", ".....", ".....", ".....", "#...#"], True, 1),
+        ([".#...", "....#", ".....", "#....", "...#."], True, 1),
+        (["..#..", ".....", "#...#", ".....", "..#.."], True, 1),
+        (["#####", "#####", "#####", "#####", "#####"], True, 50),
+        (["######", "######", "######", "######", "######", "######"], True, 105),
+        (["....#..", ".......", "#......", ".......", "......#", ".......", "..#...."], True, 1),
+        (["#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#"], True, 6),
+        (["#######", "#######", "#######", "#######", "#######", "#######", "#######"], True, 196),
     ],
 )
