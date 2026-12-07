@@ -1,3 +1,5 @@
+codebook.toml
+
 .ccls-cache
 input
 in.txt
@@ -37,4 +39,5 @@ node_modules/*
 /rust/*/Cargo.toml
 
 /typst/assets/*
+/typst/syllabus.typ
 !/typst/assets/*.mmd
