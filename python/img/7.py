@@ -15,8 +15,8 @@ for a in ax.ravel():
 
 ax[0, 0].imshow(img, cmap="gray")
 for i, kernel in enumerate([point, hor, ver], start=1):
-    response = np.abs(cv2.filter2D(img, ddepth=cv2.CV_32F, kernel=kernel))
-    _, points_mask = cv2.threshold(response, 100, 255, cv2.THRESH_BINARY)
-    ax[i % 2, i // 2].imshow(points_mask.astype(np.uint8), cmap="gray")
+    out = np.abs(cv2.filter2D(img, ddepth=cv2.CV_32F, kernel=kernel))
+    _, mask = cv2.threshold(out, 100, 255, cv2.THRESH_BINARY)
+    ax[i // 2, i % 2].imshow(mask.astype(np.uint8), cmap="gray")
 
 plt.savefig("assets/7.png")

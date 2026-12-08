@@ -5,4 +5,4 @@ t = np.fft
 f_shift = t.fftshift(t.fft2(im))
 spec = 20 * np.log(np.abs(f_shift) + 1)
 
-cv2.imwrite("assets/ft2.png", spec)
+cv2.imwrite("assets/5.png", spec)
