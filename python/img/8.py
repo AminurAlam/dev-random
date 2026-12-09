@@ -11,9 +11,5 @@ abs_gx = cv2.convertScaleAbs(gx)
 abs_gy = cv2.convertScaleAbs(gy)
 gxy = abs_gx / 2 + abs_gy / 2
 
-fig, ax = plt.subplots(2, 2, figsize=(img.shape[1] // 50, img.shape[0] // 50), tight_layout=True)
-for i, im in enumerate([img, gxy, abs_gx, abs_gy]):
-    ax[i // 2, i % 2].imshow(im, cmap="gray")
-    ax[i // 2, i % 2].axis("off")
-
-plt.savefig("assets/8.png")
+for i, im in enumerate([img, abs_gx, abs_gy, gxy]):
+    cv2.imwrite(f"assets/8.{i + 1}.png", im)

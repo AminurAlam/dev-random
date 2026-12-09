@@ -8,15 +8,8 @@ point = np.array([[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]], dtype=np.float32)
 hor = np.array([[-1, -1, -1], [2, 2, 2], [-1, -1, -1]], dtype=np.float32)
 ver = np.array([[-1, 2, -1], [-1, 2, -1], [-1, 2, -1]], dtype=np.float32)
 
-fig, ax = plt.subplots(2, 2, figsize=(img.shape[1] // 50, img.shape[0] // 50), tight_layout=True)
-
-for a in ax.ravel():
-    a.set_axis_off()
-
-ax[0, 0].imshow(img, cmap="gray")
-for i, kernel in enumerate([point, hor, ver], start=1):
+cv2.imwrite("assets/7.1.png", img)
+for i, kernel in enumerate([point, hor, ver], start=2):
     out = np.abs(cv2.filter2D(img, ddepth=cv2.CV_32F, kernel=kernel))
     _, mask = cv2.threshold(out, 100, 255, cv2.THRESH_BINARY)
-    ax[i // 2, i % 2].imshow(mask.astype(np.uint8), cmap="gray")
-
-plt.savefig("assets/7.png")
+    cv2.imwrite(f"assets/7.{i}.png", mask.astype(np.uint8))
