@@ -19,20 +19,6 @@
 
 #set align(left)
 
-// #grid(
-//   columns: 2,
-//   gutter: 0pt,
-// )
-
-#img("4.1.svg", 60%, "")
-#img("4.2.svg", 60%, "")
-#v(0.5cm)
-#rotate(img("10.png", 60%, ""))
-#v(0.5cm)
-#img("5.png", 32%, "")
-
-#pagebreak()
-
 #table(
   inset: 2pt,
   columns: 4,
@@ -75,6 +61,18 @@
 )
 
 
+#table(
+  columns: (60%, 35%),
+  column-gutter: 10pt,
+  align: center + horizon,
+  stroke: 0pt,
+  img("4.1.svg", 100%, ""), img("5.png", 100%, ""),
+  img("4.2.svg", 100%, ""), img("mia.png", 90%, ""),
+  rotate(img("10.png", 100%, "")), img("ykk.jpg", 80%, ""),
+  img("wha.png", 100%, ""),
+)
+
+
 // #pagebreak()
 
 // #set align(center + horizon)
@@ -111,6 +109,6 @@
 // #grid(
 //   columns: 2,
 //   gutter: 0pt,
-//   rotate(270deg, image("bit.svg", width: 200%)),
-//   rotate(270deg, image("plot.svg", width: 200%)),
+//   rotate(270deg, image("assets/bit.svg", width: 200%)),
+//   rotate(270deg, image("assets/plot.svg", width: 200%)),
 // )

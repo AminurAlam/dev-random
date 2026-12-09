@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 
 img = cv2.imread("assets/building.jpg", cv2.IMREAD_GRAYSCALE)
 assert img is not None
-gx = cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3)
-gy = cv2.Sobel(img, cv2.CV_64F, 0, 1, ksize=3)
+gx = cv2.Sobel(img, cv2.CV_64F, 1, 0)
+gy = cv2.Sobel(img, cv2.CV_64F, 0, 1)
 
 abs_gx = cv2.convertScaleAbs(gx)
 abs_gy = cv2.convertScaleAbs(gy)

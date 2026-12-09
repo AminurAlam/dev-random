@@ -3,9 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 im = cv2.imread("assets/hana_conv.jpg", cv2.IMREAD_GRAYSCALE)
-
-c = 255 / np.log(1 + np.max(im))
-im_log = c * np.log(im + 1)
+assert im is not None
+im_log = (255 / np.log(np.max(im) + 1)) * np.log(im + 1)
 
 cv2.imwrite("2.b.log.png", im_log)
 
