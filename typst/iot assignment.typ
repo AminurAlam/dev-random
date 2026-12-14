@@ -1,9 +1,34 @@
 #import "snippets/frontpage.typ": index, starter
 #starter([internet of things \ assignment])
-#show table: set block(breakable: false)
-// #index
 
-#align(center, [= GROUP A])
+#show table: set block(breakable: false)
+
+#let max-outline-width = 14.0cm
+#show outline.entry: it => if (repr(it.element.body).match("GROUP ") != none) {
+  v(15pt)
+  text(1.3em, strong(it))
+} else if measure(it.body()).width > max-outline-width {
+  link(
+    it.element.location(),
+    it.indented(it.prefix(), {
+      box(
+        width: max-outline-width,
+        clip: true,
+        block(width: 1000cm, it.body()),
+      )
+      box(width: 1fr, it.fill)
+      it.page()
+    }),
+  )
+} else {
+  it
+}
+
+#outline(depth: 1, title: none)
+
+#pagebreak()
+
+#align(center, heading[GROUP A])
 
 + / Internet of Things (IoT): \
     The Internet of Things is a network of physical objects embedded with sensors,
@@ -47,7 +72,7 @@
 
 #pagebreak()
 
-#align(center, [= GROUP B])
+#align(center, heading[GROUP B])
 
 #set heading(numbering: (..nums) => if nums.len() == 1 {
   "Q" + str(nums.at(0))
@@ -625,54 +650,86 @@ devices (such as turning on smart porch lights) automatically.
 = Write a short note on activity monitoring using IoT.
 #pagebreak()
 
-#align(center, [= GROUP C])
+#align(center, heading(numbering: none)[GROUP C])
 
-+ #set enum(numbering: "a)")
-  + Explain the architecture of an IoT-based smart home system with a neat diagram.
-  + Discuss any two smart home applications and explain how sensors and actuators are
-    used in them.
-+ #set enum(numbering: "a)")
-  + What is fog computing? Explain its architecture and role in IoT applications.
-  + Compare fog computing and cloud computing with respect to processing location,
-    response time and application.
-+ #set enum(numbering: "a)")
-  + Explain the concept of a smart city and describe the role of IoT in its
-    development.
-  + Discuss any two IoT-based smart city services.
-+ #set enum(numbering: "a)")
-  + What are connected vehicles? Explain how IoT enables communication, monitoring
-    and improved vehicle services.
-  + Discuss the applications and importance of IoT in connected transportation.
-+ #set enum(numbering: "a)")
-  + Define Industrial IoT (IIoT) and explain its major features.
-  + Discuss any two applications of IIoT in industrial environments.
-+ #set enum(numbering: "a)")
-  + Explain the role of IoT in smart grid systems.
-  + Describe how sensing, communication and monitoring support efficient electricity
-    management.
-+ #set enum(numbering: "a)")
-  + Discuss the applications of IoT in agriculture, such as crop/soil monitoring and
-    smart irrigation.
-  + Explain the benefits of using IoT in agricultural management.
-+ #set enum(numbering: "a)")
-  + Explain the architecture and working of an IoT-based healthcare monitoring
-    system.
-  + Discuss the benefits and practical uses of IoT in patient monitoring.
-+ #set enum(numbering: "a)")
-  + Describe the steps involved in designing an Arduino-based temperature monitoring
-    system, including sensor connections.
-  + Write an illustrative Arduino program structure to read a sensor value and
-    control an output device. Explain the main instructions.
-+ #set enum(numbering: "a)")
-  + Explain how Raspberry Pi can be used as the processing unit in an IoT system.
-  + Describe a basic implementation workflow using Raspberry Pi and Python to collect
-    sensor data.
-+ #set enum(numbering: "a)")
-  + Explain the architecture of a sensor-network-based IoT system, identifying sensor
-    nodes and the communication/networking component.
-  + Discuss the role of M2M communication in such a system.
-+ #set enum(numbering: "a)")
-  + What is activity monitoring in IoT? Explain its working with a suitable system
-    design.
-  + Discuss two practical applications of activity monitoring and the role of sensors
-    in them.
+#set heading(numbering: (..nums) => if nums.len() == 1 {
+  // "Q" + str(nums.at(0)) + if calc.odd(nums.at(0)) { " a)" } else { " b)" }
+  let n = nums.at(0)
+  "Q" + str(calc.floor((n + 13) / 2)) + if calc.odd(n) { " a)" } else { " b)" }
+} else {
+  numbering("1")
+})
+
+= Explain the architecture of an IoT-based smart home system with a neat diagram.
+#pagebreak()
+= Discuss any two smart home applications and explain how sensors and actuators are used in them.
+#pagebreak()
+
+
+= What is fog computing? Explain its architecture and role in IoT applications.
+#pagebreak()
+= Compare fog computing and cloud computing with respect to processing location, response time and application.
+#pagebreak()
+
+
+= Explain the concept of a smart city and describe the role of IoT in its development.
+#pagebreak()
+= Discuss any two IoT-based smart city services.
+#pagebreak()
+
+
+= What are connected vehicles? Explain how IoT enables communication, monitoring and improved vehicle services.
+#pagebreak()
+= Discuss the applications and importance of IoT in connected transportation.
+#pagebreak()
+
+
+= Define Industrial IoT (IIoT) and explain its major features.
+#pagebreak()
+= Discuss any two applications of IIoT in industrial environments.
+#pagebreak()
+
+
+= Explain the role of IoT in smart grid systems.
+#pagebreak()
+= Describe how sensing, communication and monitoring support efficient electricity management.
+#pagebreak()
+
+
+= Discuss the applications of IoT in agriculture, such as crop/soil monitoring and smart irrigation.
+#pagebreak()
+= Explain the benefits of using IoT in agricultural management.
+#pagebreak()
+
+
+= Explain the architecture and working of an IoT-based healthcare monitoring system.
+#pagebreak()
+= Discuss the benefits and practical uses of IoT in patient monitoring.
+#pagebreak()
+
+
+= Describe the steps involved in designing an Arduino-based temperature monitoring system, including sensor connections.
+#pagebreak()
+= Write an illustrative Arduino program structure to read a sensor value and control an output device. Explain the main instructions.
+#pagebreak()
+
+
+= Explain how Raspberry Pi can be used as the processing unit in an IoT system.
+#pagebreak()
+= Describe a basic implementation workflow using Raspberry Pi and Python to collect
+sensor data.
+#pagebreak()
+
+
+= Explain the architecture of a sensor-network-based IoT system, identifying sensor
+nodes and the communication/networking component.
+#pagebreak()
+= Discuss the role of M2M communication in such a system.
+#pagebreak()
+
+
+= What is activity monitoring in IoT? Explain its working with a suitable system
+design.
+#pagebreak()
+= Discuss two practical applications of activity monitoring and the role of sensors
+in them.
