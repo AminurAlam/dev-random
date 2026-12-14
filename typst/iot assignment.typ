@@ -6,25 +6,44 @@
 #align(center, [= GROUP A])
 
 + / Internet of Things (IoT): \
-    The Internet of Things is a network of physical objects embedded with sensors, software, and connectivity that allows them to collect and exchange data over the internet.
+    The Internet of Things is a network of physical objects embedded with sensors,
+    software, and connectivity that allows them to collect and exchange data over the
+    internet.
 + / Sensor in IoT: \
-    A sensor is a hardware device that detects changes in its physical environment (such as temperature, light, or motion) and converts those inputs into measurable electrical signals.
+    A sensor is a hardware device that detects changes in its physical environment
+    (such as temperature, light, or motion) and converts those inputs into measurable
+    electrical signals.
 + / Actuator: \
-    An actuator is a component that receives an electrical control signal and converts it into physical action or movement, such as a servo motor, solenoid valve, or smart relay switch.
+    An actuator is a component that receives an electrical control signal and
+    converts it into physical action or movement, such as a servo motor, solenoid
+    valve, or smart relay switch.
 + / Sensor network: \
-    A sensor network is a group of spatially distributed, interconnected sensors that monitor environmental or physical conditions and cooperatively transmit the collected data to a central location.
+    A sensor network is a group of spatially distributed, interconnected sensors that
+    monitor environmental or physical conditions and cooperatively transmit the
+    collected data to a central location.
 + / Machine-to-Machine (M2M) communication: \
-    Machine-to-Machine communication is the direct, automated exchange of data between two or more networked devices without human intervention.
+    Machine-to-Machine communication is the direct, automated exchange of data
+    between two or more networked devices without human intervention.
 + / Interoperability in IoT: \
-    Interoperability is the ability of diverse IoT devices, platforms, and systems from different manufacturers to seamlessly connect, communicate, and share data using common standards.
+    Interoperability is the ability of diverse IoT devices, platforms, and systems
+    from different manufacturers to seamlessly connect, communicate, and share data
+    using common standards.
 + / Function of an Arduino board: \
-    An Arduino board acts as a microcontroller that reads incoming analog or digital data from sensors and executes programmed logic to control output devices like actuators.
+    An Arduino board acts as a microcontroller that reads incoming analog or digital
+    data from sensors and executes programmed logic to control output devices like
+    actuators.
 + / Raspberry Pi: \
-    Raspberry Pi is a low-cost, credit-card-sized single-board computer capable of running a full operating system and functioning as an edge gateway or central controller in IoT applications.
+    Raspberry Pi is a low-cost, credit-card-sized single-board computer capable of
+    running a full operating system and functioning as an edge gateway or central
+    controller in IoT applications.
 + / Fog computing: \
-    Fog computing is a decentralized computing architecture that brings data storage, processing, and analytics closer to the IoT edge devices rather than relying solely on a distant central cloud.
+    Fog computing is a decentralized computing architecture that brings data storage,
+    processing, and analytics closer to the IoT edge devices rather than relying
+    solely on a distant central cloud.
 + / Application of IoT (Healthcare/Agriculture): \
-    In healthcare, wearable IoT devices continuously monitor a patient's vital signs like heart rate and blood glucose levels to alert doctors of anomalies in real time.
+    In healthcare, wearable IoT devices continuously monitor a patient's vital signs
+    like heart rate and blood glucose levels to alert doctors of anomalies in real
+    time.
 
 #pagebreak()
 
@@ -68,13 +87,23 @@ relies on five core functional stages working in a continuous, bidirectional loo
 
 #align(center, image("assets/iot ecosystem.webp", width: 70%))
 
-/ IoT Devices (Things): Physical objects such as appliances, machines, vehicles, or wearables that sense data from the environment or perform actions.
-/ Sensors and Actuators: Sensors detect environmental changes like temperature, motion, or pressure and convert them into electrical signals. Actuators work in reverse, converting electrical commands back into physical actions like turning a valve or switching a relay.
-/ Embedded Processing Units: Microcontrollers or microprocessors that process sensor data, execute control logic, and manage device operations.
-/ Connectivity Modules: Enable devices to communicate over networks using technologies such as Wi-Fi, Bluetooth, cellular networks, or LPWAN.
-/ IoT Gateways: Aggregate data from multiple devices, perform protocol translation, and securely transmit data to cloud or edge platforms.
-/ Cloud / Edge Computing: Cloud platforms provide storage and computing resources for large volumes of IoT data, while edge computing processes data closer to its source to reduce latency and network traffic.
-/ User Interface and Applications: Dashboards, mobile apps, or web interfaces that allow users to monitor data, control devices, and receive alerts.
+/ IoT Devices (Things): Physical objects such as appliances, machines, vehicles, or
+  wearables that sense data from the environment or perform actions.
+/ Sensors and Actuators: Sensors detect environmental changes like temperature,
+  motion, or pressure and convert them into electrical signals. Actuators work in
+  reverse, converting electrical commands back into physical actions like turning a
+  valve or switching a relay.
+/ Embedded Processing Units: Microcontrollers or microprocessors that process sensor
+  data, execute control logic, and manage device operations.
+/ Connectivity Modules: Enable devices to communicate over networks using
+  technologies such as Wi-Fi, Bluetooth, cellular networks, or LPWAN.
+/ IoT Gateways: Aggregate data from multiple devices, perform protocol translation,
+  and securely transmit data to cloud or edge platforms.
+/ Cloud / Edge Computing: Cloud platforms provide storage and computing resources for
+  large volumes of IoT data, while edge computing processes data closer to its source
+  to reduce latency and network traffic.
+/ User Interface and Applications: Dashboards, mobile apps, or web interfaces that
+  allow users to monitor data, control devices, and receive alerts.
 
 #pagebreak()
 
@@ -85,10 +114,10 @@ application. Together, they create a closed-loop feedback cycle that allows digi
 software to perceive real-world conditions and physically respond to them without
 human intervention.
 
-== The Role of Sensing (Input)
+== The Role of Sensing
+
 Sensing is the process of capturing data from the physical environment and
 translating it into digital signals that a processor can read and analyze.
-
 / Data Acquisition: Sensors continuously or periodically measure physical parameters
   such as temperature, humidity, light intensity, pressure, motion, gas
   concentration, or biological vitals.
@@ -98,7 +127,7 @@ translating it into digital signals that a processor can read and analyze.
 / Context Awareness: Sensing provides the raw intelligence an IoT system needs to
   understand the current state of an object or environment before making decisions.
 
-Examples of Sensing in IoT:
+== Examples of Sensing:
 
 / Smart Agriculture: Capacitive soil moisture sensors measure volumetric water
   content in the root zone, while ambient light and humidity sensors track crop
@@ -110,10 +139,10 @@ Examples of Sensing in IoT:
   smartwatches monitor blood volume changes to track heart rate and blood oxygen
   ($S p O_2$) levels.
 
-== The Role of Actuation (Output)
+== The Role of Actuation
+
 Actuation is the opposite of sensing: it converts digital control signals from a
 processor or cloud platform into physical action, movement, or environmental change.
-
 / Physical Execution: Once software analyzes sensor data and decides an action is
   required, it sends a low-power electrical command to an actuator.
 / Energy Conversion: The actuator translates that electrical command into mechanical
@@ -122,7 +151,7 @@ processor or cloud platform into physical action, movement, or environmental cha
   allowing the IoT system to correct deviations and maintain desired conditions
   automatically.
 
-Examples of Actuation in IoT:
+== Examples of Actuation:
 
 / Smart Agriculture: When soil moisture drops below a set threshold, the controller
   energizes a solenoid valve to open irrigation pipes and water the crops, closing
@@ -134,22 +163,22 @@ Examples of Actuation in IoT:
   safety controller activates a servo motor to shut off the main gas supply line and
   triggers high-intensity LED strobes and acoustic alarms.
 
-== How Sensing and Actuation Work Together
 #table(
   columns: 3,
-  [Stage], [Smart Street Lighting], [Automated Greenhouse],
-  [1. Sensing],
+  [STAGE], [SMART STREET LIGHTING], [AUTOMATED GREENHOUSE],
+
+  [Sensing],
   [Ambient light sensor (LDR) detects dusk; ultrasonic or PIR motion sensor detects
     an approaching pedestrian.],
   [Temperature and $C O_2$ sensors detect overheating and stale air inside the
     greenhouse.],
 
-  [2. Processing],
+  [Processing],
   [Embedded controller or edge gateway evaluates light threshold and motion
     trigger.],
   [Cloud or edge rules engine compares readings against optimal crop growth ranges.],
 
-  [3. Actuation],
+  [Actuation],
   [Pulse-width modulation (PWM) driver dims or brightens the LED luminaire to full
     brightness.],
   [Linear actuators open roof vents, and relays switch on exhaust fans until
@@ -167,10 +196,9 @@ isolated, point-to-point communication between specific machines, whereas IoT
 connects diverse devices to cloud-based ecosystems, analytics, and multi-application
 platforms.
 
-== Side-by-Side Comparison: IoT vs.~M2M
 #table(
-  columns: 3,
-  [Feature], [Machine-to-Machine (M2M)], [Internet of Things (IoT)],
+  columns: (18%, auto, auto),
+  [FEATURE], [MACHINE-TO-MACHINE (M2M)], [INTERNET OF THINGS (IOT)],
 
   [Core Scope],
   [Point-to-point communication between two or more dedicated machines for a single
@@ -202,7 +230,7 @@ platforms.
   [High; uses standardized protocols such as MQTT, CoAP, HTTP/REST, and LwM2M.],
 
   [Intelligence & Analytics],
-  [Basic rule-based automation and remote telemetry (e.g., triggering an alert when
+  [Basic rule-based automation and remote telemetry (eg: triggering an alert when
     stock is low).],
   [Advanced real-time stream processing, machine learning, and predictive
     analytics.],
@@ -213,15 +241,13 @@ platforms.
     industrial devices.],
 )
 
-== Key Differences
-
-/ Isolated Silos vs.~Open Ecosystems: In a traditional M2M setup, a vending machine
+/ Isolated Silos vs. Open Ecosystems: In a traditional M2M setup, a vending machine
   sends an SMS or cellular packet directly to a distributor's inventory server when
   drinks run low. That data serves only one purpose. In an IoT setup, a smart retail
   cooler streams temperature, inventory, foot-traffic, and power-usage data to a
   cloud platform, where AI optimizes delivery routes, adjusts cooling dynamically,
   and updates mobile apps simultaneously.
-/ Hardware-Centric vs.~Software-Centric: M2M emphasizes hardware-level links between
+/ Hardware-Centric vs. Software-Centric: M2M emphasizes hardware-level links between
   physical machines. IoT shifts the primary value to cloud software, APIs, and
   cross-platform data orchestration.
 / Evolutionary Relationship: M2M is widely considered a foundational subset and
@@ -239,7 +265,7 @@ together seamlessly without requiring custom integration for every pairing. It r
 on shared communication protocols, standardized data formats, and common application
 interfaces.
 
-== Why Interoperability Is Important
+== Importance
 
 / Prevents Vendor Lock-In: Organizations and consumers can mix and match
   best-in-class hardware and software from different vendors rather than buying
@@ -247,19 +273,44 @@ interfaces.
 / Enables System-Wide Automation: True automation requires cross-device coordination;
   interoperability allows a sensor from one brand to trigger an actuator or analytics
   engine built by another.
-/ Reduces Integration Costs and Complexity: Using open standards (such as MQTT,
-  Matter, Zigbee, or LwM2M) eliminates the need to write custom middleware or
-  protocol translators for every new device added to a network.
+/ Reduces Integration Costs and Complexity: Using open standards eliminates the need
+  to write custom middleware or protocol translators for every new device added to a
+  network.
 / Supports Scalability and Future-Proofing: Networks can expand gradually over time,
   allowing legacy infrastructure to communicate with newly deployed smart devices.
 / Unlocks Richer Data Analytics: Aggregating standardized telemetry across multiple
   subsystems enables holistic insights that isolated data silos cannot provide.
 
+== Example
+
+Consider a smart home containing devices from three separate manufacturers:
+
+- A smart thermostat from Brand A
+- Motorized window blinds from Brand B
+- Smart occupancy sensors and lighting from Brand C
+
+Without Interoperability: Each device uses its own proprietary protocol and separate
+mobile app. The homeowner must manually check three apps, and the devices cannot
+coordinate resulting in the air conditioner running at full power while sunlight
+streams through open blinds into an empty room.
+
+With Interoperability (eg: via the Matter or Thread standard):
+
+/ Occupancy Detection: Brand C's occupancy sensor detects that nobody is in the
+  living room and broadcasts a standardized "unoccupied" status over the local mesh
+  network.
+/ Climate & Shading Adjustment: Brand A's thermostat receives that signal, raises the
+  cooling setpoint by 3°C to save energy, and triggers Brand B's motorized blinds to
+  close against afternoon heat.
+/ Unified Control: All three devices appear in a single smartphone dashboard,
+  allowing unified scheduling, voice control, and whole-home energy tracking without
+  custom hubs or coding.
+
 == Layers of IoT Interoperability
 
 #table(
   columns: (17%, auto, auto),
-  [Layer], [What It Standardizes], [Common Examples],
+  [LAYER], [STANDARDIZATION TARGET], [COMMON EXAMPLES],
 
   [Technical (Connectivity)],
   [Physical radios, network links, and transport protocols so devices can transmit
@@ -273,7 +324,7 @@ interfaces.
 
   [Semantic (Meaning)],
   [Shared data models and vocabularies so devices interpret the meaning of values
-    identically (e.g., knowing `"temp": 22` means 22°C).],
+    identically (eg: knowing `"temp": 22` means 22°C).],
   [W3C Web of Things (WoT), IPSO Smart Objects, Matter clusters],
 
   [Organizational (Platform)],
@@ -282,75 +333,53 @@ interfaces.
   [OAuth 2.0, RESTful APIs, cloud-to-cloud connectors],
 )
 
-== Suitable Example: A Smart Home Energy & Comfort System
-
-Consider a smart home containing devices from three separate manufacturers:
-
-- A smart thermostat from Brand A
-- Motorized window blinds from Brand B
-- Smart occupancy sensors and lighting from Brand C
-
-Without Interoperability: Each device uses its own proprietary protocol and separate
-mobile app. The homeowner must manually check three apps, and the devices cannot
-coordinate resulting in the air conditioner running at full power while sunlight
-streams through open blinds into an empty room.
-
-With Interoperability (e.g., via the Matter or Thread standard):
-
-/ Occupancy Detection: Brand C's occupancy sensor detects that nobody is in the
-  living room and broadcasts a standardized "unoccupied" status over the local mesh
-  network.
-/ Climate & Shading Adjustment: Brand A's thermostat receives that signal, raises the
-  cooling setpoint by 3°C to save energy, and triggers Brand B's motorized blinds to
-  close against afternoon heat.
-/ Unified Control: All three devices appear in a single smartphone dashboard,
-  allowing unified scheduling, voice control, and whole-home energy tracking without
-  custom hubs or coding.
-
 #pagebreak()
 
 = Explain the basic steps for connecting a sensor and an actuator to an Arduino board.
 
-Connecting a sensor and an actuator to an Arduino board follows a standard
-hardware-and-software workflow that forms a closed-loop control circuit. Below are
-the basic steps using a common example: a temperature sensor (TMP36 or DHT11)
-controlling a DC fan or LED via a relay or PWM pin.
-
 == Hardware Wiring & Setup
 
-/ 1. Disconnect Power Before Wiring: Prevents short circuits and board damage. Unplug
-  the USB cable and any external battery or barrel-jack power supply from the Arduino
-  board before inserting wires or components.
-/ 2. Establish Common Power and Ground Rails: Connect the Arduino's 5V (or 3.3V,
-  depending on component ratings) and GND pins to the positive (`+`) and negative
-  (`-`) power rails of a breadboard so both the sensor and actuator share a common
-  ground reference.
-/ 3. Wire the Sensor (Input): Connect the sensor's `VCC` and `GND` pins to the
-  breadboard power rails, then connect its signal output pin to an Analog Input pin
-  (such as `A0` for analog voltage sensors) or a Digital I/O pin (such as `D2` for
-  digital sensors).
-/ 4. Wire the Actuator with Driver Protection (Output): High-current actuators
-  require an external supply and driver. For a low-power indicator like an LED,
-  connect a Digital Output pin (such as `D9`) through a 220 $O m e g a$
-  current-limiting resistor to the anode, and connect the cathode to `GND`. For
-  motors, solenoids, or relays, connect the digital pin to a transistor, MOSFET, or
-  relay module that switches an external power supply rather than drawing heavy
-  current directly from the Arduino pin.
++ / Disconnect Power Before Wiring: Prevents short circuits and board damage. Unplug
+    the USB cable and any external battery or barrel-jack power supply from the
+    Arduino board before inserting wires or components.
++ / Establish Common Power and Ground Rails: Connect the Arduino's 5V (or 3.3V,
+    depending on component ratings) and GND pins to the positive (`+`) and negative
+    (`-`) power rails of a breadboard so both the sensor and actuator share a common
+    ground reference.
++ / Wire the Sensor (Input): Connect the sensor's `VCC` and `GND` pins to the
+    breadboard power rails, then connect its signal output pin to an Analog Input pin
+    (such as `A0` for analog voltage sensors) or a Digital I/O pin (such as `D2` for
+    digital sensors).
++ / Wire the Actuator with Driver Protection (Output): High-current actuators require
+    an external supply and driver. For a low-power indicator like an LED, connect a
+    Digital Output pin (such as `D9`) through a 220 $Omega$ current-limiting resistor
+    to the anode, and connect the cathode to `GND`. For motors, solenoids, or relays,
+    connect the digital pin to a transistor, MOSFET, or relay module that switches an
+    external power supply rather than drawing heavy current directly from the Arduino
+    pin.
 
 == Programming & Testing
 
-/ 5. Write the Setup Logic (`void setup()`): Open the Arduino IDE and configure the pin directions and serial debugging:
-  - Set the sensor pin as `INPUT` (optional for analog pins, required for digital pins).
-  - Set the actuator pin as `OUTPUT` using `pinMode(actuatorPin, OUTPUT)`.
-  - Initialize `Serial.begin(9600)` to monitor live sensor readings on your computer.
-/ 6. Read, Evaluate, and Actuate (`void loop()`): Write the continuous control loop:
-  / Sense: Read the sensor value via `analogRead(sensorPin)` or `digitalRead(sensorPin)` and convert raw units into meaningful measurements (such as degrees Celsius).
-  / Decide: Compare the measurement against a threshold using an `if / else` statement.
-  / Actuate: Trigger the actuator using `digitalWrite(actuatorPin, HIGH)` for on/off switching or `analogWrite(actuatorPin, value)` for variable speed/brightness control.
-/ 7. Upload, Calibrate, and Verify: Reconnect the USB cable, select the correct board
-  and COM port in the Arduino IDE, and click Upload. Open the Serial Monitor to
-  verify that sensor readings update accurately and trigger the actuator reliably
-  when you apply heat, light, or motion to the sensor.
++ / Write the Setup Logic (`void setup()`): Open the Arduino IDE and configure the
+    pin directions and serial debugging:
+    - Set the sensor pin as `INPUT` (optional for analog pins, required for digital
+      pins).
+    - Set the actuator pin as `OUTPUT` using `pinMode(actuatorPin, OUTPUT)`.
+    - Initialize `Serial.begin(9600)` to monitor live sensor readings on your
+      computer.
++ / Read, Evaluate, and Actuate (`void loop()`): Write the continuous control loop:
+    / Sense: Read the sensor value via `analogRead(sensorPin)` or
+      `digitalRead(sensorPin)` and convert raw units into meaningful measurements
+      (such as degrees Celsius).
+    / Decide: Compare the measurement against a threshold using an `if / else`
+      statement.
+    / Actuate: Trigger the actuator using `digitalWrite(actuatorPin, HIGH)` for
+      on/off switching or `analogWrite(actuatorPin, value)` for variable
+      speed/brightness control.
++ / Upload, Calibrate, and Verify: Reconnect the USB cable, select the correct board
+    and COM port in the Arduino IDE, and click Upload. Open the Serial Monitor to
+    verify that sensor readings update accurately and trigger the actuator reliably
+    when you apply heat, light, or motion to the sensor.
 
 #pagebreak()
 
@@ -361,16 +390,36 @@ efficiently over networks. Different protocols operate at different layers: some
 manage data delivery, others handle addressing and routing, while application-layer
 protocols define how devices and applications exchange information.
 
-1. Application Layer Protocols
-  / MQTT (Message Queuing Telemetry Transport): A lightweight, low-overhead protocol using a publish/subscribe model. Devices send data to a broker, which distributes it to subscribers, making it ideal for remote or low-power IoT devices.
-  / CoAP (Constrained Application Protocol): A simple, web-like protocol designed for constrained devices. It uses request/response messaging and can work over UDP, reducing bandwidth usage and enabling efficient communication for small sensors and actuators.
-  / HTTP (Hypertext Transfer Protocol): A widely used protocol for web communication. In IoT, it connects devices to web servers or cloud platforms, allowing easy integration with web-based applications and dashboards.
-2. Transport Layer Protocols
-  / TCP (Transmission Control Protocol): Provides reliable, ordered data delivery using error detection, acknowledgements, and retransmission. It is suitable for applications that require dependable data transfer.
-  / UDP (User Datagram Protocol): A connectionless transport protocol with low overhead. It does not guarantee data delivery or ordering, making it suitable for applications where low latency is important.
-3. Network Support Protocols
-  / IPv6: Provides a significantly larger address space than IPv4, allowing a large number of IoT devices to receive unique IP addresses. It also supports features such as stateless address autoconfiguration.
-  / 6LoWPAN (IPv6 over Low-Power Wireless Personal Area Networks): Allows small, low-power devices to use IPv6 by compressing headers and enabling communication over constrained wireless networks, such as sensor networks.
+== Application Layer Protocols
+
+/ MQTT (Message Queuing Telemetry Transport): A lightweight, low-overhead protocol
+  using a publish/subscribe model. Devices send data to a broker, which distributes
+  it to subscribers, making it ideal for remote or low-power IoT devices.
+/ CoAP (Constrained Application Protocol): A simple, web-like protocol designed for
+  constrained devices. It uses request/response messaging and can work over UDP,
+  reducing bandwidth usage and enabling efficient communication for small sensors and
+  actuators.
+/ HTTP (Hypertext Transfer Protocol): A widely used protocol for web communication.
+  In IoT, it connects devices to web servers or cloud platforms, allowing easy
+  integration with web-based applications and dashboards.
+
+== Transport Layer Protocols
+
+/ TCP (Transmission Control Protocol): Provides reliable, ordered data delivery using
+  error detection, acknowledgements, and retransmission. It is suitable for
+  applications that require dependable data transfer.
+/ UDP (User Datagram Protocol): A connectionless transport protocol with low
+  overhead. It does not guarantee data delivery or ordering, making it suitable for
+  applications where low latency is important.
+
+== Network Support Protocols
+
+/ IPv6: Provides a significantly larger address space than IPv4, allowing a large
+  number of IoT devices to receive unique IP addresses. It also supports features
+  such as stateless address autoconfiguration.
+/ 6LoWPAN (IPv6 over Low-Power Wireless Personal Area Networks): Allows small,
+  low-power devices to use IPv6 by compressing headers and enabling communication
+  over constrained wireless networks, such as sensor networks.
 
 #pagebreak()
 
@@ -387,12 +436,12 @@ full Linux operating system. Unlike simple microcontrollers (such as Arduino), i
 combines general-purpose computing power with direct hardware interfacing, making it
 a versatile bridge between physical sensors and cloud platforms.
 
-== Key Features of Raspberry Pi
+== Key Features:
 
 / System-on-Chip (SoC) & Memory: Powered by multi-core ARM processors (up to
   quad-core Cortex-A76 on models like Raspberry Pi 5) paired with 1 GB to 8+ GB of
-  LPDDR4/LPDDR4X RAM, enabling multitasking, local databases, and lightweight machine
-  learning inference.
+  DDR4 RAM, enabling multitasking, local databases, and lightweight machine learning
+  inference.
 / 40-Pin GPIO Header: A dedicated General-Purpose Input/Output pin array that
   supports digital I/O, PWM, and standard hardware communication buses:
 / I2C & SPI: For high-speed communication with digital sensors, displays, and
@@ -409,7 +458,7 @@ a versatile bridge between physical sensors and cloud platforms.
   supporting high-level languages like Python, C++, and Node.js, along with Docker
   containers and standard networking stacks.
 
-== Role in Implementing an IoT Solution
+== Role:
 
 In an IoT architecture, a Raspberry Pi typically operates at the Edge / Gateway Layer
 rather than acting as a battery-powered remote sensor node (since it draws
@@ -420,25 +469,22 @@ significantly more power (typically 2.5 W to 12 W) than microcontrollers).
   [Architectural Role], [Function in an IoT Deployment],
 
   [IoT Edge Gateway],
-  [Aggregates data from low-power sensor nodes over BLE, Zigbee, or LoRa (via add-on
-    HATs), translates lightweight protocols (CoAP/Zigbee) into standard IP traffic
-    (MQTT/HTTPS), and routes it to cloud platforms like AWS IoT or Azure IoT.],
+  [Aggregates data from low-power sensor nodes over BLE, Zigbee, or LoRa, translates
+    lightweight protocols into standard IP traffic, and routes it to cloud
+    platforms.],
 
   [Edge Computing & Local Analytics],
   [Processes, filters, and compresses raw telemetry locally before cloud transmission
-    reducing bandwidth costs and latency. It can also run lightweight AI models
-    (e.g., TensorFlow Lite) for real-time anomaly detection or camera-based object
-    recognition.],
+    reducing bandwidth costs and latency. It can also run lightweight AI models for
+    real-time anomaly detection or camera-based object recognition.],
 
   [Local Control & Automation Hub],
-  [Executes time-critical closed-loop logic on-site (such as triggering relays,
-    valves, or alarms via GPIO) so the system continues operating safely even if
-    internet connectivity drops.],
+  [Executes time-critical closed-loop logic on-site so the system continues operating
+    safely even if internet connectivity drops.],
 
   [Local Server & Visualization],
-  [Hosts local dashboards (e.g., Node-RED, Grafana), time-series databases
-    (InfluxDB), and an on-premise MQTT broker (Mosquitto) for self-contained smart
-    home or industrial setups.],
+  [Hosts local dashboards, time-series databases (InfluxDB), and an on-premise MQTT
+    broker (Mosquitto) for self-contained smart home or industrial setups.],
 
   [Rapid Prototyping Platform],
   [Allows developers to build, test, and remotely debug full-stack IoT
@@ -455,13 +501,13 @@ and heavy processing in remote data centers, whereas fog computing extends cloud
 capabilities down to the local network edge running on routers, gateways, and local
 servers physically close to the sensors.
 
-While cloud computing handles long-term analytics and global orchestration, fog
-computing acts as an intermediate layer that processes time-sensitive data locally
-before sending summarized insights upward.
+While cloud computing handles long-term analytics and management, fog computing acts
+as an intermediate layer that processes time-sensitive data locally before sending
+the data to the cloud.
 
 #table(
   columns: (15%, auto, auto),
-  [Dimension], [Cloud Computing], [Fog Computing],
+  [DIMENSION], [CLOUD COMPUTING], [FOG COMPUTING],
   [Architecture & Location],
   [Centralized in large, remote data centers accessed over the wide-area internet.],
   [Decentralized and distributed across local gateways, routers, and edge servers
@@ -493,8 +539,8 @@ before sending summarized insights upward.
   [Geographic & Context Awareness],
   [Global view across all deployments, but less aware of immediate physical
     environment conditions.],
-  [High local awareness (e.g., exact factory floor zone, local traffic intersection,
-    or micro-grid state).],
+  [High local awareness (eg: exact factory floor zone, local traffic intersection, or
+    micro-grid state).],
 
   [Security & Privacy],
   [Relies on centralized security controls, though transmitting raw sensitive data
@@ -504,64 +550,82 @@ before sending summarized insights upward.
 )
 
 == How They Work Together in IoT
-Modern IoT systems rarely treat cloud and fog as mutually exclusive; instead, they
-divide responsibilities across both tiers:
 
-/ Fog Layer (Fast Loop): Handles real-time tasks such as stopping a robotic arm when
-  a sensor detects an obstruction, translating wireless protocols (e.g., Zigbee to
-  MQTT), and averaging thousands of temperature readings per minute into a single
-  summary packet.
-/ Cloud Layer (Slow Loop): Receives the aggregated summaries from multiple fog nodes
-  to perform historical trend analysis, train machine learning models across global
-  fleets, and push updated firmware or inference rules back down to the fog gateways.
+Modern IoT systems rarely treat cloud and fog as mutually exclusive, instead, they
+divide responsibilities across both tiers:
+/ Fog: Handles real-time tasks such as stopping a robotic arm when a sensor detects
+  an obstruction, translating wireless protocols (eg: Zigbee to MQTT), and averaging
+  thousands of temperature readings per minute into a single summary packet.
+/ Cloud: Receives the aggregated summaries from multiple fog nodes to perform
+  historical trend analysis, train machine learning models across global fleets, and
+  push updated firmware or inference rules back down to the fog gateways.
 
 #pagebreak()
 
 = Explain any two applications of IoT in smart cities or smart homes.
 
-The Internet of Things (IoT) connects physical infrastructure and everyday devices to
-software platforms so they can monitor conditions and act automatically. Two
-prominent real-world applications (one in smart cities and one in smart homes)
-illustrate how this works in practice:
+Two widespread examples of how the Internet of Things (IoT) is deployed in modern
+smart cities are:
 
-== Smart Traffic Management (Smart Cities)
-Traditional traffic lights operate on fixed timers regardless of actual road
-conditions, leading to unnecessary idling and congestion. IoT-enabled traffic systems
-replace static schedules with real-time, adaptive control.
+== Intelligent Street Lighting
 
-/ How It Works: Inductive loop detectors embedded in asphalt, roadside
-  radar/ultrasonic sensors, and AI-enabled traffic cameras continuously measure
-  vehicle density, speed, and queue lengths at intersections. Edge controllers
-  process this telemetry locally and adjust green-light durations dynamically, while
-  also communicating with connected emergency vehicles to clear corridors
-  automatically.
-/ Key Benefits: Reduces average commuter wait times and fuel consumption, lowers
-  urban carbon emissions, and feeds live congestion data into navigation apps to
-  reroute drivers away from bottlenecks.
+Traditional municipal streetlights run on fixed timers, wasting significant
+electricity when streets are empty during late-night hours. IoT-connected lighting
+networks turn passive lampposts into responsive, remotely managed nodes.
 
-== Automated Energy & Climate Control (Smart Homes)
-Heating, ventilation, air conditioning (HVAC), and lighting account for the majority
-of residential electricity consumption. Smart home IoT platforms automate these
-systems based on occupancy, weather, and user habits.
+Individual LED streetlamps are fitted with ambient light sensors, passive infrared
+(PIR) or radar motion detectors, and low-power wireless modules (such as LoRaWAN or
+NB-IoT). When a street is empty, the lights dim automatically to a baseline level;
+when a pedestrian, cyclist, or vehicle approaches, the sensors trigger the
+surrounding lamps to brighten smoothly ahead of their path.
 
-/ How It Works: Smart thermostats, passive infrared (PIR) occupancy sensors, ambient
-  light sensors, and smart plugs connect to a central home hub or cloud service over
-  Wi-Fi, Zigbee, or Thread. When motion sensors detect that a room is empty (or when
-  geofencing sees that residents have left the house) the system automatically dims
-  or turns off lights and shifts the thermostat into an energy-saving setback mode,
-  pre-conditioning the home shortly before residents return.
-/ Key Benefits: Cuts household utility bills without sacrificing comfort, provides
-  remote monitoring and scheduling via smartphone apps, and integrates with smart
-  utility meters to shift heavy appliance loads (like EV chargers or water heaters)
-  to off-peak tariff hours.
+Cities typically cut street-lighting electricity consumption by roughly 30% to 70%
+while receiving instant automated alerts whenever a bulb or driver fails, eliminating
+the need for manual nighttime inspection patrols.
+
+== Smart Waste Management
+
+Conventional garbage collection relies on fixed weekly routes, meaning trucks
+frequently stop at half-empty bins while overflowing bins in busy areas go
+uncollected until the next scheduled run.
+
+Ultrasonic fill-level sensors and temperature sensors (for fire detection) are
+mounted inside public trash cans and commercial dumpsters. These battery-powered
+nodes transmit fill-percentage data over long-range, low-power networks to a central
+cloud platform. Route-optimization software then dynamically generates daily pickup
+schedules for sanitation crews, skipping empty containers and prioritizing full ones.
+
+Municipalities reduce collection truck fuel consumption (often by around 20% in
+LoRaWAN deployments) lower vehicle wear and urban traffic congestion, and keep public
+streets cleaner by preventing bin overflows.
+
+Two common examples of the Internet of Things (IoT) in smart homes are smart
+thermostats and smart security systems:
+
+== Smart Thermostats (eg: Google Nest, Ecobee)
+
+Connected to home Wi-Fi, these devices use built-in occupancy sensors, temperature
+probes, and geofencing to learn household routines.
+
+They automatically adjust heating and cooling when the house is empty and let
+homeowners control temperatures remotely via a smartphone app, typically lowering
+energy usage and utility bills.
+
+== Smart Security Cameras & Video Doorbells (eg: Ring, Arlo)
+
+Equipped with motion sensors, microphones, and cameras, these devices connect to the
+internet and cloud storage to monitor entryways and interiors in real time.
+
+When motion is detected, they send instant push notifications to a homeowner's phone,
+allow two-way audio communication with visitors, and can trigger other connected
+devices (such as turning on smart porch lights) automatically.
 
 #pagebreak()
 
 = Write a short note on activity monitoring using IoT.
+#pagebreak()
 
 #align(center, [= GROUP C])
-
-Answer any four questions. Each question carries 10 marks.
 
 + #set enum(numbering: "a)")
   + Explain the architecture of an IoT-based smart home system with a neat diagram.
