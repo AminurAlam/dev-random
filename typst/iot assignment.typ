@@ -3,23 +3,9 @@
 
 #show table: set block(breakable: false)
 
-#let max-outline-width = 14.0cm
 #show outline.entry: it => if (repr(it.element.body).match("[GROUP ") != none) {
   v(15pt)
   text(1.4em, strong(it))
-} else if measure(it.body()).width > max-outline-width {
-  link(
-    it.element.location(),
-    it.indented(it.prefix(), {
-      box(
-        width: max-outline-width,
-        clip: true,
-        block(width: 1000cm, it.body()),
-      )
-      box(width: 1fr, it.fill)
-      it.page()
-    }),
-  )
 } else {
   it
 }
@@ -92,27 +78,6 @@ An Internet of Things (IoT) system transforms physical environments into digital
 streams and converts digital decisions back into physical actions. While deployments
 vary across consumer, commercial, and industrial domains, a standard IoT architecture
 relies on five core functional stages working in a continuous, bidirectional loop.
-
-// == Layers and Functions
-
-// #align(center, image("assets/iot architecture.webp", width: 50%))
-
-// 1. Perception (Sensing) Layer
-//    - Collects real-world data such as temperature, humidity, motion, light, or pressure using sensors.
-//    - Uses actuators to perform physical actions like switching devices on/off or adjusting system parameters.
-//    - Identifies and tracks physical objects using technologies such as RFID and NFC.
-// 2. Transport / Network Layer
-//    - Transfers sensed data from IoT devices to gateways, edge nodes, or cloud platforms.
-//    - Maintains reliable communication using wired and wireless technologies like Wi-Fi, Bluetooth, Zigbee, and cellular networks.
-//    - Supports communication protocols to ensure efficient and secure data exchange between devices and systems.
-// 3. Processing / Middleware Layer
-//    - Filters, analyzes, and stores incoming data for further use and decision-making.
-//    - Manages connected devices, handles interoperability, and supports scalability across large IoT deployments.
-//    - Ensures data integrity, authentication, and secure access to IoT services.
-// 4. Application Layer
-//    - Provides dashboards, mobile apps, or web interfaces for monitoring and controlling IoT systems.
-//    - Presents processed data in a meaningful form to support analysis and decision-making.
-//    - Delivers domain-specific solutions such as smart homes, healthcare monitoring, industrial automation, and smart cities.
 
 == Components of IoT
 
@@ -193,28 +158,6 @@ processor or cloud platform into physical action, movement, or environmental cha
 / Industrial Safety Systems: When a gas sensor detects a methane leak, an automated
   safety controller activates a servo motor to shut off the main gas supply line and
   triggers high-intensity LED strobes and acoustic alarms.
-
-#table(
-  columns: 3,
-  [STAGE], [SMART STREET LIGHTING], [AUTOMATED GREENHOUSE],
-
-  [Sensing],
-  [Ambient light sensor (LDR) detects dusk; ultrasonic or PIR motion sensor detects
-    an approaching pedestrian.],
-  [Temperature and $C O_2$ sensors detect overheating and stale air inside the
-    greenhouse.],
-
-  [Processing],
-  [Embedded controller or edge gateway evaluates light threshold and motion
-    trigger.],
-  [Cloud or edge rules engine compares readings against optimal crop growth ranges.],
-
-  [Actuation],
-  [Pulse-width modulation (PWM) driver dims or brightens the LED luminaire to full
-    brightness.],
-  [Linear actuators open roof vents, and relays switch on exhaust fans until
-    temperature normalizes.],
-)
 
 #pagebreak()
 
@@ -315,7 +258,6 @@ interfaces.
 == Example
 
 Consider a smart home containing devices from three separate manufacturers:
-
 - A smart thermostat from Brand A
 - Motorized window blinds from Brand B
 - Smart occupancy sensors and lighting from Brand C
@@ -326,7 +268,6 @@ coordinate resulting in the air conditioner running at full power while sunlight
 streams through open blinds into an empty room.
 
 With Interoperability (eg: via the Matter or Thread standard):
-
 / Occupancy Detection: Brand C's occupancy sensor detects that nobody is in the
   living room and broadcasts a standardized "unoccupied" status over the local mesh
   network.
@@ -336,192 +277,6 @@ With Interoperability (eg: via the Matter or Thread standard):
 / Unified Control: All three devices appear in a single smartphone dashboard,
   allowing unified scheduling, voice control, and whole-home energy tracking without
   custom hubs or coding.
-
-== Layers of IoT Interoperability
-
-#table(
-  columns: (17%, auto, auto),
-  [LAYER], [STANDARDIZATION TARGET], [COMMON EXAMPLES],
-
-  [Technical (Connectivity)],
-  [Physical radios, network links, and transport protocols so devices can transmit
-    packets.],
-  [Wi-Fi, Bluetooth Low Energy (BLE), Zigbee, Thread, LoRaWAN],
-
-  [Syntactic (Data Format)],
-  [The structure and encoding of exchanged messages so systems can parse them
-    reliably.],
-  [JSON, XML, CBOR, Protocol Buffers],
-
-  [Semantic (Meaning)],
-  [Shared data models and vocabularies so devices interpret the meaning of values
-    identically (eg: knowing `"temp": 22` means 22°C).],
-  [W3C Web of Things (WoT), IPSO Smart Objects, Matter clusters],
-
-  [Organizational (Platform)],
-  [Cross-platform APIs, security policies, and governance rules across different
-    businesses or ecosystems.],
-  [OAuth 2.0, RESTful APIs, cloud-to-cloud connectors],
-)
-
-#pagebreak()
-
-= Explain the basic steps for connecting a sensor and an actuator to an Arduino board.
-
-== Hardware Wiring & Setup
-
-+ / Disconnect Power Before Wiring: Prevents short circuits and board damage. Unplug
-    the USB cable and any external battery or barrel-jack power supply from the
-    Arduino board before inserting wires or components.
-+ / Establish Common Power and Ground Rails: Connect the Arduino's 5V (or 3.3V,
-    depending on component ratings) and GND pins to the positive (`+`) and negative
-    (`-`) power rails of a breadboard so both the sensor and actuator share a common
-    ground reference.
-+ / Wire the Sensor (Input): Connect the sensor's `VCC` and `GND` pins to the
-    breadboard power rails, then connect its signal output pin to an Analog Input pin
-    (such as `A0` for analog voltage sensors) or a Digital I/O pin (such as `D2` for
-    digital sensors).
-+ / Wire the Actuator with Driver Protection (Output): High-current actuators require
-    an external supply and driver. For a low-power indicator like an LED, connect a
-    Digital Output pin (such as `D9`) through a 220 $Omega$ current-limiting resistor
-    to the anode, and connect the cathode to `GND`. For motors, solenoids, or relays,
-    connect the digital pin to a transistor, MOSFET, or relay module that switches an
-    external power supply rather than drawing heavy current directly from the Arduino
-    pin.
-
-== Programming & Testing
-
-+ / Write the Setup Logic (`void setup()`): Open the Arduino IDE and configure the
-    pin directions and serial debugging:
-    - Set the sensor pin as `INPUT` (optional for analog pins, required for digital
-      pins).
-    - Set the actuator pin as `OUTPUT` using `pinMode(actuatorPin, OUTPUT)`.
-    - Initialize `Serial.begin(9600)` to monitor live sensor readings on your
-      computer.
-+ / Read, Evaluate, and Actuate (`void loop()`): Write the continuous control loop:
-    / Sense: Read the sensor value via `analogRead(sensorPin)` or
-      `digitalRead(sensorPin)` and convert raw units into meaningful measurements
-      (such as degrees Celsius).
-    / Decide: Compare the measurement against a threshold using an `if / else`
-      statement.
-    / Actuate: Trigger the actuator using `digitalWrite(actuatorPin, HIGH)` for
-      on/off switching or `analogWrite(actuatorPin, value)` for variable
-      speed/brightness control.
-+ / Upload, Calibrate, and Verify: Reconnect the USB cable, select the correct board
-    and COM port in the Arduino IDE, and click Upload. Open the Serial Monitor to
-    verify that sensor readings update accurately and trigger the actuator reliably
-    when you apply heat, light, or motion to the sensor.
-
-#pagebreak()
-
-= Describe the purpose of communication protocols in IoT and explain their role in device communication.
-
-IoT communication protocols are sets of rules that enable devices to exchange data
-efficiently over networks. Different protocols operate at different layers: some
-manage data delivery, others handle addressing and routing, while application-layer
-protocols define how devices and applications exchange information.
-
-== Application Layer Protocols
-
-/ MQTT (Message Queuing Telemetry Transport): A lightweight, low-overhead protocol
-  using a publish/subscribe model. Devices send data to a broker, which distributes
-  it to subscribers, making it ideal for remote or low-power IoT devices.
-/ CoAP (Constrained Application Protocol): A simple, web-like protocol designed for
-  constrained devices. It uses request/response messaging and can work over UDP,
-  reducing bandwidth usage and enabling efficient communication for small sensors and
-  actuators.
-/ HTTP (Hypertext Transfer Protocol): A widely used protocol for web communication.
-  In IoT, it connects devices to web servers or cloud platforms, allowing easy
-  integration with web-based applications and dashboards.
-
-== Transport Layer Protocols
-
-/ TCP (Transmission Control Protocol): Provides reliable, ordered data delivery using
-  error detection, acknowledgements, and retransmission. It is suitable for
-  applications that require dependable data transfer.
-/ UDP (User Datagram Protocol): A connectionless transport protocol with low
-  overhead. It does not guarantee data delivery or ordering, making it suitable for
-  applications where low latency is important.
-
-== Network Support Protocols
-
-/ IPv6: Provides a significantly larger address space than IPv4, allowing a large
-  number of IoT devices to receive unique IP addresses. It also supports features
-  such as stateless address autoconfiguration.
-/ 6LoWPAN (IPv6 over Low-Power Wireless Personal Area Networks): Allows small,
-  low-power devices to use IPv6 by compressing headers and enabling communication
-  over constrained wireless networks, such as sensor networks.
-
-#pagebreak()
-
-= Write a short note on sensor networks and explain how sensor nodes communicate.
-#pagebreak()
-
-= Introduce Python programming in the context of IoT. Mention how Python can be used to collect or process sensor data.
-#pagebreak()
-
-= Explain the features of Raspberry Pi and its role in implementing an IoT solution.
-
-A Raspberry Pi is a low-cost, credit-card-sized Single-Board Computer that runs a
-full Linux operating system. Unlike simple microcontrollers (such as Arduino), it
-combines general-purpose computing power with direct hardware interfacing, making it
-a versatile bridge between physical sensors and cloud platforms.
-
-== Key Features:
-
-/ System-on-Chip (SoC) & Memory: Powered by multi-core ARM processors (up to
-  quad-core Cortex-A76 on models like Raspberry Pi 5) paired with 1 GB to 8+ GB of
-  DDR4 RAM, enabling multitasking, local databases, and lightweight machine learning
-  inference.
-/ 40-Pin GPIO Header: A dedicated General-Purpose Input/Output pin array that
-  supports digital I/O, PWM, and standard hardware communication buses:
-/ I2C & SPI: For high-speed communication with digital sensors, displays, and
-  analog-to-digital converters.
-/ UART: For serial communication with GPS modules, cellular modems, and
-  microcontrollers.
-/ Built-in Network Connectivity: Integrated dual-band Wi-Fi (802.11ac), Bluetooth /
-  BLE, and Gigabit Ethernet allow seamless local and internet communication without
-  external shields.
-/ Rich Peripheral Interfaces: Includes USB 3.0/2.0 ports, HDMI display outputs, CSI
-  (Camera Serial Interface) for computer vision, DSI for touchscreens, and PCIe on
-  newer boards for fast NVMe storage or AI accelerators.
-/ Linux OS & Software Ecosystem: Runs Raspberry Pi OS (Debian-based Linux),
-  supporting high-level languages like Python, C++, and Node.js, along with Docker
-  containers and standard networking stacks.
-
-== Role:
-
-In an IoT architecture, a Raspberry Pi typically operates at the Edge / Gateway Layer
-rather than acting as a battery-powered remote sensor node (since it draws
-significantly more power (typically 2.5 W to 12 W) than microcontrollers).
-
-#table(
-  columns: (22%, auto),
-  [Architectural Role], [Function in an IoT Deployment],
-
-  [IoT Edge Gateway],
-  [Aggregates data from low-power sensor nodes over BLE, Zigbee, or LoRa, translates
-    lightweight protocols into standard IP traffic, and routes it to cloud
-    platforms.],
-
-  [Edge Computing & Local Analytics],
-  [Processes, filters, and compresses raw telemetry locally before cloud transmission
-    reducing bandwidth costs and latency. It can also run lightweight AI models for
-    real-time anomaly detection or camera-based object recognition.],
-
-  [Local Control & Automation Hub],
-  [Executes time-critical closed-loop logic on-site so the system continues operating
-    safely even if internet connectivity drops.],
-
-  [Local Server & Visualization],
-  [Hosts local dashboards, time-series databases (InfluxDB), and an on-premise MQTT
-    broker (Mosquitto) for self-contained smart home or industrial setups.],
-
-  [Rapid Prototyping Platform],
-  [Allows developers to build, test, and remotely debug full-stack IoT
-    proof-of-concepts using SSH, Git, and Python libraries before scaling to custom
-    production hardware.],
-)
 
 #pagebreak()
 
@@ -653,15 +408,12 @@ devices (such as turning on smart porch lights) automatically.
 
 #pagebreak()
 
-= Write a short note on activity monitoring using IoT.
-#pagebreak()
-
 #heading(numbering: none)[GROUP C]
 
 #set heading(numbering: (..nums) => if nums.len() == 1 {
   // "Q" + str(nums.at(0)) + if calc.odd(nums.at(0)) { " a)" } else { " b)" }
   let n = nums.at(0)
-  "Q" + str(calc.floor((n + 13) / 2)) + if calc.odd(n) { " a)" } else { " b)" }
+  "Q" + str(calc.floor((n + 7) / 2)) + if calc.odd(n) { " a)" } else { " b)" }
 } else {
   numbering("1")
 })
@@ -669,7 +421,6 @@ devices (such as turning on smart porch lights) automatically.
 = Explain the architecture of an IoT-based smart home system with a neat diagram.
 
 #image("assets/iot architecture.webp", width: 80%)
-
 
 == Sensing Layer
 
@@ -732,44 +483,7 @@ This top-most layer interacts directly with end users and business systems.
   - Real-time condition monitoring
   - Integration with enterprise applications
 
-== Applications
-
-- Smart Agriculture: Automates irrigation schedules, monitors soil conditions and
-  analyzes crop health using real-time sensor readings.
-- Asset Tracking: Monitors the movement of vehicles, shipments and equipment using
-  GPS telemetry and beacon signals.
-- Smart Grids: Balances power distribution, forecasts consumption patterns and
-  reduces transmission losses dynamically.
-- Home Automation: Controls lighting, door locks, appliances and climate settings
-  based on user behavior patterns.
-- Industrial Automation: Predicts machinery faults, schedules maintenance and
-  improves production accuracy in factories.
-
-== Advantages
-
-- Scalability: Supports the integration of additional devices and sensors as business
-  requirements grow without major architectural redesigns.
-- Resource Efficiency: Minimizes power consumption and maintenance overhead by
-  optimizing operations through data-driven control.
-- Real-Time Insights: Provides instant visibility of ongoing processes using live
-  sensor streams to enable faster responses.
-- Interoperability: Allows cross-vendor device communication through open protocols
-  to improve connectivity in diverse environments.
-- Predictive Analytics: Forecasts equipment failures and workload fluctuations using
-  AI models to reduce unexpected downtime.
-
-== Disadvantages
-
-- Security Vulnerabilities: Connected devices are susceptible to cyberattacks,
-  unauthorized access and data breaches due to weak security layers.
-- High Initial Costs: Implementing sensors, gateways and communication infrastructure
-  requires significant upfront investment.
-- Compatibility Challenges: Different vendor standards and communication protocols
-  create difficulties in integrating heterogeneous systems.
-- Network Dependency: Connectivity issues can interrupt data flow and disrupt
-  real-time operations across remote deployments.
-- Complex Maintenance: Large-scale IoT deployments require continuous monitoring,
-  regular updates and specialized management tools.
+#pagebreak()
 
 = Discuss any two smart home applications and explain how sensors and actuators are used in them.
 
@@ -870,69 +584,7 @@ functional sub-layers):
       learning models across global datasets, storing multi-year historical archives,
       and providing enterprise-wide dashboards.
 
-== Role of Fog Computing in IoT Applications
-
-#table(
-  columns: (15%, auto, auto),
-  [Architectural Role], [How It Works], [Practical IoT Impact],
-
-  [Ultra-Low Latency],
-  [Decisions happen milliseconds away on local fog nodes instead of making a round
-    trip to a remote cloud server.],
-  [Critical for autonomous vehicles avoiding obstacles, robotic assembly lines, and
-    smart grid fault isolation.],
-
-  [Bandwidth Optimization],
-  [Fog nodes filter, deduplicate, and aggregate raw sensor streams sending only
-    anomalies or hourly summaries to the cloud.],
-  [Prevents network congestion when thousands of video cameras or vibration sensors
-    stream continuously.],
-
-  [Offline Resilience],
-  [Local processing and storage allow IoT systems to keep operating autonomously
-    during internet outages.],
-  [A smart home hub or hospital monitoring system continues running local alarms and
-    controls even when WAN connectivity fails.],
-
-  [Data Privacy & Compliance],
-  [Sensitive data (e.g., patient vitals, indoor camera feeds) is processed and
-    anonymized locally before external transmission.],
-  [Reduces exposure of raw personal or proprietary data over public networks and
-    helps meet data residency rules.],
-
-  [Protocol Translation],
-  [Fog gateways bridge heterogeneous device protocols (Zigbee, BLE, Modbus, LoRaWAN)
-    into standard IP protocols (MQTT, HTTPS).],
-  [Enables legacy industrial machinery and low-power wireless sensors to communicate
-    seamlessly with modern cloud APIs.],
-)
-
-== Fog vs. Edge vs. Cloud Computing
-
-#table(
-  columns: (14%, auto, auto, auto),
-  [Dimension], [Edge Computing], [Fog Computing], [Cloud Computing],
-
-  [Location of Processing],
-  [Directly on the sensor, microcontroller, or attached device],
-  [On local network infrastructure (gateways, routers, local servers)],
-  [Centralized remote data centers],
-
-  [Latency],
-  [Lowest (sub-millisecond to a few milliseconds)],
-  [Very low (milliseconds)],
-  [Higher (tens to hundreds of milliseconds)],
-
-  [Compute & Storage],
-  [Very constrained],
-  [Moderate (scalable across local clusters)],
-  [Virtually unlimited],
-
-  [Scope],
-  [Single device or immediate local endpoint],
-  [Multi-device local area (building, factory, cell tower)],
-  [Global / enterprise-wide],
-)
+#pagebreak()
 
 = Compare fog computing and cloud computing with respect to processing location, response time and application.
 
@@ -941,24 +593,21 @@ relative to the devices generating it, which directly governs their response tim
 and ideal use cases.
 
 #table(
-  columns: (15%, auto, auto),
-  [Parameter], [Fog Computing], [Cloud Computing],
+  columns: 2,
+  [Fog Computing], [Cloud Computing],
 
-  [Processing Location],
   [Decentralized / Local Edge: Data is processed near the data source on intermediate
     local network nodes such as IoT gateways, routers, switches, and on-premise
     micro-servers.],
   [Centralized / Remote: Data is transmitted over the internet to large, centralized
     hyperscale data centers located miles or continents away from the end user.],
 
-  [Response Time],
   [Near Real-Time (Low Latency): Typically milliseconds, because data avoids a long
     round-trip across wide-area networks (WAN) and is handled locally.],
   [Higher Latency: Typically tens to hundreds of milliseconds (or longer during
     network congestion), constrained by physical distance and internet routing
     overhead.],
 
-  [Applications],
   [Time-critical, bandwidth-heavy, or offline-resilient workloads: autonomous
     vehicles, industrial robotics, smart traffic signals, smart home local
     automation, and real-time patient monitoring.],
@@ -1003,111 +652,89 @@ and ideal use cases.
 
 = Explain the concept of a smart city and describe the role of IoT in its development.
 
-A smart city is an urban area that integrates information and communication
-technologies (ICT) with physical infrastructure to optimize municipal operations,
-reduce resource consumption, and improve residents' quality of life. Rather than
-relying on static schedules or manual inspections, a smart city uses real-time data
-to respond dynamically to changing urban conditions such as traffic surges, power
-grid fluctuations, or water leaks.
+A smart city is an urban area that uses digital technology, data analytics, and
+connected infrastructure to improve the quality of life for its residents, optimize
+municipal operations, and promote sustainable economic growth. Rather than relying
+solely on traditional physical infrastructure, a smart city integrates a digital
+layer that allows city systems (such as transportation, energy, water, and public
+safety) to respond dynamically to real-time demand.
 
-The Internet of Things (IoT) acts as the sensory and operational nervous system of a
-smart city. It connects millions of physical devices (embedded with sensors,
-software, and network connectivity) so they can collect, exchange, and act on data
-without constant human intervention.
+The Internet of Things (IoT) serves as the foundational nervous system of a smart
+city. IoT refers to a vast network of physical objects embedded with sensors,
+software, and connectivity that collect and exchange data over the internet.
 
-== How IoT Powers Smart City Development
+IoT bridges the physical and digital worlds through a continuous four-stage cycle:
+data collection via field sensors, transmission over high-speed networks (such as 5G
+or LPWAN), cloud or edge processing to extract actionable insights, and automated
+actuation to adjust city services.
 
-IoT transforms passive urban infrastructure into responsive, automated systems across
-four architectural stages:
-/ Sensing & Data Collection: Distributed sensors, cameras, and smart meters
-  continuously capture environmental and operational metrics (e.g., vehicle density,
-  air particulates, water pressure).
-/ Connectivity: Data travels from the edge to central platforms using low-power
-  wide-area networks (LPWAN), 5G, fiber optics, or Wi-Fi.
-/ Data Processing & Analytics: Cloud and edge computing platforms analyze incoming
-  streams using machine learning to detect anomalies, predict failures, or optimize
-  resource allocation.
-/ Automated Actuation: Insights trigger immediate physical responses such as
-  adjusting traffic signal timing, rerouting power loads, or dispatching maintenance
-  crews often before citizens notice a disruption.
+== Applications
 
-== Key Applications Across Urban Sectors
+/ Smart Mobility and Traffic Management: Embedded road sensors, connected traffic
+  signals, and GPS transponders monitor vehicle flow in real time. Systems
+  dynamically adjust signal timing to clear congestion, prioritize emergency
+  vehicles, and guide drivers to open parking spaces via mobile apps, reducing idling
+  time and emissions.
+/ Smart Energy Grids: IoT-enabled AMI and grid sensors balance electricity supply and
+  demand. They detect outages automatically, integrate distributed renewable energy
+  sources like rooftop solar, and enable dynamic pricing to discourage peak-hour
+  strain.
+/ Water and Waste Management: Acoustic and pressure sensors inside water mains detect
+  leaks early, saving significant volumes of treated water before pipes rupture. In
+  waste management, ultrasonic fill-level sensors inside public bins notify
+  collection fleets only when containers are full, optimizing routing and cutting
+  fuel costs.
+/ Environmental Monitoring and Street Lighting: Air quality sensors track particulate
+  matter, noise levels, and urban heat islands, helping planners target pollution
+  hotspots. Connected LED streetlights dim automatically when streets are empty and
+  brighten when motion is detected, cutting municipal lighting energy consumption by
+  up to 50-70%.
+/ Public Safety and Structural Health: Smart cameras paired with edge analytics
+  assist in crowd management and rapid incident detection, while accelerometers and
+  strain gauges embedded in bridges, tunnels, and aging buildings alert engineers to
+  structural fatigue before failures occur.
 
-#table(
-  columns: (18%, auto, auto),
-  [Urban Sector], [IoT Deployment], [Operational Impact],
-
-  [Transportation & Mobility],
-  [Inductive road loops, connected traffic cameras, smart parking sensors, and
-    transit GPS trackers.],
-  [Adjusts traffic lights dynamically to clear congestion, guides drivers to open
-    parking spots, and provides live arrival updates.],
-
-  [Energy & Smart Grids],
-  [Smart utility meters, grid-edge voltage sensors, and automated substation
-    switches.],
-  [Balances supply and demand in real time, integrates fluctuating renewable energy,
-    and isolates power outages automatically.],
-
-  [Water & Waste Management],
-  [Acoustic leak detectors, flow meters, and ultrasonic fill-level sensors inside
-    public bins.],
-  [Pinpoints underground pipe leaks early to prevent water loss and optimizes garbage
-    collection routes based on actual bin fullness.],
-
-  [Public Safety & Environment],
-  [Air quality monitors, acoustic gunshot detectors, structural health sensors on
-    bridges, and adaptive LED streetlights.],
-  [Alerts authorities to pollution spikes or structural stress, dims streetlights
-    when streets are empty, and speeds up emergency response.],
-)
-
-== Core Implementation Challenges
-
-While IoT enables significant efficiency gains, scaling it across an entire
-municipality introduces critical hurdles:
-/ Cybersecurity & Privacy: Millions of connected endpoints expand the attack surface
-  for hackers, while continuous public monitoring raises strict data privacy and
-  surveillance concerns.
-/ Interoperability: Legacy infrastructure and sensors from competing vendors often
-  use incompatible communication protocols, creating isolated data silos rather than
-  a unified city platform.
-/ Upfront Capital & Maintenance: Deploying city-wide sensor networks, upgrading
-  telecommunications backbones, and replacing millions of batteries over time require
-  sustained municipal funding.
+#pagebreak()
 
 = Discuss any two IoT-based smart city services.
 
-Two of the most impactful IoT-based smart city services are Intelligent Traffic
-Management and Smart Waste Management. Both replace fixed, manual schedules with
-real-time sensor feedback and automated decision-making.
-
-== Intelligent Traffic Management
+== 1. Intelligent Traffic Management
 
 Traditional traffic lights run on pre-programmed timers, causing unnecessary idling
 at empty intersections and bottlenecks during peak hours. An IoT-based Intelligent
 Traffic Management System (ITMS) treats the road network as a live, adaptive flow.
 / How It Works:
-  / Edge Sensing: Inductive loops embedded in the asphalt, radar detectors, and computer vision cameras track vehicle counts, speeds, and queue lengths in real time.
-  / Centralized Analytics: Edge gateways transmit traffic telemetry via 5G or fiber to a central traffic management platform. Machine learning models predict congestion buildup minutes before gridlock forms.
-  / Dynamic Actuation: The platform automatically adjusts traffic signal phases extending green lights on congested arteries or synchronizing "green waves" across consecutive intersections.
+  / Edge Sensing: Inductive loops embedded in the asphalt, radar detectors, and
+    computer vision cameras track vehicle counts, speeds, and queue lengths in real
+    time.
+  / Centralized Analytics: Edge gateways transmit traffic telemetry via 5G or fiber
+    to a central traffic management platform. Machine learning models predict
+    congestion buildup minutes before gridlock forms.
+  / Dynamic Actuation: The platform automatically adjusts traffic signal phases
+    extending green lights on congested arteries or synchronizing "green waves"
+    across consecutive intersections.
 / Specialized Capabilities:
-  / Emergency Vehicle Preemption: GPS transponders on ambulances and fire trucks communicate with upcoming signals to clear cross-traffic automatically.
-  / Smart Parking Integration: Ground-mounted magnetic sensors detect open curbside spots and push availability to driver navigation apps, cutting down circling traffic.
-/ Urban Impact: Cities using adaptive signal control typically see reduced intersection wait times, lower fuel consumption and tailpipe emissions, and significantly faster emergency response times.
+  / Emergency Vehicle Preemption: GPS transponders on ambulances and fire trucks
+    communicate with upcoming signals to clear cross-traffic automatically.
+  / Smart Parking Integration: Ground-mounted magnetic sensors detect open curbside
+    spots and push availability to driver navigation apps, cutting down circling
+    traffic.
+/ Urban Impact: Cities using adaptive signal control typically see reduced
+  intersection wait times, lower fuel consumption and tailpipe emissions, and
+  significantly faster emergency response times.
 
-== Smart Waste Management
+== 2. Smart Waste Management
 
 Conventional waste collection relies on static weekly routes, meaning trucks often
 empty half-full bins while heavily used public bins overflow. IoT turns sanitation
 into an on-demand logistics operation.
 / How It Works:
-  / In-Bin Sensing: Ruggedized ultrasonic or time-of-flight sensors mounted inside bin
-    lids measure fill levels, while load cells track weight and internal thermistors
-    monitor for fire hazards.
-  / Low-Power Telemetry: Because bins sit throughout neighborhoods without mains power,
-    battery-operated sensors transmit small data packets over LPWAN networks to a cloud
-    dashboard.
+  / In-Bin Sensing: Ruggedized ultrasonic or time-of-flight sensors mounted inside
+    bin lids measure fill levels, while load cells track weight and internal
+    thermistors monitor for fire hazards.
+  / Low-Power Telemetry: Because bins sit throughout neighborhoods without mains
+    power, battery-operated sensors transmit small data packets over LPWAN networks
+    to a cloud dashboard.
   / Dynamic Route Optimization: When a bin crosses a fullness threshold (typically
     75-80%), cloud software flags it and computes the shortest fuel-efficient
     collection route for sanitation trucks, skipping empty containers.
@@ -1115,63 +742,95 @@ into an on-demand logistics operation.
   eliminate overflowing bins that attract pests, and reduce heavy truck traffic on
   residential streets.
 
-== Service Comparison
-
-#table(
-  columns: (15%, auto, auto),
-  [Dimension], [Intelligent Traffic Management], [Smart Waste Management],
-  [Primary Sensors],
-  [Inductive road loops, radar, AI cameras, GPS],
-  [Ultrasonic fill sensors, weight cells, temperature probes],
-
-  [Connectivity Needs],
-  [High-bandwidth, low-latency (5G, fiber)],
-  [Low-bandwidth, long-battery (LoRaWAN, NB-IoT)],
-
-  [Response Loop],
-  [Seconds (real-time signal switching)],
-  [Hours to daily (shift-level route planning)],
-
-  [Core Outcome],
-  [Reduced congestion, emissions, and emergency delays],
-  [Lower fleet mileage, cleaner streets, fewer overflows],
-)
-
 #pagebreak()
 
 = What are connected vehicles? Explain how IoT enables communication, monitoring and improved vehicle services.
 
+Connected vehicles are automobiles, trucks, or transit buses equipped with
+bidirectional wireless connectivity and onboard computing that allow them to exchange
+data with other vehicles, roadside infrastructure, pedestrians, and cloud platforms.
+Rather than operating as isolated machines, they function as mobile edge nodes within
+a broader smart city transportation network.
+
+Through the Internet of Things (IoT), vehicles combine internal sensors, an On-Board
+Unit, and cellular or short-range radios to transform raw telemetry into real-time
+communication, continuous monitoring, and automated services.
+
+== Benifits
+
+By pairing continuous telemetry with cloud computing, IoT unlocks digital services
+throughout the vehicle's lifecycle:
+/ Over-the-Air (OTA) Software Updates: Automakers remotely patch cybersecurity
+  vulnerabilities, refine battery management algorithms, and deploy new infotainment
+  or driver-assistance features without requiring a dealership visit.
+/ Automated Emergency Response (eCall): When airbag or impact sensors detect a severe
+  crash, the vehicle automatically dials emergency services and transmits its exact
+  GPS coordinates, direction of travel, and occupant count.
+/ Smart EV Charging & Parking: Connected electric vehicles query nearby charging
+  stations for real-time plug availability, reserve a slot, and initiate automated
+  billing upon arrival.
+/ Usage-Based Insurance (UBI): With driver consent, insurers analyze verified
+  telematics data (such as mileage, night driving, and smooth braking) to offer
+  personalized, lower-cost premiums.
+
+#pagebreak()
 
 = Discuss the applications and importance of IoT in connected transportation.
-#pagebreak()
 
-= Define Industrial IoT (IIoT) and explain its major features.
-= Discuss any two applications of IIoT in industrial environments.
-#pagebreak()
+The Internet of Things (IoT) forms the operational backbone of connected
+transportation, linking vehicles, roadways, transit fleets, and logistics hubs into a
+unified, data-driven mobility network. By embedding sensors, telematics units, and
+low-latency wireless connectivity across physical transport assets, IoT transforms
+isolated roadways and vehicles into responsive systems capable of real-time
+coordination.
 
-= Explain the role of IoT in smart grid systems.
-= Describe how sensing, communication and monitoring support efficient electricity management.
-#pagebreak()
+== Importance
 
-= Discuss the applications of IoT in agriculture, such as crop/soil monitoring and smart irrigation.
-= Explain the benefits of using IoT in agricultural management.
-#pagebreak()
+Beyond individual features, IoT is critical to modern transportation systems across
+five foundational dimensions:
+/ Improved Road Safety: Human error causes the vast majority of traffic accidents.
+  IoT extends a vehicle's awareness beyond line-of-sight sensors allowing cars to
+  detect sudden braking multiple vehicles ahead, warn of icy road patches, or alert
+  drivers to pedestrians hidden around blind corners.
+/ Reduced Congestion and Travel Delays: By synchronizing traffic signals with live
+  vehicle flows and routing drivers around bottlenecks, IoT increases the capacity of
+  existing road infrastructure without requiring costly physical road expansion.
+/ Environmental Sustainability: Smoother traffic flow reduces stop-and-go idling,
+  optimized logistics routes cut unnecessary mileage, and smart EV charging
+  integrations accelerate the shift toward low-emission transit.
+/ Lower Operational and Maintenance Costs: Transit agencies and freight operators
+  significantly reduce fuel waste, unplanned downtime, and emergency repair expenses
+  through telematics-driven route planning and predictive diagnostics.
+/ Foundation for Autonomous Mobility: Self-driving vehicles rely heavily on IoT and
+  V2X infrastructure for high-definition map updates, cooperative intersection
+  navigation, and environmental context that onboard cameras and LiDAR alone cannot
+  capture.
 
-= Explain the architecture and working of an IoT-based healthcare monitoring system.
-= Discuss the benefits and practical uses of IoT in patient monitoring.
-#pagebreak()
+== Applications
 
-= Describe the steps involved in designing an Arduino-based temperature monitoring system, including sensor connections.
-= Write an illustrative Arduino program structure to read a sensor value and control an output device. Explain the main instructions.
-#pagebreak()
+#table(
+  columns: (19%, 31%, auto),
+  [Domain], [Technologies], [Functionality],
 
-= Explain how Raspberry Pi can be used as the processing unit in an IoT system.
-= Describe a basic implementation workflow using Raspberry Pi and Python to collect sensor data.
-#pagebreak()
+  [Vehicle-to-Everything (V2X) Safety],
+  [C-V2X, DSRC, onboard radar, LiDAR, and roadside units],
+  [Enables real-time data exchange between cars, traffic signals, pedestrians and
+    cloud networks to trigger collision warnings and emergency brake alerts],
 
-= Explain the architecture of a sensor-network-based IoT system, identifying sensor nodes and the communication/networking component.
-= Discuss the role of M2M communication in such a system.
-#pagebreak()
+  [Smart Public Transit],
+  [Automatic Vehicle Location, passenger counters, contactless fare readers, and
+    digital station displays],
+  [Delivers accurate live arrival times to commuter apps, dispatches extra buses
+    during demand surges, and streamlines contactless ticketing],
 
-= What is activity monitoring in IoT? Explain its working with a suitable system design.
-= Discuss two practical applications of activity monitoring and the role of sensors in them.
+  [Predictive Maintenance & Diagnostics],
+  [Engine, battery, brake-wear, and tire-pressure sensors paired with cloud
+    analytics],
+  [Flags mechanical anomalies before breakdowns occur, schedules proactive servicing,
+    and supports remote Over-the-Air software updates],
+
+  [Connected EV & Charging Networks],
+  [Smart chargers, battery management systems, and grid-load sensors],
+  [Allows electric vehicles to locate available charging stalls, reserve ports,
+    automate billing, and balance charging loads on the electrical grid],
+)
