@@ -1,4 +1,4 @@
-#import "snippets/frontpage.typ": index, starter
+#import "/typst/snippets/frontpage.typ": index, starter
 #starter([internet of things \ assignment])
 
 #show table: set block(breakable: false)
@@ -81,7 +81,7 @@ relies on five core functional stages working in a continuous, bidirectional loo
 
 == Components of IoT
 
-#align(center, image("assets/iot ecosystem.webp", width: 70%))
+#align(center, image("../assets/iot ecosystem.webp", width: 70%))
 
 / IoT Devices (Things): Physical objects such as appliances, machines, vehicles, or
   wearables that sense data from the environment or perform actions.
@@ -420,7 +420,7 @@ devices (such as turning on smart porch lights) automatically.
 
 = Explain the architecture of an IoT-based smart home system with a neat diagram.
 
-#image("assets/iot architecture.webp", width: 80%)
+#image("../assets/iot architecture.webp", width: 80%)
 
 == Sensing Layer
 
