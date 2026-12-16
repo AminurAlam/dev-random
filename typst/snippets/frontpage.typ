@@ -5,6 +5,7 @@
 #let starter(heading) = {
   set align(center)
   let year = datetime.today().year()
+  let data = toml("../assets/details.toml")
 
   v(12%)
   line(length: 100%, stroke: 1.6pt)
@@ -15,18 +16,22 @@
   v(-6pt)
   line(length: 100%, stroke: 1.6pt)
 
-  v(23%)
+  v(19%)
   align(left)[
     #for (key, value) in (
       "SUBMITTED BY": "Aminur Alam",
-      "ROLL NO": "ROLL123",
-      "SEMESTER": [n#super("th")],
-      "DEPARTMENT": "DEPT",
-      "COURSE": "CORS",
+      "ROLL NO": data.roll,
+      "SEMESTER": data.sem,
+      "DEPARTMENT": data.dep,
+      "COURSE": data.course,
     ) [#text(1.2em)[#key:] #h(10pt) #text(1.8em)[#value] \ #v(2pt) ]
   ]
 
-  align(bottom)[#text(1.4em)[INSTITUTE #{ year }-#{ year - 1999 }]]
+  align(bottom)[
+    #image("../assets/institute.png", width: 3cm)
+    #set text(1.4em)
+    #data.institute #{ year }-#{ year - 1999 }
+  ]
 
   pagebreak()
 }
