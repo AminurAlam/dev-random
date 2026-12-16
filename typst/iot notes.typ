@@ -1,41 +1,69 @@
+// https://kp.kiit.ac.in/pdf_files/06/6th-Sem_CSE_Internet-of-Things_SM.pdf
+// https://vemu.org/uploads/lecture_notes/09_01_2024_1213219588.pdf
+
 #import "snippets/note.typ": *
 #show: template.with("IoT", depth: 1)
+
+#set heading(numbering: (..nums) => if nums.len() == 1 {
+  let n = nums.at(0)
+  str(n) + if n > 12 { if calc.odd(n) { " a)" } else { " b)" } }
+})
+
+// #let que = body => heading(
+//   depth: 1,
+//   numbering: (..nums) => {
+//     let n = nums.at(0)
+//     str(n) + if n > 12 { if calc.odd(n) { " a)" } else { " b)" } }
+//   },
+//   body,
+// )
+
+// #show heading.where(depth: 1): it => {
+//   it(numbering: none)
+// }
 
 #let reuse(label) = context query(label).at(0, default: [404 not found])
 
 #pagebreak()
 
-+ / Internet of Things (IoT):
-    The Internet of Things is a network of physical objects embedded with sensors,
-    software, and connectivity that allows them to collect and exchange data over the
-    internet.
-+ / Sensor: #[A sensor is a hardware device that detects changes in its physical
-      environment (such as temperature, light, or motion) and converts those inputs
-      into measurable electrical signals.] <sensor>
-+ / Actuator: #[An actuator is a component that receives an electrical control signal
-      and converts it into physical action or movement, such as a servo motor,
-      solenoid valve, or smart relay switch.] <actuators>
-+ / Sensor network: A sensor network is a group of spatially distributed,
+/ Internet of Things (IoT): #[Iot is an ecosystem of connected physical object that
+    are accessible through internet. These devices use various sensors and actuators
+    for sending and receiving data. Iot means anything which can be connected to
+    internet and can be controlled or monitored using internet from smart devices or
+    PC.] <iot>
+/ Sensor: #[A sensor is a hardware device that detects changes in its physical
+    environment (such as temperature, light, or motion) and converts those inputs
+    into measurable electrical signals.] <sensor>
+/ Actuator: #[An actuator is a component that receives an electrical control signal
+    and converts it into physical action or movement, such as a servo motor, solenoid
+    valve, or smart relay switch.] <actuator>
+/ Sensor network: #[A sensor network is a group of spatially distributed,
     interconnected sensors that monitor environmental or physical conditions and
-    cooperatively transmit the collected data to a central location.
-+ / Machine-to-Machine (M2M) communication: Machine-to-Machine communication is the
-    direct, automated exchange of data between two or more networked devices without
-    human intervention.
-+ / Interoperability in IoT: Interoperability is the ability of diverse IoT devices,
-    platforms, and systems from different manufacturers to seamlessly connect,
-    communicate, and share data using common standards.
-+ / Function of an Arduino board: An Arduino board acts as a microcontroller that
-    reads incoming analog or digital data from sensors and executes programmed logic
-    to control output devices like actuators.
-+ / Raspberry Pi: Raspberry Pi is a low-cost, credit-card-sized single-board computer
-    capable of running a full operating system and functioning as an edge gateway or
-    central controller in IoT applications.
-+ / Fog computing: Fog computing is a decentralized computing architecture that
-    brings data storage, processing, and analytics closer to the IoT edge devices
-    rather than relying solely on a distant central cloud.
-+ / Application of IoT (Healthcare/Agriculture): In healthcare, wearable IoT devices
-    continuously monitor a patient's vital signs like heart rate and blood glucose
-    levels to alert doctors of anomalies in real time.
+    cooperatively transmit the collected data to a central
+    location.] <sensor-network>
+/ Machine-to-Machine (M2M) communication: #[It is a concept where two or more than
+    two machines communicate with each other without human interaction using a wired
+    or wireless mechanism. M2M is an technology that helps the devices to connect
+    between devices without using internet. M2M communications offer several
+    applications such as security, tracking and tracing, manufacturing and facility
+    management. M2M is only subset of IoT] <m2m>
+/ Interoperability in IoT: #[Interoperability in IoT is the ability of diverse
+    devices, sensors, networks, and software platforms from different manufacturers
+    to connect, exchange data, and work together seamlessly without requiring custom
+    integration for every pairing. It relies on shared communication protocols,
+    standardized data formats, and common application interfaces.] <interop>
+/ Function of an Arduino board: An Arduino board acts as a microcontroller that reads
+  incoming analog or digital data from sensors and executes programmed logic to
+  control output devices like actuators.
+/ Raspberry Pi: Raspberry Pi is a low-cost, credit-card-sized single-board computer
+  capable of running a full operating system and functioning as an edge gateway or
+  central controller in IoT applications.
+/ Fog computing: Fog computing is a decentralized computing architecture that brings
+  data storage, processing, and analytics closer to the IoT edge devices rather than
+  relying solely on a distant central cloud.
+/ Application of IoT (Healthcare/Agriculture): In healthcare, wearable IoT devices
+  continuously monitor a patient's vital signs like heart rate and blood glucose
+  levels to alert doctors of anomalies in real time.
 
 #pagebreak()
 
@@ -44,18 +72,29 @@
 / IoT Devices (Things): Physical objects such as appliances, machines, vehicles, or
   wearables that sense data from the environment or perform actions.
 / Sensors: #reuse(<sensor>)
-/ Actuators: #reuse(<actuators>)
-/ Embedded Processing Units: Microcontrollers or microprocessors that process sensor
-  data, execute control logic, and manage device operations.
+/ Actuators: #reuse(<actuator>)
+/ Data Processing:
+  Once the data is collected and it gets to the cloud, the software performs
+  processing on the acquired data. This can range from something very simple, such as
+  checking that the temperature reading on devices such as AC or heaters is within an
+  acceptable range. It can sometimes also be very complex, such as identifying
+  objects (such as intruders in your house) using computer vision on video \
+  Types:
+  - on device
+  - edge
+  - cloud
 / Connectivity Modules: Enable devices to communicate over networks using
   technologies such as Wi-Fi, Bluetooth, or cellular networks.
 / IoT Gateways: Aggregate data from multiple devices, perform protocol translation,
   and securely transmit data to cloud or edge platforms.
-/ Cloud / Edge Computing: Cloud platforms provide storage and computing resources for
-  large volumes of IoT data, while edge computing processes data closer to its source
-  to reduce latency and network traffic.
 / User Interface and Applications: Dashboards, mobile apps, or web interfaces that
   allow users to monitor data, control devices, and receive alerts.
+
+  The information made available to the end-user in some way. This can achieve by
+  triggering alarms on their phones or notifying through texts or emails. Also, a
+  user sometimes might also have an interface through which they can actively check
+  in on their IOT system. For example, a user has a camera installed in his house, he
+  might want to check the video recordings and all the feeds through a web server.
 
 #align(center, image("assets/iot ecosystem.webp", width: 70%))
 
@@ -68,156 +107,127 @@ application. Together, they create a closed-loop feedback cycle that allows digi
 software to perceive real-world conditions and physically respond to them without
 human intervention.
 
-== The Role of Sensing
+== Role of Sensing:
+/ Data acquisition: Sensors detect physical, chemical, or environmental parameters
+  such as temperature, humidity, soil moisture, light, motion, pressure, or gas
+  concentration and convert them into electrical or digital signals.
+/ Context awareness: Continuous telemetry gives applications visibility into
+  real-time conditions, anomalies, and trends rather than relying on manual checks or
+  static schedules.
+/ Decision input: Processed sensor readings feed rules engines, control algorithms,
+  or machine learning models that determine whether an action is required.
 
-Sensing is the process of capturing data from the physical environment and
-translating it into digital signals that a processor can read and analyze.
-/ Data Acquisition: Sensors continuously or periodically measure physical parameters
-  such as temperature, humidity, light intensity, pressure, motion, gas
-  concentration, or biological vitals.
-/ Signal Conversion: A sensor acts as a transducer, converting physical energy
-  (thermal, mechanical, chemical, or optical) into an electrical signal (voltage or
-  current), which an Analog-to-Digital Converter (ADC) turns into binary data.
-/ Context Awareness: Sensing provides the raw intelligence an IoT system needs to
-  understand the current state of an object or environment before making decisions.
+/ Examples:
+  - soil moisture sensors
+  - Accelerometers and ultrasonic sensors mounted on factory motors detect abnormal
+    vibration frequencies or acoustic shifts that indicate bearing wear before a
+    breakdown occurs.
+  - sensors in wearable smartwatches monitor blood volume changes to track heart rate
+    and blood oxygen levels.
+  - strrtlight Ambient light sensor (LDR) detects dusk
+  - ultrasonic or PIR motion sensor in cars to detect an approaching pedestrian
+  - Temperature and $"CO"_2$ sensors detect overheating and stale air inside the
+    greenhouse.
 
-== Examples of Sensing:
+== Actuator
 
-/ Smart Agriculture: Capacitive soil moisture sensors measure volumetric water
-  content in the root zone, while ambient light and humidity sensors track crop
-  microclimates.
-/ Industrial Predictive Maintenance: Accelerometers and ultrasonic sensors mounted on
-  factory motors detect abnormal vibration frequencies or acoustic shifts that
-  indicate bearing wear before a breakdown occurs.
-/ Smart Healthcare: Photoplethysmography (PPG) optical sensors in wearable
-  smartwatches monitor blood volume changes to track heart rate and blood oxygen
-  ($S p O_2$) levels.
+#reuse(<actuator>)
 
-== The Role of Actuation
-
-Actuation is the opposite of sensing: it converts digital control signals from a
-processor or cloud platform into physical action, movement, or environmental change.
-/ Physical Execution: Once software analyzes sensor data and decides an action is
-  required, it sends a low-power electrical command to an actuator.
-/ Energy Conversion: The actuator translates that electrical command into mechanical
-  motion, heat, light, or fluid flow.
-/ Closing the Loop: Actuation turns passive monitoring into active automation,
-  allowing the IoT system to correct deviations and maintain desired conditions
-  automatically.
-
-== Examples of Actuation:
-
-/ Smart Agriculture: When soil moisture drops below a set threshold, the controller
-  energizes a solenoid valve to open irrigation pipes and water the crops, closing
-  the valve once moisture returns to target levels.
-/ Smart Home Climate Control: If a temperature sensor detects a room rising above
-  24°C, a smart thermostat triggers an electromechanical relay to switch on the air
-  conditioning compressor or adjusts a stepper motor to open HVAC dampers.
-/ Industrial Safety Systems: When a gas sensor detects a methane leak, an automated
-  safety controller activates a servo motor to shut off the main gas supply line and
-  triggers high-intensity LED strobes and acoustic alarms.
-
-#table(
-  columns: 3,
-  [STAGE], [SMART STREET LIGHTING], [AUTOMATED GREENHOUSE],
-
-  [Sensing],
-  [Ambient light sensor (LDR) detects dusk; ultrasonic or PIR motion sensor detects
-    an approaching pedestrian.],
-  [Temperature and $C O_2$ sensors detect overheating and stale air inside the
-    greenhouse.],
-
-  [Processing],
-  [Embedded controller or edge gateway evaluates light threshold and motion
-    trigger.],
-  [Cloud or edge rules engine compares readings against optimal crop growth ranges.],
-
-  [Actuation],
-  [Pulse-width modulation (PWM) driver dims or brightens the LED luminaire to full
-    brightness.],
-  [Linear actuators open roof vents, and relays switch on exhaust fans until
-    temperature normalizes.],
-)
+/ Role of Actuation:
+  - Physical response: Actuators receive control commands from a microcontroller,
+    gateway, or cloud platform and produce mechanical movement, thermal change, fluid
+    flow, lighting, or switching.
+  - Closed-loop automation: Together with sensors, actuators close the feedback loop
+    so a system self-regulates without constant human intervention (for example,
+    opening a valve when moisture drops and closing it once target moisture is
+    reached).
+  - Safety and efficiency: Actuation enables rapid protective responses (such as
+    shutting off a circuit or valve during a fault) and optimizes resource use (such
+    as energy or water).
+/ Examples:
+  - the controller energizes a solenoid valve to open irrigation pipes and water the
+    crops, closing the valve once moisture returns to target levels.
+  - If sensor detects temp above 24°C, thermostat turns on the air conditioning
+  - When a gas sensor detects a methane leak, an automated safety controller
+    activates a servo motor to shut off the main gas supply line and triggers
+    high-intensity LED strobes and acoustic alarms.
+  - control brightness of streetlight or house bulb
+  - actuators open roof vents, and relays switch on exhaust fans until temperature
+    normalizes in greenhouse.
 
 #pagebreak()
 
 = Compare IoT and M2M communication systems.
 
-The Internet of Things (IoT) and Machine-to-Machine (M2M) communication both allow
-networked devices to exchange data without human intervention, but they differ in
-scale, connectivity architecture, and data integration. M2M generally refers to
-isolated, point-to-point communication between specific machines, whereas IoT
-connects diverse devices to cloud-based ecosystems, analytics, and multi-application
-platforms.
+/ Internet of Things: #reuse(<iot>)
+/ Machine to Machine: #reuse(<m2m>)
 
 #table(
-  columns: (18%, auto, auto),
-  [FEATURE], [MACHINE-TO-MACHINE (M2M)], [INTERNET OF THINGS (IOT)],
+  columns: (20%, auto, auto),
+  [BASIS], [IOT], [M2M],
 
-  [Core Scope],
-  [Point-to-point communication between two or more dedicated machines for a single
-    task.],
-  [Broad ecosystem connecting physical devices, cloud platforms, analytics, and
-    end-user apps.],
+  [Abbreviation], [Internet of Things], [Machine to Machine],
+  [Intelligence],
+  [Devices have objects that are responsible for decision making],
+  [Some degree of intelligence is observed in this.],
 
-  [Network & Connectivity],
-  [Often uses proprietary cellular networks, wired serial links, or closed local
-    networks.],
-  [Relies on open IP-based internet protocols (Wi-Fi, 5G, LPWAN, Ethernet) to reach
-    the cloud.],
+  [Connection type used],
+  [The connection is via Network and using various communication types.],
+  [The connection is a point to point],
 
-  [Data Architecture],
-  [Data typically stays within isolated enterprise software or a single vertical
-    application.],
-  [Data is pooled in cloud or edge platforms, combined with external datasets, and
-    shared across apps.],
+  [Communication protocol used],
+  [Internet protocols are used such as HTTP, FTP, and Telnet.],
+  [Traditional protocols and communication technology techniques are used],
 
-  [Scalability],
-  [Harder to scale across different vendors due to rigid, hardware-specific
-    configurations.],
-  [Designed for horizontal scalability across thousands of heterogeneous devices and
-    vendors.],
+  [Data Sharing],
+  [Data is shared between other applications that are used to improve the end-user
+    experience.],
+  [Data is shared with only the communicating parties.],
 
-  [Interoperability],
-  [Low; relies heavily on proprietary standards and custom point-to-point
-    integrations.],
-  [High; uses standardized protocols such as MQTT, CoAP, HTTP/REST, and LwM2M.],
+  [Internet],
+  [Internet connection is required for communication],
+  [Devices are not dependent on the Internet.],
 
-  [Intelligence & Analytics],
-  [Basic rule-based automation and remote telemetry (eg: triggering an alert when
-    stock is low).],
-  [Advanced real-time stream processing, machine learning, and predictive
-    analytics.],
+  [Type of Communication],
+  [It supports cloud communication],
+  [It supports point-to-point communication.],
 
-  [Primary Hardware Focus],
-  [Embedded cellular modems, PLCs, and industrial telemetry modules.],
-  [Smart sensors, microcontrollers, gateways, and cloud-connected consumer or
-    industrial devices.],
+  [Computer System],
+  [Involves the usage of both Hardware and Software.],
+  [Mostly hardware-based technology],
+
+  [Scope],
+  [A large number of devices yet scope is large.],
+  [Limited Scope for devices.],
+
+  [Business Type used],
+  [Business 2 Business(B2B) and Business 2 Consumer(B2C)],
+  [Business 2 Business (B2B)],
+
+  [Open API support],
+  [Supports Open API integrations.],
+  [There is no support for Open APIs],
+
+  [It requires], [Generic commodity devices.], [Specialized device solutions.],
+  [Centric], [Information and service centric], [Communication and device centric.],
+  [Approach used],
+  [Horizontal enabler approach],
+  [Vertical system solution approach.],
+
+  [Components],
+  [Devices/sensors, connectivity, data processing, user interface],
+  [Device, area networks, gateway, Application server.],
+
+  [Examples],
+  [Smart wearables, Big Data and Cloud, etc.],
+  [Sensors, Data and Information, etc.],
 )
-
-/ Isolated Silos vs. Open Ecosystems: In a traditional M2M setup, a vending machine
-  sends an SMS or cellular packet directly to a distributor's inventory server when
-  drinks run low. That data serves only one purpose. In an IoT setup, a smart retail
-  cooler streams temperature, inventory, foot-traffic, and power-usage data to a
-  cloud platform, where AI optimizes delivery routes, adjusts cooling dynamically,
-  and updates mobile apps simultaneously.
-/ Hardware-Centric vs. Software-Centric: M2M emphasizes hardware-level links between
-  physical machines. IoT shifts the primary value to cloud software, APIs, and
-  cross-platform data orchestration.
-/ Evolutionary Relationship: M2M is widely considered a foundational subset and
-  technological precursor to IoT. Modern IoT architectures incorporate M2M principles
-  at the edge layer while extending connectivity into cloud computing and enterprise
-  applications.
 
 #pagebreak()
 
 = What is interoperability in IoT? Explain its importance with a suitable example.
 
-Interoperability in IoT is the ability of diverse devices, sensors, networks, and
-software platforms from different manufacturers to connect, exchange data, and work
-together seamlessly without requiring custom integration for every pairing. It relies
-on shared communication protocols, standardized data formats, and common application
-interfaces.
+#reuse(<interop>)
 
 == Importance
 
@@ -354,6 +364,11 @@ protocols define how devices and applications exchange information.
 / HTTP (Hypertext Transfer Protocol): A widely used protocol for web communication.
   In IoT, it connects devices to web servers or cloud platforms, allowing easy
   integration with web-based applications and dashboards.
+/ XMPP (Extensible Messaging and Presence Protocol): A communication protocol for
+  message‐oriented middleware based on XML. Real‐time exchange of structured data. As
+  the model is decentralized, no central server is required. XMPP provides for the
+  discovery of services residing locally or across a network, and the availability
+  information of these services.
 
 == Transport Layer Protocols
 
@@ -366,6 +381,8 @@ protocols define how devices and applications exchange information.
 
 == Network Support Protocols
 
+/ IPv4: IP version four addresses are 32-bit integers which will be expressed in
+  dotted decimal notation.
 / IPv6: Provides a significantly larger address space than IPv4, allowing a large
   number of IoT devices to receive unique IP addresses. It also supports features
   such as stateless address autoconfiguration.
@@ -577,20 +594,16 @@ devices (such as turning on smart porch lights) automatically.
 = Write a short note on activity monitoring using IoT.
 #pagebreak()
 
-#set heading(numbering: (..nums) => if nums.len() == 1 {
-  if calc.odd(nums.at(0)) { " a)" } else { " b)" }
-} else {
-  numbering("1")
-})
-
 = Explain the architecture of an IoT-based smart home system with a neat diagram.
 
 #image("assets/iot architecture.webp", width: 80%)
 
 == Sensing Layer
 
-This is the bottom-most layer responsible for detecting physical conditions from the
-environment.
+This is the bottom-most layer responsible for collecting data from different sources.
+This layer includes sensors and actuators that are placed in the environment to
+gather information about temperature, humidity, light, sound, and other physical
+parameters
 / Functions:
   - Collects raw data such as temperature, humidity, motion, sound or pressure.
   - Senses changes in the surroundings through embedded components.
@@ -618,7 +631,9 @@ systems.
 
 == Data Processing Layer
 
-This layer analyzes, filters and interprets data received from network devices.
+The data processing layer of IoT architecture refers to the software and hardware
+components that are responsible for collecting, analyzing, and interpreting data from
+IoT devices
 / Functions:
   - Cleans and formats raw sensor data for meaningful insights.
   - Applies analytics to detect patterns or abnormalities.
