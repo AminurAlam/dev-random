@@ -169,58 +169,74 @@ human intervention.
   [Abbreviation], [Internet of Things], [Machine to Machine],
   [Intelligence],
   [Devices have objects that are responsible for decision making],
-  [Some degree of intelligence is observed in this.],
+  [Some degree of intelligence is observed in this],
+
+  [Scope ], [Broad; a superset of M2M], [Narrow; a subset of IoT ],
 
   [Connection type used],
-  [The connection is via Network and using various communication types.],
+  [The connection is via IP-based Network, cloud, Wi-Fi, 5G, LoRa & NB-IoT],
   [The connection is a point to point],
-
-  [Communication protocol used],
-  [Internet protocols are used such as HTTP, FTP, and Telnet.],
-  [Traditional protocols and communication technology techniques are used],
-
-  [Data Sharing],
-  [Data is shared between other applications that are used to improve the end-user
-    experience.],
-  [Data is shared with only the communicating parties.],
-
-  [Internet],
-  [Internet connection is required for communication],
-  [Devices are not dependent on the Internet.],
 
   [Type of Communication],
   [It supports cloud communication],
-  [It supports point-to-point communication.],
+  [It supports point-to-point communication],
 
-  [Computer System],
-  [Involves the usage of both Hardware and Software.],
+  [Communication protocol used],
+  [Internet protocols are used such as HTTP, MQTT & CoAP],
+  [Proprietary or non-IP protocols including SMS, cellular based & Modbus],
+
+  [Data Sharing],
+  [Data is shared between other applications that are used to improve the end-user
+    experience],
+  [Data is shared with only the communicating parties],
+
+  [Internet],
+  [Internet connection is required for communication],
+  [Devices are not dependent on the Internet],
+
+  [Architecture],
+  [Involves the usage of both Hardware and Software],
   [Mostly hardware-based technology],
 
+  [Scalability],
+  [Highly scalable; supports many-to-many communication],
+  [Limited; communication occurs between devices within the same network],
+
   [Scope],
-  [A large number of devices yet scope is large.],
-  [Limited Scope for devices.],
+  [A large number of devices yet scope is large],
+  [Limited Scope for devices],
 
   [Business Type used],
   [Business 2 Business(B2B) and Business 2 Consumer(B2C)],
   [Business 2 Business (B2B)],
 
   [Open API support],
-  [Supports Open API integrations.],
+  [Supports Open API integrations],
   [There is no support for Open APIs],
 
-  [It requires], [Generic commodity devices.], [Specialized device solutions.],
-  [Centric], [Information and service centric], [Communication and device centric.],
+  [It requires], [Generic commodity devices], [Specialized device solutions],
+
+  [Centric], [Information and service centric], [Communication and device centric],
+
+  [Human interaction ],
+  [Designed for human interaction via apps and platforms],
+  [Minimal; machine-only data exchange],
+
   [Approach used],
   [Horizontal enabler approach],
-  [Vertical system solution approach.],
+  [Vertical system solution approach],
 
   [Components],
   [Devices/sensors, connectivity, data processing, user interface],
-  [Device, area networks, gateway, Application server.],
+  [Device, area networks, gateway, Application server],
+
+  [Application],
+  [Industrial automation, vending machines, and vehicle tracking],
+  [Smart homes, smart cities, healthcare, and smart agriculture],
 
   [Examples],
-  [Smart wearables, Big Data and Cloud, etc.],
-  [Sensors, Data and Information, etc.],
+  [Smart wearables, Big Data and Cloud, etc],
+  [Sensors, Data and Information, etc],
 )
 
 #pagebreak()
@@ -228,6 +244,12 @@ human intervention.
 = What is interoperability in IoT? Explain its importance with a suitable example.
 
 #reuse(<interop>)
+
+The key dimensions of Interoperability are:
+- Device & Hardware Interoperability
+- Network & Protocol Interoperability
+- Syntactic & Semantic Interoperability
+- Platform & Application Interoperability
 
 == Importance
 
@@ -244,6 +266,14 @@ human intervention.
   allowing legacy infrastructure to communicate with newly deployed smart devices.
 / Unlocks Richer Data Analytics: Aggregating standardized telemetry across multiple
   subsystems enables holistic insights that isolated data silos cannot provide.
+
+/ Seamless communication: Devices using different technologies (ZigBee, Bluetooth,
+  Wi-Fi) can understand and translate between them, so they work as one system
+/ Enables cross-domain automation: Combined data from separate subsystems unlocks
+  smarter workflows that isolated silos cannot achieve.
+/ Supports future-proofing and longevity: Standard-compliant devices can adapt to
+  newer analytics platforms or network upgrades without wholesale hardware
+  replacement, making them flexible and scalable.
 
 == Example
 
