@@ -1,5 +1,5 @@
 #import "/typst/snippets/note.typ": *
-#show: template.with[CRYPTO]
+#show: template.with[BLOCKCHAIN]
 #set page(width: 1000pt)
 
 #pagebreak()
