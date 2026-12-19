@@ -158,6 +158,78 @@ making text analysis and processing more efficient.
 - Helps reduce redundancy in text data
 - May sometimes reduce readability or produce inaccurate root words
 
+== Types
+
+/ Porter's Stemmer: Porter's Stemmer is one of the most widely used stemming
+  algorithms in NLP. It removes common suffixes from English words using a set of
+  predefined rules to produce root forms.
+  - Simple, fast and efficient stemming algorithm
+  - Removes common suffixes from words
+  - Mainly designed for the English language
+  - Widely used in text preprocessing tasks
+  - Stemmed words may not always be meaningful dictionary words
+/ Snowball Stemmer: Snowball Stemmer is an improved version of Porter’s Stemmer, also
+  known as Porter2. It is faster, more aggressive, and supports multiple languages
+  for stemming tasks.
+  - Improved and faster version of Porter’s Stemmer
+  - Removes suffixes more effectively
+  - Supports multiple languages
+  - Commonly used for multilingual text processing
+  - Produces more consistent stemming results
+/ Lancaster Stemmer: Lancaster Stemmer is a fast and aggressive stemming algorithm
+  that reduces words to very short root forms using iterative rule-based processing.
+  - Faster and more aggressive than many other stemmers
+  - Applies rules repeatedly to reduce words
+  - Can produce very short or distorted stems
+  - Useful for applications requiring fast text processing
+  - May reduce accuracy due to over-stemming
+/ Regexp Stemmer: Regexp Stemmer is a flexible stemming algorithm that uses regular
+  expressions (regex) to remove word suffixes based on custom rules.
+  - Allows custom stemming rules using regex
+  - Useful for domain-specific text processing
+  - Provides flexible and rule-based stemming
+  - Requires manual rule creation
+  - Can be slower for large datasets
+/ Krovetz Stemmer: Krovetz Stemmer is a linguistically aware stemming algorithm
+  developed by Robert Krovetz. It focuses on preserving the actual meaning of words
+  while converting them into their root forms.
+  - Preserves linguistic meaning more accurately
+  - Handles plural and tense conversions effectively
+  - Produces more meaningful root words
+  - Slower compared to many other stemmers
+  - May be less efficient for very large datasets
+
+#table(
+  columns: (18%, auto, auto),
+  [FEATURE], [STEMMING], [LEMMATIZATION],
+
+  [Output],
+  [Reduces words to their root form, which may not be a valid word],
+  [Reduces words to their base form (lemma), producing a meaningful word],
+
+  [Approach],
+  [Uses simple rule-based methods],
+  [Considers meaning and context of the word],
+
+  [Processing Speed],
+  [Faster and simpler process],
+  [More accurate but computationally heavier],
+
+  [Part of Speech],
+  [Does not consider part of speech],
+  [Uses part of speech and context],
+
+  [Context Awareness],
+  [No context is considered],
+  [Considers the context and part of speech],
+
+  [Output Validity],
+  [May generate non-dictionary words],
+  [Produces valid dictionary words],
+
+  [Example], [Better → Bet], [Better → Good],
+)
+
 #pagebreak()
 
 = LEMMATIZATION
@@ -166,6 +238,57 @@ Lemmatization is a text preprocessing technique in Natural Language Processing (
 that converts words into their base or dictionary form called a lemma. Unlike
 stemming, it considers the meaning and part of speech of words, making the output
 more accurate and meaningful.
+
+== Types
+
+/ Rule Based Lemmatization: In rule-based lemmatization, predefined rules are applied
+  to a word to remove suffixes and get the root form. This approach works well for
+  regular words but may not handle irregularities well.
+/ Dictionary-Based Lemmatization: It uses a predefined dictionary or lexicon such as
+  WordNet to look up the base form of a word. This method is more accurate than
+  rule-based lemmatization because it accounts for exceptions and irregular words.
+/ Machine Learning-Based Lemmatization: It uses algorithms trained on large datasets
+  to automatically identify the base form of words. This approach is highly flexible
+  and can handle irregular words and linguistic nuances better than the rule-based
+  and dictionary-based methods.
+
+#pagebreak()
+
+= FEATURE ENGINEERING
+
+== One-Hot Encoding
+
+One-hot encoding is a simple technique used to represent words or labels as numerical
+vectors.
+
+In one-hot encoding each unique word is mapped to a binary vector where only one
+position has the value 1 and all others are 0. The length of the vector equals the
+size of the vocabulary making each word uniquely identifiable.
+
+#img("../assets/onehot.webp")
+
+== Bag-of-Words (BoW)
+
+In Natural Language Processing (NLP), text data must be converted into numerical form
+so that machine learning algorithms can process it. The Bag of Words (BoW) model is a
+simple and commonly used method for this purpose.
+
+It is a list of all unique words from the entire dataset. Each word in the vocabulary
+corresponds to a feature in the model. Each document is represented as a vector where
+each element shows the frequency of the words from the vocabulary in that document.
+The frequency of each word is used as a feature for the model.
+
+- Converts text (sentence, paragraph, or document) into a collection of words
+- Counts how often each word appears in the text
+- Ignores word order and grammar, focusing only on frequency
+
+== TF-IDF
+
+$
+      "TF" & = "count of a word" / "total num of words" \
+     "IDF" & = log("total documents" / "total num of docs where word is present") \
+  "TF-IDF" & = "TF" * "IDF"
+$
 
 #pagebreak()
 
