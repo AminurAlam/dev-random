@@ -6,7 +6,7 @@
 = SYLLABUS
 
 == Unit I. Regular Expressions and Automata (4 Hr.)
-Introduction to NLP, Regular Expression, Finite State Automata
+Regular Expression, Finite State Automata
 
 == Unit II. Basic Text Processing (8 Hr.)
 Word Tokenization, Normalization, Sentence Segmentation, Named Entity Recognition,
@@ -41,27 +41,295 @@ features for ranking, Search Engine Evaluation, Relevance Feedback
 
 #pagebreak()
 
-= REGEXP AND AUTOMATA
+= STEPS
 
-== Regular Grammar
+- data collection
+  - public (kaggle)
+  - private
+  - forum
+- data preprocessing
+  - Tokenization
+    - sentence
+    - word
+- feature engineering
+  - BOW
+  - TF-IDF
+  - word2vec
+  - SentiNet
+- model
+  - probabilistic
+  - language model
+- evaluation of model
 
-A regular grammar is a formal grammar that generates a regular language. It consists
-of:
-/ Terminals: Symbols used to form strings, such as a and b.
-/ Non-terminals: Variables used in production rules, such as S and A.
-/ Production rules: Rules used to generate strings.
-/ Start symbol: The non-terminal from which derivation begins.
+#line(length: 70%)
 
-== Sample Question
++ lexical analysis
+  - Tokenization
+    - sentence
+    - word
+  - morphological
+    - stemming
+    - lemmatization
++ syntax analysis (grammar, regex)
+  - parsing
++ semantic analysis
+  - POS tagging
++ pragmatic analysis
++ discourse analysis
 
-- starting with `ab` | `ab.*`
-- ending with `ab` | `.*ab` [hard]
-- substring `ab` | `.*ab.*`
-- start with `a` and end with `a` | `a.*a`
-- start and end with same character | `a.*a|b.*b`
-- start and end with diff character | `a.*b|b.*a`
+#pagebreak()
 
-== Arden's Theorem
+= TOKENIZATION
+
+Tokenization is a fundamental process in Natural Language Processing (NLP), essential
+for preparing text data for various analytical and computational tasks. In NLP,
+tokenization involves breaking down a piece of text into smaller, meaningful units
+called tokens. These tokens can be words, subwords, or even characters, depending on
+the specific needs of the task at hand. This article delves into the concept of
+tokenization in NLP, exploring its significance, methods, and applications.
+
+== Importance
+
+/ Simplifies Text Analysis: By breaking text into smaller components, tokenization
+  makes it easier to analyze and process.
+/ Facilitates Feature Extraction: Tokens serve as features for machine learning
+  models, enabling various NLP tasks such as text classification, sentiment analysis,
+  and named entity recognition.
+/ Standardizes Input: Tokenization helps standardize the input text, making it more
+  manageable for algorithms to process.
+
+/ Effective Text Processing: Reduces the size of raw text, resulting in easy and
+  efficient statistical and computational analysis.
+/ Feature extraction: Text data can be represented numerically for algorithmic
+  comprehension by using tokens as features in ML models.
+/ Information Retrieval: Tokenization is essential for indexing and searching in
+  systems that store and retrieve information efficiently based on words or phrases.
+/ Text Analysis: Used in sentiment analysis and named entity recognition, to
+  determine the function and context of individual words in a sentence.
+/ Vocabulary Management: Generates a list of distinct tokens, Helps manage a corpus's
+  vocabulary.
+/ Task-Specific Adaptation: Adapts to need of particular NLP task, Good for
+  summarization and machine translation.
+
+== Types
+
+/ Word Tokenization: Word tokenization is the most commonly used method where text is
+  divided into individual words. It works well for languages with clear word
+  boundaries, like English.
+/ Sub-word Tokenization: This strikes a balance between word and character
+  tokenization by breaking down text into units that are larger than a single
+  character but smaller than a full word. This is useful when dealing with
+  morphologically rich languages or rare words. \ Sub-word tokenization helps to
+  handle out-of-vocabulary words in NLP tasks and for languages that form words by
+  combining smaller units.
+/ Character Tokenization: In Character Tokenization, the textual data is split and
+  converted to a sequence of individual characters. This is beneficial for tasks that
+  require a detailed analysis, such as spelling correction or for tasks with unclear
+  boundaries. It can also be useful for modelling character-level language.
+/ Sentence Tokenization: Sentence tokenization is also a common technique used to
+  make a division of paragraphs or large set of sentences into separated sentences as
+  tokens. This is useful for tasks requiring individual sentence analysis or
+  processing.
+/ N-gram Tokenization: N-gram tokenization splits words into fixed-sized chunks
+  (size = n) of data.
+
+== Tokenization Methods
+
+/ Rule-based Tokenization: Utilizes predefined rules to split text, such as
+  whitespace and punctuation-based rules. \
+  Example: Splitting text at spaces and punctuation marks.
+/ Statistical Tokenization: Employs statistical models to determine the boundaries of
+  tokens, often used for languages without clear word boundaries, like Chinese and
+  Japanese.
+/ Machine Learning-based Tokenization: Uses machine learning algorithms to learn
+  tokenization rules from annotated data, providing flexibility and adaptability to
+  different languages and contexts.
+
+#pagebreak()
+
+= STEMMING
+
+Stemming is a text preprocessing technique in NLP that reduces words to their root or
+base form by removing prefixes and suffixes. It helps simplify and standardize text,
+making text analysis and processing more efficient.
+- Simplifies words into a common root form
+- Improves text processing and analysis efficiency
+- Commonly used in text classification and information retrieval
+- Helps reduce redundancy in text data
+- May sometimes reduce readability or produce inaccurate root words
+
+#pagebreak()
+
+= LEMMATIZATION
+
+Lemmatization is a text preprocessing technique in Natural Language Processing (NLP)
+that converts words into their base or dictionary form called a lemma. Unlike
+stemming, it considers the meaning and part of speech of words, making the output
+more accurate and meaningful.
+
+#pagebreak()
+
+= LEVENSHTEIN DISTANCE
+
+score:
+- addition: 1
+- deletion: 1
+- addition: 1,2
+
+#text(font: "JetBrainsMonoNL NF")[
+  #table(
+    columns: 2,
+    [INS], [NXT],
+    [REP], [DEL],
+  )
+
+  $
+    "NEXT" = min cases(
+      (x-1, y) + 1 display(cases(, , delim: #none)),
+      (x,y-1) + 1 display(cases(, , delim: #none)),
+      (x-1,y-1) + display(
+        cases(
+          0 quad & "if" c_1 = c_2,
+          2 quad & "if" c_1 != c_2,
+        )
+      )
+    )
+  $
+
+  #let eps = table.cell(sym.epsilon)
+  #let cw = 1.8em
+  #let abl = sym.arrow.bl
+  #set table(
+    align: center,
+    // fill: (x, y) => if (x, y) in (0, 5) { luma(80%) },
+  )
+
+  #grid(
+    columns: (auto, 5%, auto, 5%, auto),
+    align: (auto, center + horizon, auto, center + horizon, auto),
+    row-gutter: 10pt,
+    column-gutter: 0pt,
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((2, 3),) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [ ], [ ], [ ], [ ],
+      [C], [3], [ ], [ ], [ ], [ ],
+      [B], [2], [ ], [ ], [ ], [ ],
+      [A], [1], [0], [ ], [ ], [ ],
+      eps, [0], [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+    sym.arrow,
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((2, 2), (3, 3)) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [ ], [ ], [ ], [ ],
+      [C], [3], [ ], [ ], [ ], [ ],
+      [B], [2], [1], [ ], [ ], [ ],
+      [A], [1], [0], [1], [ ], [ ],
+      eps, [0], [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+    sym.arrow,
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((2, 1), (3, 2), (4, 3)) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [ ], [ ], [ ], [ ],
+      [C], [3], [2], [ ], [ ], [ ],
+      [B], [2], [1], [1], [ ], [ ],
+      [A], [1], [0], [1], [2], [ ],
+      eps, [0], [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((2, 0), (3, 1), (4, 2), (5, 3), (6, 4)) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [3], [ ], [ ], [ ],
+      [C], [3], [2], [2], [ ], [ ],
+      [B], [2], [1], [1], [2], [ ],
+      [A], [1], [0], [1], [2], [3],
+      eps, [0], [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+    sym.arrow,
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((3, 0), (4, 1), (5, 2)) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [3], [3], [ ], [ ],
+      [C], [3], [2], [2], [2], [ ],
+      [B], [2], [1], [1], [2], [3],
+      [A], [1], [0], [1], [2], [3],
+      eps, [0], [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+    sym.arrow,
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((4, 0), (5, 1)) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [3], [3], [2], [ ],
+      [C], [3], [2], [2], [2], [3],
+      [B], [2], [1], [1], [2], [3],
+      [A], [1], [0], [1], [2], [3],
+      eps, [0], [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((5, 0),) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [3], [3], [2], [3],
+      [C], [3], [2], [2], [2], [3],
+      [B], [2], [1], [1], [2], [3],
+      [A], [1], [0], [1], [2], [3],
+      eps, [0], [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+    sym.arrow,
+    table(
+      columns: (cw, cw, cw, cw, cw, cw),
+      fill: (x, y) => if (x, y) in ((5, 0), (4, 1), (3, 2), (2, 3), (1, 4)) {
+        green.lighten(40%)
+      } else if x == 0 or y == 5 {
+        luma(80%)
+      },
+      [D], [4], [3], [3], [2], abl,
+      [C], [3], [2], [2], abl, [3],
+      [B], [2], [1], abl, [2], [3],
+      [A], [1], abl, [1], [2], [3],
+      eps, abl, [1], [2], [3], [4],
+      [ ], eps, [A], [S], [D], [F],
+    ),
+  )
+]
 
 #pagebreak()
 
@@ -191,3 +459,106 @@ Steps:
   together quickly produces numbers too small for a computer to store accurately,
   implementations add the logarithms of the probabilities instead. Whichever
   sentiment class gets the highest final score wins.
+
+#pagebreak()
+
+= REGEXP AND AUTOMATA
+
+== Regular Grammar
+
+A regular grammar is a formal grammar that generates a regular language. It consists
+of:
+/ Terminals: Symbols used to form strings, such as a and b.
+/ Non-terminals: Variables used in production rules, such as S and A.
+/ Production rules: Rules used to generate strings.
+/ Start symbol: The non-terminal from which derivation begins.
+
+== Sample Question
+
+- starting with `ab` | `ab.*`
+- ending with `ab` | `.*ab` [hard]
+- substring `ab` | `.*ab.*`
+- start with `a` and end with `a` | `a.*a`
+- start and end with same character | `a.*a|b.*b`
+- start and end with diff character | `a.*b|b.*a`
+
+#pagebreak()
+
+= ARDEN'S THEOREM [TODO: clean]
+
+Arden's Theorem provides a method for solving equations involving regular
+expressions, most commonly used to convert a Finite Automaton (DFA or NFA) into an
+equivalent regular expression.
+
+== Statement
+Let $P$ and $Q$ be two regular expressions over an alphabet $Sigma$. If $P$ does not
+contain the empty string $epsilon$, then the equation:
+
+$ R = Q + R P $
+
+has a unique solution given by:
+
+$ R = Q P^(*) $
+
+== Existence ($R = Q P^(*)$ is a solution)
+
+Substitute $R = Q P^(*)$ into the right-hand side of the equation $R = Q + R P$:
+
+$
+  Q + R P & = Q + (Q P^(*))P \
+          & = Q(epsilon + P^(*) P) \
+          & = Q P^(*) \
+          & = R
+$
+
+Thus, $R = Q P^(*)$ is a valid solution.
+
+== Uniqueness ($R = Q P^(*)$ is the only solution)
+
+Suppose $R$ is any solution satisfying $R = Q + R P$. We will show that $R = Q P^(*)$
+by proving both $Q P^(*) subset.eq R$ and $R subset.eq Q P^(*)$.
+
+/ Step A: Show $Q P^(*) subset.eq R$
+
+  Repeatedly substitute $R = Q + R P$ into itself:
+
+  $
+    R & = Q + R P \
+      & = Q + (Q + R P)P \
+      & = Q + Q P + R P^2 \
+      & = Q + Q P + (Q + R P)P^2 \
+      & = Q + Q P + Q P^2 + R P^3 \
+      & = dots \
+      & = Q + Q P + Q P^2 + dots + Q P^n + R P^(n + 1)
+  $
+
+  // Continuing this $k$ times for any integer $k >= 0$, we get:
+
+  From this expansion, every term $Q P^i$ (for all $i >= 0$) is a subset of $R$.
+  Taking the union over all $i >= 0$:
+
+  $ Q P^(*) = union.big_(i = 0)^(infinity) Q P^i subset.eq R $
+
+/ Step B: Show $R subset.eq Q P^(*)$
+
+  Let $w$ be any string in $R$ with length $v e r t w v e r t = n$. Using the
+  expansion from Step A with $k = n$:
+
+  $ w in Q + Q P + Q P^2 + dots + Q P^n + R P^(n + 1) $
+
+  Since $epsilon in.not P$, every string in $P$ has a length of at least $1$.
+  Consequently, every string in $P^(n + 1)$ (and therefore every string in
+  $R P^(n + 1)$) has a length of at least $n + 1$.
+
+  Because $|w| = n$, it is impossible for $w$ to belong to $R P^(n + 1)$. Therefore,
+  $w$ must belong to the remaining part of the union:
+
+  $ w in Q + Q P + Q P^2 + dots + Q P^n subset.eq Q P^(*) $
+
+  Since $w$ was an arbitrary string in $R$, we have $R subset.eq Q P^(*)$.
+
+/ Combining Step A and Step B:
+  Since $Q P^(*) subset.eq R$ and $R subset.eq Q P^(*)$, it follows that
+  $R = Q P^(*)$ is the unique solution.
+
+#pagebreak()
