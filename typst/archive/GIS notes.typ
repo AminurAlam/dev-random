@@ -55,17 +55,20 @@ these elements are interconnected and are classified into three orders:
   columns: 2,
 
   [COLOR], [TONE],
-  img("assets/colvar.png", width: auto), img("assets/tonevar.png", width: auto),
+  img("../assets/colvar.png", width: auto),
+  img("../assets/tonevar.png", width: auto),
 )
 
 #table(
   columns: 2,
 
   [SHAPE], [SIZE],
-  img("assets/shapevis.png", width: auto), img("assets/sizevis.png", width: auto),
+  img("../assets/shapevis.png", width: auto),
+  img("../assets/sizevis.png", width: auto),
 
   [TEXTURE], [PATTERN],
-  img("assets/texture.png", width: auto), img("assets/pattern.png", width: auto),
+  img("../assets/texture.png", width: auto),
+  img("../assets/pattern.png", width: auto),
 )
 
 = 1.2 DATA VISUALIZATION [TODO]
@@ -238,7 +241,7 @@ eye.
 
 USAGE: see THERMAL SENSOR > APPLICATIONS for details
 
-#figure(img("assets/multi.png", width: auto))
+#figure(img("../assets/multi.png", width: auto))
 
 A hyperspectral image is a highly detailed form of digital imagery that captures
 light data across hundreds of narrow spectral bands. While a multispectral sensor
@@ -278,7 +281,7 @@ and the high cost of the sensors, hyperspectral data is typically used for targe
 scientific research and high-stakes industrial applications rather than
 general-purpose mapping.
 
-#figure(img("assets/hyper.png", width: auto))
+#figure(img("../assets/hyper.png", width: auto))
 
 #pagebreak()
 
@@ -297,21 +300,21 @@ ways to analyze geographic data and improve decision-making.
   columns: 2,
   align: bottom,
   gutter: 0pt,
-  figure(img("assets/Intersect-Tool.png", width: auto), caption: [intersection]),
-  figure(img("assets/Merge-Tool.png", width: auto), caption: [merge]),
+  figure(img("../assets/Intersect-Tool.png", width: auto), caption: [intersection]),
+  figure(img("../assets/Merge-Tool.png", width: auto), caption: [merge]),
 
-  figure(img("assets/Erase-Tool.jpg", width: auto), caption: [erase]),
-  figure(img("assets/Clip-Tool.png", width: auto), caption: [clip]),
+  figure(img("../assets/Erase-Tool.jpg", width: auto), caption: [erase]),
+  figure(img("../assets/Clip-Tool.png", width: auto), caption: [clip]),
 
-  figure(img("assets/Union-Tool.jpg", width: auto), caption: [union]),
-  figure(img("assets/Dissolve-Tool.png", width: auto), caption: [dissolve]),
+  figure(img("../assets/Union-Tool.jpg", width: auto), caption: [union]),
+  figure(img("../assets/Dissolve-Tool.png", width: auto), caption: [dissolve]),
 )
 
 #pagebreak()
 
 = DIGITAL IMAGE PROCESSING SYSTEM STEPS
 
-#figure(img("assets/imgproc.png", width: auto))
+#figure(img("../assets/imgproc.png", width: auto))
 
 / Image Acquisition: In this step, the image is captured by a sensor (such as a
   monochrome or color camera) and digitized, if the output of the camera or sensor is

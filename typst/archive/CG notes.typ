@@ -95,7 +95,7 @@ the edge of the screen.
 
 == Joints
 
-#figure(img("assets/joints.jpg", width: 85%))
+#figure(img("../assets/joints.jpg", width: 85%))
 
 #pagebreak()
 
@@ -103,7 +103,7 @@ the edge of the screen.
 
 == CRT
 
-#figure(img("assets/crt.png", width: 60%))
+#figure(img("../assets/crt.png", width: 60%))
 
 #grid(
   column-gutter: 10pt,
@@ -123,7 +123,7 @@ the edge of the screen.
     - has maximum size (weight)
     - power hungry
   ],
-  figure(img("assets/mag.png", width: auto)),
+  figure(img("../assets/mag.png", width: auto)),
 )
 
 == Plasma Panel Display
@@ -182,7 +182,7 @@ applied.
     - backlight bleeding
     - slow response time
   ],
-  figure(img("assets/lcd.png", width: 65%)),
+  figure(img("../assets/lcd.png", width: 65%)),
 )
 
 == OLED
@@ -216,7 +216,7 @@ than pure LED panels.
     - dim
     - short lifespan
   ],
-  figure(img("assets/oled.png", width: 72%)),
+  figure(img("../assets/oled.png", width: 72%)),
 )
 
 #pagebreak()
@@ -324,19 +324,19 @@ $
   x_"min" <= x <= x_"max" "  " and "  " y_"min" <= y <= y_"max"
 $
 
-#figure(img("assets/pointclip.svg", width: 50%))
+#figure(img("../assets/pointclip.svg", width: 50%))
 
 == Line Clipping (Cohen–Sutherland)
 #grid(
   columns: 2,
-  figure(img("assets/lc1.svg", width: auto)),
-  figure(img("assets/lc2.svg", width: auto)),
+  figure(img("../assets/lc1.svg", width: auto)),
+  figure(img("../assets/lc2.svg", width: auto)),
 
-  figure(img("assets/lc3.svg", width: auto)),
-  figure(img("assets/lc4.svg", width: auto)),
+  figure(img("../assets/lc3.svg", width: auto)),
+  figure(img("../assets/lc4.svg", width: auto)),
 
-  figure(img("assets/lc5.svg", width: auto)),
-  figure(img("assets/lc6.svg", width: auto)),
+  figure(img("../assets/lc5.svg", width: auto)),
+  figure(img("../assets/lc6.svg", width: auto)),
 )
 
 To find intersect coordinate where line is cutoff
@@ -365,7 +365,7 @@ ALGORITHM:
 
 == Polygon Clipping (Sutherland-Hodgman)
 
-#figure(img("assets/pc1.svg", width: auto))
+#figure(img("../assets/pc1.svg", width: auto))
 
 After understanding the concept of line clipping and its algorithms, we can now
 extend the concept of line clipping to polygon clipping, because polygon is a surface
@@ -434,7 +434,7 @@ $
 
 = TRANSFORMATIONS // https://pravin-hub-rgb.github.io/BCA/resources/sem6/cg/unit4/index.html
 
-#figure(img("assets/trans.svg"))
+#figure(img("../assets/trans.svg"))
 
 == 2D
 
@@ -659,7 +659,7 @@ where the goal is to create an immersive and realistic virtual environment.
   ),
 )
 
-#figure(img("assets/projection.jpg", width: 90%))
+#figure(img("../assets/projection.jpg", width: 90%))
 
 == Raster Scan vs Random Scan
 
