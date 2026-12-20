@@ -1,3 +1,4 @@
+#import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 #import "snippets/note.typ": *
 #show: template.with("NLP", depth: 2)
 
@@ -43,23 +44,23 @@ features for ranking, Search Engine Evaluation, Relevance Feedback
 
 = STEPS
 
-- data collection
++ data collection
   - public (kaggle)
   - private
   - forum
-- data preprocessing
++ data preprocessing
   - Tokenization
     - sentence
     - word
-- feature engineering
++ feature engineering
   - BOW
   - TF-IDF
   - word2vec
   - SentiNet
-- model
++ model
   - probabilistic
   - language model
-- evaluation of model
++ evaluation of model
 
 #line(length: 70%)
 
@@ -67,9 +68,9 @@ features for ranking, Search Engine Evaluation, Relevance Feedback
   - Tokenization
     - sentence
     - word
-  - morphological
-    - stemming
-    - lemmatization
++ morphological analysis
+  - stemming
+  - lemmatization
 + syntax analysis (grammar, regex)
   - parsing
 + semantic analysis
@@ -133,7 +134,7 @@ tokenization in NLP, exploring its significance, methods, and applications.
 / N-gram Tokenization: N-gram tokenization splits words into fixed-sized chunks
   (size = n) of data.
 
-== Tokenization Methods
+== Methods
 
 / Rule-based Tokenization: Utilizes predefined rules to split text, such as
   whitespace and punctuation-based rules. \
@@ -147,152 +148,9 @@ tokenization in NLP, exploring its significance, methods, and applications.
 
 #pagebreak()
 
-= STEMMING
+= SPELL CORRECTION
 
-Stemming is a text preprocessing technique in NLP that reduces words to their root or
-base form by removing prefixes and suffixes. It helps simplify and standardize text,
-making text analysis and processing more efficient.
-- Simplifies words into a common root form
-- Improves text processing and analysis efficiency
-- Commonly used in text classification and information retrieval
-- Helps reduce redundancy in text data
-- May sometimes reduce readability or produce inaccurate root words
-
-== Types
-
-/ Porter's Stemmer: Porter's Stemmer is one of the most widely used stemming
-  algorithms in NLP. It removes common suffixes from English words using a set of
-  predefined rules to produce root forms.
-  - Simple, fast and efficient stemming algorithm
-  - Removes common suffixes from words
-  - Mainly designed for the English language
-  - Widely used in text preprocessing tasks
-  - Stemmed words may not always be meaningful dictionary words
-/ Snowball Stemmer: Snowball Stemmer is an improved version of Porter’s Stemmer, also
-  known as Porter2. It is faster, more aggressive, and supports multiple languages
-  for stemming tasks.
-  - Improved and faster version of Porter’s Stemmer
-  - Removes suffixes more effectively
-  - Supports multiple languages
-  - Commonly used for multilingual text processing
-  - Produces more consistent stemming results
-/ Lancaster Stemmer: Lancaster Stemmer is a fast and aggressive stemming algorithm
-  that reduces words to very short root forms using iterative rule-based processing.
-  - Faster and more aggressive than many other stemmers
-  - Applies rules repeatedly to reduce words
-  - Can produce very short or distorted stems
-  - Useful for applications requiring fast text processing
-  - May reduce accuracy due to over-stemming
-/ Regexp Stemmer: Regexp Stemmer is a flexible stemming algorithm that uses regular
-  expressions (regex) to remove word suffixes based on custom rules.
-  - Allows custom stemming rules using regex
-  - Useful for domain-specific text processing
-  - Provides flexible and rule-based stemming
-  - Requires manual rule creation
-  - Can be slower for large datasets
-/ Krovetz Stemmer: Krovetz Stemmer is a linguistically aware stemming algorithm
-  developed by Robert Krovetz. It focuses on preserving the actual meaning of words
-  while converting them into their root forms.
-  - Preserves linguistic meaning more accurately
-  - Handles plural and tense conversions effectively
-  - Produces more meaningful root words
-  - Slower compared to many other stemmers
-  - May be less efficient for very large datasets
-
-#table(
-  columns: (18%, auto, auto),
-  [FEATURE], [STEMMING], [LEMMATIZATION],
-
-  [Output],
-  [Reduces words to their root form, which may not be a valid word],
-  [Reduces words to their base form (lemma), producing a meaningful word],
-
-  [Approach],
-  [Uses simple rule-based methods],
-  [Considers meaning and context of the word],
-
-  [Processing Speed],
-  [Faster and simpler process],
-  [More accurate but computationally heavier],
-
-  [Part of Speech],
-  [Does not consider part of speech],
-  [Uses part of speech and context],
-
-  [Context Awareness],
-  [No context is considered],
-  [Considers the context and part of speech],
-
-  [Output Validity],
-  [May generate non-dictionary words],
-  [Produces valid dictionary words],
-
-  [Example], [Better → Bet], [Better → Good],
-)
-
-#pagebreak()
-
-= LEMMATIZATION
-
-Lemmatization is a text preprocessing technique in Natural Language Processing (NLP)
-that converts words into their base or dictionary form called a lemma. Unlike
-stemming, it considers the meaning and part of speech of words, making the output
-more accurate and meaningful.
-
-== Types
-
-/ Rule Based Lemmatization: In rule-based lemmatization, predefined rules are applied
-  to a word to remove suffixes and get the root form. This approach works well for
-  regular words but may not handle irregularities well.
-/ Dictionary-Based Lemmatization: It uses a predefined dictionary or lexicon such as
-  WordNet to look up the base form of a word. This method is more accurate than
-  rule-based lemmatization because it accounts for exceptions and irregular words.
-/ Machine Learning-Based Lemmatization: It uses algorithms trained on large datasets
-  to automatically identify the base form of words. This approach is highly flexible
-  and can handle irregular words and linguistic nuances better than the rule-based
-  and dictionary-based methods.
-
-#pagebreak()
-
-= FEATURE ENGINEERING
-
-== One-Hot Encoding
-
-One-hot encoding is a simple technique used to represent words or labels as numerical
-vectors.
-
-In one-hot encoding each unique word is mapped to a binary vector where only one
-position has the value 1 and all others are 0. The length of the vector equals the
-size of the vocabulary making each word uniquely identifiable.
-
-#img("../assets/onehot.webp")
-
-== Bag-of-Words (BoW)
-
-In Natural Language Processing (NLP), text data must be converted into numerical form
-so that machine learning algorithms can process it. The Bag of Words (BoW) model is a
-simple and commonly used method for this purpose.
-
-It is a list of all unique words from the entire dataset. Each word in the vocabulary
-corresponds to a feature in the model. Each document is represented as a vector where
-each element shows the frequency of the words from the vocabulary in that document.
-The frequency of each word is used as a feature for the model.
-
-- Converts text (sentence, paragraph, or document) into a collection of words
-- Counts how often each word appears in the text
-- Ignores word order and grammar, focusing only on frequency
-
-== TF-IDF
-
-$
-      "TF" & = "count of a word" / "total num of words" \
-     "IDF" & = log("total documents" / "total num of docs where word is present") \
-  "TF-IDF" & = "TF" * "IDF"
-$
-
-#pagebreak()
-
-= LEVENSHTEIN DISTANCE
+== Levenshtein Distance
 
 score:
 - addition: 1
@@ -456,6 +314,376 @@ score:
 
 #pagebreak()
 
+= STOP WORD REMOVAL
+
+Stop words are frequently occurring words such as “is”, “the”, “and”, and “of” that
+may contribute little to certain text analysis tasks. Removing them is a common NLP
+preprocessing technique used to reduce unnecessary tokens and focus on relevant
+words.
+- Stop words are high-frequency, low-meaning words in text data
+- They are often removed during preprocessing in NLP pipelines
+- Removal helps improve efficiency and model performance in many tasks
+- Different libraries provide built-in stopword lists (NLTK, SpaCy, etc.)
+
+#figure(diagram(
+  spacing: 15pt,
+  cell-size: (80mm, 20mm),
+  edge-stroke: 1pt,
+  node-stroke: 1pt,
+  node-inset: 8pt,
+  node-corner-radius: 5pt,
+  node((0, 0), "This is a simple example showing how stop word removal works."),
+  edge([], "-|>"),
+  node((0, 1), "simple example showing stop word removal works"),
+))
+
+#pagebreak()
+
+= STEMMING
+
+Stemming is a text preprocessing technique in NLP that reduces words to their root or
+base form by removing prefixes and suffixes. It helps simplify and standardize text,
+making text analysis and processing more efficient.
+- Simplifies words into a common root form
+- Improves text processing and analysis efficiency
+- Commonly used in text classification and information retrieval
+- Helps reduce redundancy in text data
+- May sometimes reduce readability or produce inaccurate root words
+
+== Types
+
+/ Porter's Stemmer: Porter's Stemmer is one of the most widely used stemming
+  algorithms in NLP. It removes common suffixes from English words using a set of
+  predefined rules to produce root forms.
+  - Simple, fast and efficient stemming algorithm
+  - Removes common suffixes from words
+  - Mainly designed for the English language
+  - Widely used in text preprocessing tasks
+  - Stemmed words may not always be meaningful dictionary words
+/ Snowball Stemmer: Snowball Stemmer is an improved version of Porter’s Stemmer, also
+  known as Porter2. It is faster, more aggressive, and supports multiple languages
+  for stemming tasks.
+  - Improved and faster version of Porter’s Stemmer
+  - Removes suffixes more effectively
+  - Supports multiple languages
+  - Commonly used for multilingual text processing
+  - Produces more consistent stemming results
+/ Lancaster Stemmer: Lancaster Stemmer is a fast and aggressive stemming algorithm
+  that reduces words to very short root forms using iterative rule-based processing.
+  - Faster and more aggressive than many other stemmers
+  - Applies rules repeatedly to reduce words
+  - Can produce very short or distorted stems
+  - Useful for applications requiring fast text processing
+  - May reduce accuracy due to over-stemming
+/ Regexp Stemmer: Regexp Stemmer is a flexible stemming algorithm that uses regular
+  expressions (regex) to remove word suffixes based on custom rules.
+  - Allows custom stemming rules using regex
+  - Useful for domain-specific text processing
+  - Provides flexible and rule-based stemming
+  - Requires manual rule creation
+  - Can be slower for large datasets
+/ Krovetz Stemmer: Krovetz Stemmer is a linguistically aware stemming algorithm
+  developed by Robert Krovetz. It focuses on preserving the actual meaning of words
+  while converting them into their root forms.
+  - Preserves linguistic meaning more accurately
+  - Handles plural and tense conversions effectively
+  - Produces more meaningful root words
+  - Slower compared to many other stemmers
+  - May be less efficient for very large datasets
+
+== Applications
+
+/ Search Engines: Stemming improves query matching by treating different
+  morphological forms of a word as the same term, thereby increasing recall in search
+  results.
+/ Information Retrieval Systems: It helps retrieve relevant documents even when query
+  terms and document terms differ in grammatical form.
+/ Document Indexing: It reduces the number of unique terms stored in indexes,
+  improving storage efficiency and retrieval speed.
+/ Text Classification: It simplifies feature representation by grouping related word
+  forms under a single stem.
+/ Keyword Matching Systems: Stemming enables approximate matching of keywords in
+  rule-based or lightweight NLP systems.
+
+#pagebreak()
+
+= LEMMATIZATION
+
+Lemmatization is a text preprocessing technique in Natural Language Processing (NLP)
+that converts words into their base or dictionary form called a lemma. Unlike
+stemming, it considers the meaning and part of speech of words, making the output
+more accurate and meaningful.
+
+For instance:
+- The word "better" has "good" as its lemma. This link is missed by stemming, as it
+  requires a dictionary look-up.
+- The word "walk" is the base form for the word "walking", and hence this is matched
+  in both stemming and lemmatization.
+- The word "meeting" can be either the base form of a noun or a form of a verb ("to
+  meet") depending on the context. eg: "in our last meeting" or "We are meeting again
+  tomorrow". Unlike stemming, lemmatization attempts to select the correct lemma
+  depending on the context.
+
+== Types
+
+/ Rule Based Lemmatization: In rule-based lemmatization, predefined rules are applied
+  to a word to remove suffixes and get the root form. This approach works well for
+  regular words but may not handle irregularities well.
+/ Dictionary-Based Lemmatization: It uses a predefined dictionary or lexicon such as
+  WordNet to look up the base form of a word. This method is more accurate than
+  rule-based lemmatization because it accounts for exceptions and irregular words.
+/ Machine Learning-Based Lemmatization: It uses algorithms trained on large datasets
+  to automatically identify the base form of words. This approach is highly flexible
+  and can handle irregular words and linguistic nuances better than the rule-based
+  and dictionary-based methods.
+
+== Advantages
+
+- Reduces the number of unique words in datasets
+- Improves memory and computational efficiency
+- Enhances search and information retrieval accuracy
+- Makes text data more consistent for NLP models
+- Improves prediction accuracy and context understanding
+
+== Disadvantages
+
+- Slower than stemming because of dictionary and grammar analysis
+- Not ideal for real-time applications requiring fast processing
+- Can produce ambiguous results for words with multiple meanings
+- Requires more computational resources compared to simpler techniques
+
+#pagebreak()
+
+= STEMMING VS LEMMATIZATION
+
+#table(
+  columns: (22%, auto, auto),
+  [ASPECT], [STEMMING], [LEMMATIZATION],
+
+  [Definition],
+  [Reduces words to their root form (stem)],
+  [Converts words to their base or dictionary form (lemma)],
+
+  [Output Validity],
+  [May generate non-dictionary words],
+  [Produces valid dictionary words],
+
+  [Complexity],
+  [Lower complexity, context-agnostic],
+  [Higher complexity, context-aware],
+
+  [Algorithms],
+  [Uses rule-based algorithms like Porter, Snowball and Lancaster Stemmers],
+  [Uses dictionaries, context and morphological analysis],
+
+  [Context Awareness],
+  [No context is considered],
+  [Considers the context and part of speech],
+
+  [Part of Speech],
+  [Does not consider part of speech],
+  [Uses part of speech and context],
+
+  [Processing Speed],
+  [Faster and simpler process],
+  [More accurate but computationally heavier],
+
+  [Accuracy],
+  [Less accurate, may produce non-meaningful stems],
+  [Produces more accurate and meaningful words],
+
+  [Use in Search Engines],
+  [Useful for quick search indexing],
+  [Better search results through understanding context],
+
+  [Text Analysis],
+  [Used for initial stages of preprocessing to reduce word variability],
+  [Essential for tasks needing accurate word forms (e.g., sentiment analysis, topic
+    modeling)],
+
+  [Machine Translation],
+  [Less common due to potential inaccuracy],
+  [Helps in producing grammatically correct translations],
+
+  [Information Retrieval],
+  [Useful for reducing data dimensionality],
+  [Suitable for detailed and precise analysis],
+
+  [Output Example],
+  ["Running" → "run" or "runn", "Better" → "bett"],
+  ["Running" → "run", "Better" → "good"],
+)
+
+#pagebreak()
+
+= POS TAGGING
+
+Parts of Speech (PoS) tagging is a fundamental task in Natural Language Processing
+(NLP) where each word in a sentence is assigned a grammatical category such as noun,
+verb, adjective or adverb.
+- This process help machines to understand the structure and meaning of sentences by
+  identifying the roles of words and their relationships.
+- Analyzes the context of words to determine their correct part of speech
+- Improves text analysis, parsing, machine translation, and information extraction
+- Widely used in text classification, sentiment analysis, chatbots, and search engine
+
+== Types
+
+/ Rule-Based Tagging: Rule-based POS tagging assigns POS tags based on predefined
+  grammatical rules. These rules are crafted based on morphological features (like
+  word endings) and syntactic context, making the approach highly interpretable and
+  transparent.
+/ Transformation-Based Tagging: TBT refines POS tags through a series of
+  context-based transformations. Unlike statistical taggers that rely on
+  probabilities or rule-based taggers, it starts with initial tags and improves them
+  iteratively by applying transformation rules.
+
+/ Statistical POS Tagging: It uses probabilistic models to assign grammatical
+  categories (e.g noun, verb, adjective) to words in a text. Unlike rule-based
+  methods which rely on handcrafted rules, it learns patterns from large annotated
+  corpora using machine learning techniques. \
+  These models calculate the likelihood of a tag based on a word and its context,
+  helping to resolve ambiguities and handle complex grammar. Common models include:
+  - Hidden Markov Models (HMMs)
+  - Conditional Random Fields (CRFs)
+
+== Advantages
+
+/ Text Simplification: POS tagging can break down complex sentences into simpler
+  parts, making them easier to understand.
+/ Improved Search: It improves information retrieval by categorizing words, making it
+  easier to index and search text.
+/ Named Entity Recognition (NER): It helps identify names, places and organizations
+  by recognizing the role of words in a sentence.
+
+== Challenges
+
+/ Ambiguity: Words can have multiple meanings depending on the context which can make
+  tagging difficult.
+/ Idiomatic Expressions: Informal language and idioms may be hard to tag correctly.
+/ Out-of-Vocabulary Words: Words that haven’t been seen before can lead to incorrect
+  tagging.
+/ Domain Dependence: Models may not work well outside the specific language domain
+  they were trained on.
+
+#pagebreak()
+
+= NAMED ENTITY RECOGNITION
+
+Named Entity Recognition (NER) in NLP focuses on identifying and categorizing
+important information known as entities in text. These entities can be names of
+people, places, organizations, dates, etc. It helps in transforming unstructured text
+into structured information which helps in tasks like text summarization, knowledge
+graph creation and question answering.
+
+It helps in handling ambiguity by analyzing surrounding words, structure of sentence
+and the overall context to make the correct classification. It means context can
+change based on entity’s meaning.
+
+== Methods of Named Entity Recognition
+
+/ Lexicon Based Method: This method uses a dictionary of known entity names. This
+  process involves checking if any of these words are present in a given text.
+  However, this approach isn't commonly used because it requires constant updating
+  and careful maintenance of the dictionary to stay accurate and effective.
+/ Rule Based Method: It uses a set of predefined rules which helps in extraction of
+  information. These rules are based on patterns and context. Pattern-based rules
+  focus on the structure and form of words helps in looking at their morphological
+  patterns. On the other hand context-based rules focus on the surrounding words or
+  the context in which a word appears within the text document.
+/ Machine Learning-Based Method: There are two main types of category in this:
+  / Multi-Class Classification: Trains a classifier to assign each entity to
+    predefined categories using labeled data.
+  / Conditional Random Field (CRF): It is implemented by both NLP Speech Tagger and
+    NLTK. It is a probabilistic model that understands the sequence and context of
+    words which helps in making entity prediction more accurate.
+/ Deep Learning Based Method:
+  / Word Embeddings: Represent words as dense vectors that capture semantic meaning.
+  / Neural Networks: Models like BiLSTM, CNN and Transformers learn contextual
+    patterns automatically.
+  / High Accuracy: Performs well on large and diverse datasets.
+
+#pagebreak()
+
+= FEATURE ENGINEERING (TRADITIONAL)
+
+In Feature Engineering, our main agenda is to represent the text in the numeric
+vector in such a way that the ML algorithm can understand the text attribute. In NLP
+this process of feature engineering is known as Text Representation or Text
+Vectorization.
+
+The conventional method assigns each distinct vocabulary word a unique ID and uses
+these IDs to represent words in a sentence. Since every vocabulary word becomes a
+feature, a large vocabulary results in a high-dimensional feature space.
+
+== One-Hot Encoding
+
+One-hot encoding is a simple technique used to represent words or labels as numerical
+vectors.
+
+In one-hot encoding each unique word is mapped to a binary vector where only one
+position has the value 1 and all others are 0. The length of the vector equals the
+size of the vocabulary making each word uniquely identifiable.
+
+#align(center, img("../assets/onehot.webp", width: 80%))
+
+== Bag-of-Words (BoW)
+
+In Natural Language Processing (NLP), text data must be converted into numerical form
+so that machine learning algorithms can process it. The Bag of Words (BoW) model is a
+simple and commonly used method for this purpose.
+
+It is a list of all unique words from the entire dataset. Each word in the vocabulary
+corresponds to a feature in the model. Each document is represented as a vector where
+each element shows the frequency of the words from the vocabulary in that document.
+The frequency of each word is used as a feature for the model.
+
+- Converts text (sentence, paragraph, or document) into a collection of words
+- Counts how often each word appears in the text
+- Ignores word order and grammar, focusing only on frequency
+
+/ Advantages:
+  / Simplicity: It is easy to implement and computationally efficient.
+  / Versatility: It can be used for various NLP tasks such as text classification,
+    sentiment analysis and document clustering.
+  / Interpretability: The resulting vectors are interpretable which makes it easy to
+    understand which words are most important in a document.
+
+/ Limitations:
+  / Loss of Context: It ignores word order and context which means it might miss
+    important relationships between words.
+  / Sparsity: When working with large datasets, most word vectors will be sparse
+    (containing mostly zeros) which can lead to inefficiency.
+  / Limited Semantic Understanding: The model doesn’t capture the meaning of words
+    which can be important for some NLP tasks.
+
+== Bag of n-grams
+
+In Bag of Words, there is no consideration of the phrases or word order. Bag of
+n-gram tries to solve this problem by breaking text into chunks of n continuous
+words.
+
+== TF-IDF
+
+/ Term Frequency (TF): TF measures how often a word occurs in the given document. it
+  is the ratio of the number of occurrences of a term or word (t) in a given document
+  (d) to the total number of terms in a given document (d).
+/ Inverse document frequency (IDF): IDF measures the importance of the word across
+  the corpus. it down the weight of the terms, which commonly occur in the corpus,
+  and up the weight of rare terms.
+
+$
+      "TF" & = "count of a word" / "total num of words" \
+     "IDF" & = log("total documents" / "total num of docs where word is present") \
+  "TF-IDF" & = "TF" * "IDF"
+$
+
+#pagebreak()
+
+= FEATURE ENGINEERING (WORD EMBEDDINGS)
+
+#pagebreak()
+
 = SENTIMENT ANALYSIS
 
 Sentiment analysis is a Natural Language Processing (NLP) technique used to determine
@@ -538,6 +766,94 @@ and support tickets at scale.
 
 #pagebreak()
 
+= SENTIMENT ANALYSIS METRICS
+
+Evaluating a sentiment analysis model depends on how the task is framed most commonly
+as a classification problem (Positive / Negative / Neutral), though sometimes as a
+regression or ordinal scale problem (eg: 1 to 5 stars).
+
+== Core Classification Metrics (Most Common)
+
+For standard polarity classification (Positive, Negative, Neutral), predictions fall
+into four buckets: True Positives (TP), True Negatives (TN), False Positives (FP),
+and False Negatives (FN).
+
+#[
+  #let TP = [TP]
+  #let TN = [TN]
+  #let FP = [TP]
+  #let FN = [TN]
+
+  #table(
+    columns: (auto, auto),
+    inset: 20pt,
+    [METRIC], [FORMULA],
+
+    [Accuracy], $display((TP + TN) / (TP + TN + FP + FN))$,
+
+    [Precision], $display(TP / (TP + FP))$,
+
+    [Recall], $display(TP / (TP + FN))$,
+
+    [F1-Score],
+    $display(2 times ("Precision" times "Recall") / ("Precision" + "Recall"))$,
+  )
+]
+
+== Multi-Class Averaging Methods
+
+When you have three or more classes (like Positive, Negative, and Neutral),
+Precision, Recall, and F1-Score are computed per class and combined using one of
+three averaging strategies:
+
+/ Macro Average: Calculates the metric for each class independently, then takes the
+  unweighted mean. This treats rare classes (eg: a small number of Negative reviews)
+  just as seriously as common ones.
+/ Weighted Average: Averages each class's metric weighted by the number of true
+  examples (support) in that class. Better reflects overall performance on the real
+  distribution of your data.
+/ Micro Average: Pools all TPs, FPs, and FNs globally across all classes before
+  computing the metric. For single-label sentiment classification, Micro F1 is equal
+  to overall Accuracy.
+
+== Diagnostic & Threshold-Independent Metrics
+
+/ Confusion Matrix: A grid showing actual labels vs.~predicted labels. It is
+  especially useful for spotting where errors happen for instance, whether the model
+  frequently confuses Neutral reviews with Positive ones, or Negative with Positive
+  (a much worse error).
+/ ROC-AUC (Receiver Operating Characteristic -- Area Under Curve): Measures how well
+  the model separates classes across all probability thresholds (usually done
+  One-vs-Rest for multi-class sentiment). An AUC of `0.5` is random guessing, while
+  `1.0` is perfect separation.
+/ Log Loss (Cross-Entropy Loss): Evaluates the confidence of the model's predicted
+  probabilities, heavily penalizing predictions that are both confident and wrong.
+
+== Metrics for Fine-Grained / Star-Rating Sentiment
+
+If your model predicts an intensity score or star rating (eg: 1 to 5 stars), standard
+accuracy treats predicting 4 stars for a 5-star review as just as wrong as predicting
+1 star. These metrics account for distance:
+
+/ Mean Absolute Error (MAE): Average absolute difference between predicted and actual
+  scores.
+/ Mean Squared Error (MSE) / RMSE: Like MAE, but squares the errors penalizing
+  extreme mistakes (predicting 1 star for a 5-star review) much more heavily.
+/ Cohen's Kappa (Weighted): Measures agreement between the model and human labels
+  while correcting for agreement that happens purely by chance.
+
+== Choosing the Right Metric
+
+/ Balanced dataset (eg: 50% Positive, 50% Negative): Accuracy and F1-Score are both
+  reliable.
+/ Imbalanced dataset (eg: 85% Positive, 15% Negative): Use Macro F1-Score and inspect
+  the Confusion Matrix a dummy model that always predicts "Positive" would still
+  score 85% accuracy while catching zero negative feedback.
+/ Probabilistic models (like Naive Bayes): Pair F1-Score with Log Loss or ROC-AUC to
+  check how well-calibrated the model's probabilities are.
+
+#pagebreak()
+
 = NAIVE BAYES SENTIMENT ANALYSIS
 
 Naive Bayes is one of the classic, foundational machine learning algorithms used for
@@ -551,7 +867,7 @@ $
   P("Sentiment" | "Words") = (P("Words" | "Sentiment") times P("Sentiment")) / P("Words")
 $
 
-/ $P("Sentiment" | "Words")$: The probability of the sentiment (e.g., Positive) given
+/ $P("Sentiment" | "Words")$: The probability of the sentiment (eg: Positive) given
   the words in the text.
 / $P("Words" | "Sentiment")$: How likely those specific words are to appear in a
   Positive review.
