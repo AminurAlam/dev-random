@@ -2,6 +2,8 @@
 #import "snippets/note.typ": *
 #show: template.with("NLP", depth: 2)
 
+#set figure(numbering: none)
+
 #pagebreak()
 
 = SYLLABUS
@@ -407,6 +409,13 @@ making text analysis and processing more efficient.
 
 #pagebreak()
 
+= PORTER STEMMER
+
+#import "porter_stemmer.typ" as porter_stemmer
+#porter_stemmer
+
+#pagebreak()
+
 = LEMMATIZATION
 
 Lemmatization is a text preprocessing technique in Natural Language Processing (NLP)
@@ -498,7 +507,7 @@ For instance:
 
   [Text Analysis],
   [Used for initial stages of preprocessing to reduce word variability],
-  [Essential for tasks needing accurate word forms (e.g., sentiment analysis, topic
+  [Essential for tasks needing accurate word forms (eg: sentiment analysis, topic
     modeling)],
 
   [Machine Translation],
@@ -625,7 +634,7 @@ In one-hot encoding each unique word is mapped to a binary vector where only one
 position has the value 1 and all others are 0. The length of the vector equals the
 size of the vocabulary making each word uniquely identifiable.
 
-#align(center, img("../assets/onehot.webp", width: 80%))
+#img("assets/onehot.webp", width: 80%)
 
 == Bag-of-Words (BoW)
 
@@ -681,6 +690,132 @@ $
 #pagebreak()
 
 = FEATURE ENGINEERING (WORD EMBEDDINGS)
+
+== Word2Vec
+
+In natural language processing, Word2Vec is a technique for obtaining vector
+representations of words as word embeddings. This helps computers understand the
+piece of text. These vectors capture information about the meaning of a word based on
+its surrounding words in a piece of text. Once trained, the model can be used to find
+words with similar meanings or usage, while its embeddings can serve as inputs to
+systems for search and classification.
+
+Word2Vec relies on the distributional hypothesis: "linguistic items with similar
+distributions have similar meanings". If a model scans millions of sentences like
+"The #box(line(length: 1.2cm)) chased the mouse" and "The #box(line(length: 1.2cm))
+sat on the mat," it learns that words filling those blanks share semantic properties.
+Because the resulting representations are vectors, relationships between words show
+up as consistent directions in space. The classic example is vector arithmetic:
+
+#figure(
+  img("assets/w2v.jpg", width: 40%),
+  caption: "Visual illustration of word embeddings",
+)
+
+Word2Vec uses a simple, shallow neural network (just one hidden layer) trained on a
+fake prediction task. Once training is complete, the prediction layer is discarded
+and the learned weights become the word vectors. It can be trained in one of two
+ways:
+
+#grid(
+  columns: (66%, auto),
+  gutter: 20pt,
+  terms.item("CBOW (Continuous Bag of Words)", [The idea of CBOW is to represent each
+    word with a vector, such that it is possible to predict a word using the sum of
+    the vectors of its neighbors. Specifically, for each word $w_i$ in the corpus,
+    the one-hot encoding of the word is used as the input to the neural network. The
+    output of the neural network is a probability distribution over the dictionary,
+    representing a prediction of individual words in the neighborhood of $w_i$.]),
+  figure(img("assets/cbow.svg"), caption: [The word "loves" is the target word to
+    predict based on the surrounding words.]),
+
+  terms.item("Skip Gram", [The idea of skip-gram is to represent each word with a
+    vector, such that it is possible to predict the vectors of its neighbors using
+    the vector of a word. \
+    The architecture is same as CBOW, but the input and the output are switched.
+    Specifically, for each word $w_i$ in the corpus, the one-hot encoding of the word
+    is used as the input to the neural network. The output of the neural network is a
+    probability distribution over the dictionary, representing a prediction of
+    individual words in the neighborhood of $w_i$.]),
+  figure(img("assets/skip-gram.svg"), caption: [The word "loves" is the target word
+    used to predict similarity to its surrounding words.]),
+)
+
+== Pre-Trained Word Embeddings [TODO]
+
++ / GloVe: GloVe learns word vectors from global word-word co-occurrence statistics.
+    It builds a co-occurrence matrix showing how often words appear together, then
+    learns vectors that capture these patterns.
++ / Fasttext: FastText extends Word2Vec by representing words using character
+    n-grams. This helps capture both semantic and morphological information, and
+    allows representations to be generated for previously unseen words. \
+    FastText extends traditional word embedding models by representing words as
+    collections of character n-grams rather than treating them as single units. This
+    approach helps capture word structure and generate embeddings for unseen words.
++ / BERT (Bidirectional Encoder Representations from Transformers): BERT is a
+    commonly used state-of-the-art deep learning model for various NLP tasks. \
+    Old models used to read text in only one direction (mostly left to right). But
+    BERT has a bidirectionality feature that enables to processing of the text from
+    both directions i.e. left to right and right to left. For this feature, BERT can
+    effectively analyze the context of each word by considering all the words in the
+    sentence.
+
+#pagebreak()
+
+= SEMANTIC ANALYSIS
+
+// https://www.geeksforgeeks.org/nlp/understanding-semantic-analysis-nlp/
+
+Semantic Analysis is a subfield of Natural Language Processing (NLP) that attempts to
+understand the meaning of Natural Language. Understanding Natural Language might seem
+a straightforward process to us as humans. However, due to the vast complexity and
+subjectivity involved in human language, interpreting it is quite a complicated task
+for machines. Semantic Analysis of Natural Language captures the meaning of the given
+text while taking into account context, logical structuring of sentences and grammar
+roles.
+
+Semantic Analysis of Natural Language can be classified into two broad parts:
+/ Lexical Semantic Analysis: Lexical Semantic Analysis involves understanding the
+  meaning of each word of the text individually. It basically refers to fetching the
+  dictionary meaning that a word in the text is deputed to carry.
+/ Compositional Semantics Analysis: Although knowing the meaning of each word of the
+  text is essential, it is not sufficient to completely understand the meaning of the
+  text. Hence, under Compositional Semantics Analysis, we try to understand how
+  combinations of individual words form the meaning of the text.
+
+== Tasks involved in Semantic Analysis
+
+/ Word Sense Disambiguation: In Natural Language, the meaning of a word may vary as
+  per its usage in sentences and the context of the text. Word Sense Disambiguation
+  involves interpreting the meaning of a word based upon the context of its
+  occurrence in a text. Thus, the ability of a machine to overcome the ambiguity
+  involved in identifying the meaning of a word based on its usage and context is
+  called Word Sense Disambiguation.
+/ Relationship Extraction: Another important task involved in Semantic Analysis is
+  Relationship Extracting. It involves firstly identifying various entities present
+  in the sentence and then extracting the relationships between those entities.
+
+== Elements of Semantic Analysis
+
+/ Hyponymy: A term that is an instance of a generic term. They can be understood by
+  taking class-object as an analogy. \
+  example: `Color` is a hypernymy while `grey`, `blue`, `red`, etc, are its hyponyms.
+/ Homonymy: Two or more lexical terms with the same spellings but completely distinct
+  in meaning. For example: `Rose` might mean `the past form of rise` or `a flower`, -
+  same spelling but different meanings; hence, `rose` is a homonymy.
+/ Synonymy: When two or more lexical terms that might be spelt distinctly have the
+  same or similar meaning, they are called Synonymy. For example: (Job, Occupation),
+  (Large, Big), (Stop, Halt).
+/ Antonymy: A pair of lexical terms that have contrasting meanings - they are
+  symmetric to a semantic axis. For example: (Day, Night), (Hot, Cold), (Large,
+  Small).
+/ Polysemy: Lexical terms that have the same spelling but multiple closely related
+  meanings. It differs from homonymy because the meanings of the terms need not be
+  closely related in the case of homonymy. For example: `man` may mean `the human
+  species` or `a male human` or `an adult male human` - since all these different
+  meanings bear a close association, the lexical term `man` is a polysemy.
+/ Meronomy: A relationship wherein one lexical term is a constituent of some larger
+  entity. For example: `Wheel` is a meronym of `Automobile`
 
 #pagebreak()
 
@@ -854,6 +989,98 @@ accuracy treats predicting 4 stars for a 5-star review as just as wrong as predi
 
 #pagebreak()
 
+= SENTICNET
+
+SenticNet is a publicly available knowledge base and AI framework designed for
+sentiment analysis and emotion AI. Unlike word2vec, which learns word meaning purely
+from statistical patterns in text, SenticNet maps natural language concepts to
+structured commonsense and emotional metadata.
+
+Traditional keyword-based sentiment analysis fails when emotions are expressed
+implicitly rather than through obvious words like "good" or "bad". SenticNet solves
+this by moving from the word level to the concept level. Instead of simply counting
+words, it decomposes text into underlying concepts and looks up what those concepts
+relate to and how they make people feel.
+
+#grid(
+  columns: (55%, auto),
+  [
+    == Hourglass Representation
+
+    At the heart of SenticNet is a biologically inspired psychological model called
+    the Hourglass of Emotions. Rather than labeling text with a single flat bucket
+    (like just positive or negative), it measures every concept along four
+    independent affective dimensions (called sentics):
+
+    / Pleasantness: How positive or negative the experience feels (eg: joy vs.
+      grief).
+    / Attention: How much focus or interest it draws (eg: interest vs. boredom).
+    / Sensitivity: The level of emotional intensity or arousal (eg: anger vs. fear).
+    / Aptitude: Confidence, trust, or social disposition toward something (eg: trust
+      vs. disgust).
+
+    From these scores, SenticNet outputs structured information for any concept or
+    phrase including its polarity score (typically ranging from negative to
+    positive), mood tags (such as `#joy` or `#delight`), and semantically related
+    concepts.
+
+  ],
+  img("assets/hourglass.jpg"),
+)
+
+/ Strengths: Because it relies on structured commonsense rules and explicit emotion
+  scores, it is highly transparent you can inspect why a system labeled a sentence as
+  positive or negative. It also supports multilingual analysis and performs well on
+  nuanced tasks like sarcasm detection, emotion classification, and mental health
+  prediction.
+/ Trade-offs: Maintaining and expanding a symbolic knowledge base is more structured
+  and complex than simply training an end-to-end neural network on raw text. For
+  open-ended text generation or broad reasoning outside affective computing,
+  general-purpose LLMs are much more flexible.
+
+#table(
+  columns: (19%, auto, auto),
+  [FEATURE], [WORD2VEC], [SENTICNET],
+
+  [Core Nature],
+  [Unsupervised machine learning model / embedding algorithm],
+  [Public knowledge base & neurosymbolic AI framework],
+
+  [Primary Goal],
+  [General-purpose semantic & syntactic representation for any NLP task],
+  [Sentiment analysis, emotion recognition, and commonsense affective reasoning],
+
+  [How It Learns],
+  [Purely statistical: predicts words from neighboring words in raw text (CBOW /
+    Skip-gram)],
+  [Neurosymbolic: combines neural models with structured symbolic commonsense rules
+    and primitives],
+
+  [Unit of Analysis],
+  [Individual words (tokens)],
+  [Single-word and multi-word concepts (eg: \"cold feet\", \"flat tire\") mapped to
+    primitives],
+
+  [Output Format],
+  [Dense numerical vector (typically 100--300 abstract dimensions)],
+  [Interpretable metadata: polarity score, 4 sentic emotion dimensions, mood tags,
+    related concepts],
+
+  [Interpretability],
+  [Low (Black-box): individual numbers inside a vector have no human-readable
+    meaning],
+  [High (Explainable): you can inspect the exact concepts, primitives, and emotion
+    scores driving a label],
+
+  [Handling Antonyms / Sentiment],
+  [Weak out of the box---words like \"good\" and \"bad\" appear in similar contexts,
+    so their vectors often sit close together],
+  [Strong---explicitly separates emotional polarity and intent (eg: pleasantness,
+    sensitivity)],
+)
+
+#pagebreak()
+
 = NAIVE BAYES SENTIMENT ANALYSIS
 
 Naive Bayes is one of the classic, foundational machine learning algorithms used for
@@ -920,6 +1147,13 @@ of:
 - start with `a` and end with `a` | `a.*a`
 - start and end with same character | `a.*a|b.*b`
 - start and end with diff character | `a.*b|b.*a`
+
+== CFG
+
+// https://courses.grainger.illinois.edu/cs447/fa2018/Slides/Lecture09.pdf
+#img("assets/CKY1.svg")
+#v(40pt)
+#img("assets/CKY2.svg")
 
 #pagebreak()
 
