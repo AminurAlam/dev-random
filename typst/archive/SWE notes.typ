@@ -1,7 +1,7 @@
 #set text(1.35em)
 #set par(justify: false)
 #set page(margin: 25pt)
-#import "/typst/snippets/note.typ": *
+#import "../snippets/note.typ": *
 
 #show: template.with[Software Engineering]
 
@@ -151,7 +151,7 @@ members.
     perspective, ranging from e-commerce to healthcare. This diversity of experiences
     and opinions enriches the decision-making process.
 
-#figure(img("../assets/delphi.svg"))
+#figure(img("assets/delphi.svg"))
 
 #pagebreak()
 
@@ -204,7 +204,7 @@ there under which we can evaluate a design method while considering its abilitie
     also known as run-time errors. The side effects of these errors are constrained
     within the module.
 
-#figure(img("../assets/modularity.svg"))
+#figure(img("assets/modularity.svg"))
 
 #pagebreak()
 
@@ -336,7 +336,7 @@ starting a new project today, you would likely use REST APIs, gRPC, or Microserv
 instead. These modern tools do roughly what CORBA did but are much simpler to build,
 easier to pass through firewalls, and better suited for the modern web.
 
-#figure(img("../assets/corba.svg", width: auto))
+#figure(img("assets/corba.svg", width: auto))
 
 #pagebreak()
 
@@ -371,8 +371,8 @@ $
 #grid(
   columns: 2,
   gutter: 10pt,
-  img("../assets/cocomo_basic_eff.svg", width: 260pt),
-  img("../assets/cocomo_basic_dev.svg", width: 250pt),
+  img("assets/cocomo_basic_eff.svg", width: 260pt),
+  img("assets/cocomo_basic_dev.svg", width: 250pt),
 )
 
 From the effort estimation, project cost can be obtained by multiplying the estimated
@@ -444,7 +444,7 @@ project manager.
 / Post-architecture model: This provides cost estimation during detailed design and
   coding stages.
 
-#figure(img("../assets/cocomo2.svg", width: auto))
+#figure(img("assets/cocomo2.svg", width: auto))
 
 #pagebreak()
 
@@ -478,7 +478,7 @@ and validation phases.
     are fulfilled and that possible risks are found and eliminated early in the
     development process.
 
-#figure(img("../assets/vmodel.svg", width: 80%))
+#figure(img("assets/vmodel.svg", width: 80%))
 
 == V-model vs waterfall model
 
@@ -607,7 +607,7 @@ to log in" is functional, while "the login process must take less than two secon
 is non-functional (performance). Both are necessary in an SRS document, but
 functional requirements represent the core utility of the product.
 
-#figure(img("../assets/funcs.svg", width: auto))
+#figure(img("assets/funcs.svg", width: auto))
 
 #pagebreak()
 
@@ -650,7 +650,7 @@ sends email newsletters, it has low cohesion.
 - / Logical: parts do similar things but are actually different
 - / Coincidental: Parts are grouped loosely or randomly
 
-#figure(img("../assets/cohesion.svg"))
+#figure(img("assets/cohesion.svg"))
 
 == Coupling
 
@@ -672,7 +672,7 @@ highly coupled
 - / Content: One module directly reaches inside another module to change its
   private data or code.
 
-#figure(img("../assets/coupling.svg"))
+#figure(img("assets/coupling.svg"))
 
 #pagebreak()
 
@@ -723,7 +723,7 @@ to completion.
     software.
   ],
 )
-#figure(img("../assets/spiral.svg", width: auto))
+#figure(img("assets/spiral.svg", width: auto))
 
 == Advantages
 
@@ -803,7 +803,7 @@ basis for the final product.
     to production after it was developed to support the original version. To reduce
     downtime and prevent major failures, the programmer is run on a regular basis.
 
-#figure(img("../assets/prototyping.svg"))
+#figure(img("assets/prototyping.svg"))
 
 == Advantages
 
@@ -890,7 +890,7 @@ $ V (G) = E − N + 2 $
 
 == Example
 
-#figure(img("../assets/cfd.svg"))
+#figure(img("assets/cfd.svg"))
 
 $ "Cyclomatic complexity" = 7 − 6 + 2 = 3 $
 
@@ -898,7 +898,7 @@ $ "Cyclomatic complexity" = 7 − 6 + 2 = 3 $
 
 = TESTING
 
-#figure(img("../assets/testing.svg"))
+#figure(img("assets/testing.svg"))
 
 == Unit testing
 

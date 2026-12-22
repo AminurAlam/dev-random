@@ -1,4 +1,4 @@
-#import "/typst/snippets/frontpage.typ": index, starter
+#import "../snippets/frontpage.typ": index, starter
 #starter([internet of things \ assignment])
 
 #show table: set block(breakable: false)

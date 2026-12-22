@@ -124,7 +124,7 @@ human intervention.
     breakdown occurs.
   - sensors in wearable smartwatches monitor blood volume changes to track heart rate
     and blood oxygen levels.
-  - strrtlight Ambient light sensor (LDR) detects dusk
+  - streetlight Ambient light sensor (LDR) detects dusk
   - ultrasonic or PIR motion sensor in cars to detect an approaching pedestrian
   - Temperature and $"CO"_2$ sensors detect overheating and stale air inside the
     greenhouse.

@@ -1,4 +1,4 @@
-#import "/typst/snippets/note.typ": *
+#import "../snippets/note.typ": *
 #show: template.with[AI]
 
 #pagebreak()
@@ -29,7 +29,7 @@ $
          & = 1/"2n" sumin (y - w^"T"x)^2 && "[MSE]" \
 $
 
-#figure(img("../assets/linear.svg", width: auto))
+#figure(img("assets/linear.svg", width: auto))
 
 == Gradient Descent
 
@@ -47,7 +47,7 @@ $$
   & = w^(i-1)_j - alpha [ 1/n sumin -x (y - w_j ""^"T"x) ] "  (with learning rate)" \
 $
 
-#figure(img("../assets/linear.webp", width: 80%))
+#figure(img("assets/linear.webp", width: 80%))
 
 #pagebreak()
 
@@ -119,7 +119,7 @@ regressors such as SVM and Logistic Regression.
 
 #grid(
   columns: 2,
-  img("../assets/gd.png"), img("../assets/sgd.png"),
+  img("assets/gd.png"), img("assets/sgd.png"),
 )
 
 #pagebreak()
@@ -203,8 +203,8 @@ STEPS:
 + take weighted voting of the neighbours
 + assign that class to the data point
 
-#figure(img("../assets/knn.webp", width: 80%))
-#figure(img("../assets/knn_frame.png", width: auto))
+#figure(img("assets/knn.webp", width: 80%))
+#figure(img("assets/knn_frame.png", width: auto))
 
 #pagebreak()
 
@@ -270,7 +270,7 @@ $
 
 = GENETIC ALGORITHM
 
-// #img("../assets/genetic.svg", height: 50%)
+// #img("assets/genetic.svg", height: 50%)
 
 == 1. Population Initialization
 == 2. Fitness Assessment
@@ -302,8 +302,8 @@ $
 #align(center, grid(
   columns: 2,
   gutter: 0pt,
-  img("../assets/OnePointCrossover.svg", width: 75%),
-  img("../assets/TwoPointCrossover.svg", width: 75%),
+  img("assets/OnePointCrossover.svg", width: 75%),
+  img("assets/TwoPointCrossover.svg", width: 75%),
 ))
 
 
@@ -312,11 +312,11 @@ $
 
 // #grid(
 //   columns: 2,
-//   img("../assets/singleCrossover.png", width: auto),
-//   img("../assets/twopointCrossover.png", width: auto),
+//   img("assets/singleCrossover.png", width: auto),
+//   img("assets/twopointCrossover.png", width: auto),
 // )
 //
-// #align(center, img("../assets/unifromCrossover.png", width: 60%))
+// #align(center, img("assets/unifromCrossover.png", width: 60%))
 
 #pagebreak()
 
@@ -362,7 +362,7 @@ $\
 "       ""else" "if" "rand"(0, 1) < e^(-Delta E slash T) "then" \
 "             "C = N$
 
-#figure(img("../assets/sa.jpg", width: 60%))
+#figure(img("assets/sa.jpg", width: 60%))
 
 #pagebreak()
 
@@ -409,7 +409,7 @@ $
                      r_1, r_2: & "random" \
 $
 
-#figure(img("../assets/pso_flow.png", width: 60%))
+#figure(img("assets/pso_flow.png", width: 60%))
 
 ALGORITHM:
 ```hs
@@ -429,12 +429,12 @@ RETURN gbest
 
 #grid(
   columns: 3,
-  img("../assets/pso_0.png"), img("../assets/pso_1.png"), img("../assets/pso_2.png"),
+  img("assets/pso_0.png"), img("assets/pso_1.png"), img("assets/pso_2.png"),
 
-  img("../assets/pso_3.png"), img("../assets/pso_4.png"), img("../assets/pso_5.png"),
+  img("assets/pso_3.png"), img("assets/pso_4.png"), img("assets/pso_5.png"),
   // align(horizon + center, text(2em, math.dots)),
   // align(horizon + center, text(2em, math.dots)),
-  // img("../assets/pso_25.png"),
+  // img("assets/pso_25.png"),
 
   [],
 )
@@ -520,9 +520,9 @@ $
   C & = max {" "min{ mu_A (x), mu_B (y) }, " " 1 - mu_A (x) " "} \
 $
 
-#figure(img("../assets/mamdani.png", width: 80%))
+#figure(img("assets/mamdani.png", width: 80%))
 
-#figure(img("../assets/fuzzy_inference.png", width: auto))
+#figure(img("assets/fuzzy_inference.png", width: auto))
 
 #pagebreak()
 

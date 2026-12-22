@@ -1,4 +1,4 @@
-#import "/typst/snippets/frontpage.typ": index, starter
+#import "../snippets/frontpage.typ": index, starter
 #starter([INDUSTRIAL MANAGEMENT ASSIGNMENT])
 
 = Q1. Planning and Organizing

@@ -23,11 +23,13 @@
         it,
       )
     } else {
-      box(
+      highlight(
         fill: rgb("#f4f4f5"),
-        inset: (x: 3pt, y: 0pt),
-        outset: (y: 3pt),
-        radius: 2pt,
+        stroke: rgb("#f4f4f5").darken(10%),
+        top-edge: 1em,
+        bottom-edge: -0.3em,
+        extent: 2pt,
+        radius: 5pt,
         it,
       )
     }
@@ -59,7 +61,7 @@
   let path-label = label(path)
   let first-time = query((context {}).func()).len() == 0
   if first-time or query(path-label).len() > 0 {
-    [#image(path, ..args)#path-label]
+    align(center, [#image("../" + path, ..args)#path-label])
   } else {
     let w = args.at("width", default: 50%)
     if w == auto { w = 100% }
