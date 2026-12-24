@@ -57,11 +57,15 @@
 // https://github.com/typst/typst/issues/7599#issuecomment-3670866651
 // https://github.com/typst/typst/pull/7556
 // TODO: fix always showing 404
-#let img(path, ..args) = context {
+#let img(path, width: auto, caption: [], numbering: none) = context {
   let path-label = label(path)
   let first-time = query((context {}).func()).len() == 0
   if first-time or query(path-label).len() > 0 {
-    align(center, [#image("../" + path, ..args)#path-label])
+    align(center, figure(
+      [#image("../" + path, width: width)#path-label],
+      numbering: numbering,
+      caption: caption,
+    ))
   } else {
     let w = args.at("width", default: 50%)
     if w == auto { w = 100% }

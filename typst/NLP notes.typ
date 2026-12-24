@@ -2,8 +2,6 @@
 #import "snippets/note.typ": *
 #show: template.with("NLP", depth: 2)
 
-#set figure(numbering: none)
-
 #pagebreak()
 
 = SYLLABUS
@@ -316,6 +314,139 @@ score:
 
 #pagebreak()
 
+= REGEXP AND AUTOMATA
+
+== Finite State Automata
+
+finite-state automaton $M = chevron.l Q, sum, q_0, F, delta chevron.r$ consists of:
+/ $Q$: set of states
+/ #math.sum: alphabet of input symbols
+/ $q_0$: starting state $q_0 in Q$
+/ $F$: final states $F subset.eq Q$
+/ $delta$: A transition function
+
+== Finite-state transducers
+
+FSAs can recognize (accept) a string, but they don’t tell us its internal structure.
+We need is a machine that maps (transduces) the input string into an output string
+that encodes its structure
+
+A finite-state transducer
+$T = chevron.l Q, sum, Delta, q_0, F, delta, sigma chevron.r$ consists of:
+/ $Q$: set of states
+/ $sum$: alphabet of input symbols
+/ $Delta$: alphabet of output symbols
+/ $q_0$: starting state $q_0 in Q$
+/ $F$: set of final states $F subset.eq Q$
+/ $delta$: transition function $delta$
+/ $sigma$: An output function $sigma$
+
+== Regular Grammar
+
+A regular grammar is a formal grammar that generates a regular language. It consists
+of:
+/ Terminals: Symbols used to form strings, such as a and b.
+/ Non-terminals: Variables used in production rules, such as S and A.
+/ Production rules: Rules used to generate strings.
+/ Start symbol: The non-terminal from which derivation begins.
+
+== Sample Question
+
+- starting with `ab` | `ab.*`
+- ending with `ab` | `.*ab` [hard]
+- substring `ab` | `.*ab.*`
+- start with `a` and end with `a` | `a.*a`
+- start and end with same character | `a.*a|b.*b`
+- start and end with diff character | `a.*b|b.*a`
+
+== CFG
+
+// https://courses.grainger.illinois.edu/cs447/fa2018/Slides/Lecture09.pdf
+#img("assets/CKY1.svg")
+#v(40pt)
+#img("assets/CKY2.svg")
+
+#pagebreak()
+
+= ARDEN'S THEOREM [TODO: clean]
+
+Arden's Theorem provides a method for solving equations involving regular
+expressions, most commonly used to convert a Finite Automaton (DFA or NFA) into an
+equivalent regular expression.
+
+== Statement
+Let $P$ and $Q$ be two regular expressions over an alphabet $Sigma$. If $P$ does not
+contain the empty string $epsilon$, then the equation:
+
+$ R = Q + R P $
+
+has a unique solution given by:
+
+$ R = Q P^(*) $
+
+== Existence ($R = Q P^(*)$ is a solution)
+
+Substitute $R = Q P^(*)$ into the right-hand side of the equation $R = Q + R P$:
+
+$
+  Q + R P & = Q + (Q P^(*))P \
+          & = Q(epsilon + P^(*) P) \
+          & = Q P^(*) \
+          & = R
+$
+
+Thus, $R = Q P^(*)$ is a valid solution.
+
+== Uniqueness ($R = Q P^(*)$ is the only solution)
+
+Suppose $R$ is any solution satisfying $R = Q + R P$. We will show that $R = Q P^(*)$
+by proving both $Q P^(*) subset.eq R$ and $R subset.eq Q P^(*)$.
+
+/ Step A: Show $Q P^(*) subset.eq R$
+
+  Repeatedly substitute $R = Q + R P$ into itself:
+
+  $
+    R & = Q + R P \
+      & = Q + (Q + R P)P \
+      & = Q + Q P + R P^2 \
+      & = Q + Q P + (Q + R P)P^2 \
+      & = Q + Q P + Q P^2 + R P^3 \
+      & = dots \
+      & = Q + Q P + Q P^2 + dots + Q P^n + R P^(n + 1)
+  $
+
+  // Continuing this $k$ times for any integer $k >= 0$, we get:
+
+  From this expansion, every term $Q P^i$ (for all $i >= 0$) is a subset of $R$.
+  Taking the union over all $i >= 0$:
+
+  $ Q P^(*) = union.big_(i = 0)^(infinity) Q P^i subset.eq R $
+
+/ Step B: Show $R subset.eq Q P^(*)$
+
+  Let $w$ be any string in $R$ with length $v e r t w v e r t = n$. Using the
+  expansion from Step A with $k = n$:
+
+  $ w in Q + Q P + Q P^2 + dots + Q P^n + R P^(n + 1) $
+
+  Since $epsilon in.not P$, every string in $P$ has a length of at least $1$.
+  Consequently, every string in $P^(n + 1)$ (and therefore every string in
+  $R P^(n + 1)$) has a length of at least $n + 1$.
+
+  Because $|w| = n$, it is impossible for $w$ to belong to $R P^(n + 1)$. Therefore,
+  $w$ must belong to the remaining part of the union:
+
+  $ w in Q + Q P + Q P^2 + dots + Q P^n subset.eq Q P^(*) $
+
+  Since $w$ was an arbitrary string in $R$, we have $R subset.eq Q P^(*)$.
+
+/ Combining Step A and Step B:
+  Since $Q P^(*) subset.eq R$ and $R subset.eq Q P^(*)$, it follows that
+  $R = Q P^(*)$ is the unique solution.
+
+#pagebreak()
+
 = STOP WORD REMOVAL
 
 Stop words are frequently occurring words such as “is”, “the”, “and”, and “of” that
@@ -327,7 +458,7 @@ words.
 - Removal helps improve efficiency and model performance in many tasks
 - Different libraries provide built-in stopword lists (NLTK, SpaCy, etc.)
 
-#figure(diagram(
+#align(center, diagram(
   spacing: 15pt,
   cell-size: (80mm, 20mm),
   edge-stroke: 1pt,
@@ -577,6 +708,37 @@ verb, adjective or adverb.
 
 #pagebreak()
 
+= HIDDEN MARKOV MODEL
+
+// https://web.stanford.edu/~jurafsky/slp3/A.pdf
+
+#img("assets/hmm.svg", caption: [A hidden Markov model for relating numbers of ice
+  creams eaten by Jason (the observations) to the weather (H or C, the hidden
+  variables)])
+
+#img("assets/hmm2.svg")
+
+== Viterbi Algorithm
+
+For any model, such as an HMM, that contains hidden variables, the task of
+determining which sequence of variables is the underlying source of some sequence of
+observations is called the decoding task. In the ice-cream domain, given a sequence
+of ice-cream observations 3 1 3 and an HMM, the task of the decoder is to find the
+best hidden weather sequence (HHH).
+
+We might propose to find the best sequence as follows: For each possible hidden state
+sequence (HHH, HHC, HCH, etc.), we could run the forward algorithm and compute the
+likelihood of the observation sequence given that hidden state sequence. Then we
+could choose the hidden state sequence with the maximum observation likelihood. It
+should be clear from the previous section that we cannot do this because there are an
+exponentially large number of state sequences.
+
+Instead, the most common decoding algorithms for HMMs is the Viterbi algorithm. Like
+the forward algorithm, Viterbi is a kind of dynamic programming that makes uses of a
+dynamic programming trellis
+
+#pagebreak()
+
 = NAMED ENTITY RECOGNITION
 
 Named Entity Recognition (NER) in NLP focuses on identifying and categorizing
@@ -614,7 +776,7 @@ change based on entity’s meaning.
 
 #pagebreak()
 
-= FEATURE ENGINEERING (TRADITIONAL)
+= STATIC WORD EMBEDDING
 
 In Feature Engineering, our main agenda is to represent the text in the numeric
 vector in such a way that the ML algorithm can understand the text attribute. In NLP
@@ -689,7 +851,7 @@ $
 
 #pagebreak()
 
-= FEATURE ENGINEERING (WORD EMBEDDINGS)
+= NEURAL EMBEDDING
 
 == Word2Vec
 
@@ -707,10 +869,7 @@ sat on the mat," it learns that words filling those blanks share semantic proper
 Because the resulting representations are vectors, relationships between words show
 up as consistent directions in space. The classic example is vector arithmetic:
 
-#figure(
-  img("assets/w2v.jpg", width: 40%),
-  caption: "Visual illustration of word embeddings",
-)
+#img("assets/w2v.jpg", width: 40%, caption: "Visual illustration of word embeddings")
 
 Word2Vec uses a simple, shallow neural network (just one hidden layer) trained on a
 fake prediction task. Once training is complete, the prediction layer is discarded
@@ -726,8 +885,8 @@ ways:
     the one-hot encoding of the word is used as the input to the neural network. The
     output of the neural network is a probability distribution over the dictionary,
     representing a prediction of individual words in the neighborhood of $w_i$.]),
-  figure(img("assets/cbow.svg"), caption: [The word "loves" is the target word to
-    predict based on the surrounding words.]),
+  img("assets/cbow.svg", caption: [The word "loves" is the target word to predict
+    based on the surrounding words.]),
 
   terms.item("Skip Gram", [The idea of skip-gram is to represent each word with a
     vector, such that it is possible to predict the vectors of its neighbors using
@@ -737,11 +896,11 @@ ways:
     is used as the input to the neural network. The output of the neural network is a
     probability distribution over the dictionary, representing a prediction of
     individual words in the neighborhood of $w_i$.]),
-  figure(img("assets/skip-gram.svg"), caption: [The word "loves" is the target word
-    used to predict similarity to its surrounding words.]),
+  img("assets/skip-gram.svg", caption: [The word "loves" is the target word used to
+    predict similarity to its surrounding words.]),
 )
 
-== Pre-Trained Word Embeddings [TODO]
+== Pre-Trained Word Embeddings
 
 + / GloVe: GloVe learns word vectors from global word-word co-occurrence statistics.
     It builds a co-occurrence matrix showing how often words appear together, then
@@ -1128,110 +1287,115 @@ Steps:
 
 #pagebreak()
 
-= REGEXP AND AUTOMATA
+= LANGUAGE MODEL
 
-== Regular Grammar
+Language models are an important part of NLP. They learn patterns in language and
+assign probabilities to word or token sequences, allowing them to predict the next
+token, complete sequences and estimate how likely a sequence is.
+- A language model is a statistical model that is used to predict the probability of
+  a sequence of words.
+- It learns the structure and patterns of a language from a given text corpus and can
+  be used to generate new text that is similar to the original text.
+- Language models are a fundamental component of many natural language processing
+  (NLP) tasks, such as machine translation, speech recognition, and text generation.
 
-A regular grammar is a formal grammar that generates a regular language. It consists
-of:
-/ Terminals: Symbols used to form strings, such as a and b.
-/ Non-terminals: Variables used in production rules, such as S and A.
-/ Production rules: Rules used to generate strings.
-/ Start symbol: The non-terminal from which derivation begins.
-
-== Sample Question
-
-- starting with `ab` | `ab.*`
-- ending with `ab` | `.*ab` [hard]
-- substring `ab` | `.*ab.*`
-- start with `a` and end with `a` | `a.*a`
-- start and end with same character | `a.*a|b.*b`
-- start and end with diff character | `a.*b|b.*a`
-
-== CFG
-
-// https://courses.grainger.illinois.edu/cs447/fa2018/Slides/Lecture09.pdf
-#img("assets/CKY1.svg")
-#v(40pt)
-#img("assets/CKY2.svg")
+A language model is a computational model that predicts sequences in natural
+language. Language models are useful for a variety of tasks, including speech
+recognition, machine translation, natural language generation (generating more
+human-like text), optical character recognition, route optimization, handwriting
+recognition, grammar induction, information retrieval and disaster response.
 
 #pagebreak()
 
-= ARDEN'S THEOREM [TODO: clean]
+= PURE STATISTICAL LANGUAGE MODELS
 
-Arden's Theorem provides a method for solving equations involving regular
-expressions, most commonly used to convert a Finite Automaton (DFA or NFA) into an
-equivalent regular expression.
+Statistical language models estimate the probability of a sequence using statistics
+collected from a training corpus. Traditional statistical approaches generally use a
+limited amount of preceding context.
 
-== Statement
-Let $P$ and $Q$ be two regular expressions over an alphabet $Sigma$. If $P$ does not
-contain the empty string $epsilon$, then the equation:
+== N-gram Language Models
 
-$ R = Q + R P $
-
-has a unique solution given by:
-
-$ R = Q P^(*) $
-
-== Existence ($R = Q P^(*)$ is a solution)
-
-Substitute $R = Q P^(*)$ into the right-hand side of the equation $R = Q + R P$:
+N-gram models are simple and relatively efficient, but their fixed context limits
+their ability to capture long-range dependencies. They can also suffer from data
+sparsity when particular word sequences are rare or absent from the training corpus.
 
 $
-  Q + R P & = Q + (Q P^(*))P \
-          & = Q(epsilon + P^(*) P) \
-          & = Q P^(*) \
-          & = R
+  P(w_i|w_(i-1)) & = c(w_(i-1), w_(i)) / (sum c(w_(i-1), w_(i))) \
 $
 
-Thus, $R = Q P^(*)$ is a valid solution.
+/ Examples:
+  / Unigram: Considers one word at a time.
+  / Bigram: Uses the previous one word.
+  / Trigram: Uses the previous two words.
 
-== Uniqueness ($R = Q P^(*)$ is the only solution)
+#pagebreak()
 
-Suppose $R$ is any solution satisfying $R = Q + R P$. We will show that $R = Q P^(*)$
-by proving both $Q P^(*) subset.eq R$ and $R subset.eq Q P^(*)$.
+= N-GRAM DISCOUNTING AND SMOOTHING
 
-/ Step A: Show $Q P^(*) subset.eq R$
+In n-gram models, the probability of a word $w_n$ given its preceding words (context)
+is typically estimated based on frequency counts from a corpus. However, many word
+sequences might not appear in the training data, leading to zero probabilities for
+these unseen n-grams. Discounting methods adjust the probability of observed n-grams
+downward, freeing up probability mass that can be reassigned to unseen n-grams,
+thereby preventing the model from assigning zero probability to any sequence.
 
-  Repeatedly substitute $R = Q + R P$ into itself:
+/ Absolute Discounting: Absolute discounting is a straightforward approach where a
+  fixed discount D is subtracted from the count of each observed n-gram. The
+  remaining probability mass is then redistributed to account for unseen n-grams.
+  $
+    P(w_i∣w_(i-1), dots, w_(i-n+1)) =
+    max(c(w_i)-D, 0) / c(w_(i-1), dots, w_(i-n+1))
+    + lambda P(w_i∣w_(i-1), dots, w_(i-n+2))
+  $
+  where $lambda$ is a normalization factor that ensures the probabilities sum to one.
+  This method ensures that even if an n-gram has been observed, it is slightly
+  discounted to make room for unseen n-grams, which are assigned a small probability.
+
+/ Good-Turing Discounting: Good-Turing discounting is based on the principle of
+  frequency of frequencies. It estimates the probability of an n-gram by considering
+  the likelihood of encountering unseen events, derived from how often n-grams with
+  similar frequencies occur.
+
+  Basic idea: use the frequency of things you have seen once to estimate the
+  probability of things you have seen zero times
+
+/ Laplacian (Add-1) smoothing: \
+  Advantage:
+  - Very simple to implement
+  Disadvantage:
+  - Takes away too much probability mass from seen events.
+  - Assigns too much total probability mass to unseen events.
+  $
+    P_"Lap"(w_i|w_(i-1)) & = (1 + c(w_(i-1), w_(i))) / (sum 1 + c(w_(i-1), w_(i))) \
+    P_"Lap"(w_i|w_(i-1)) & = (1 + c(w_(i-1), w_(i))) / (V + sum c(w_(i-1), w_(i))) \
+  $
+
+/ Add-k smoothing:
+  $
+    P_"Add-k"(w_i|w_(i-1)) & = (k + c(w_(i-1), w_(i))) / (k V + sum c(w_(i-1), w_(i))) \
+  $
+
+/ Kneser-Ney smoothing: Kneser-Ney smoothing is one of the most sophisticated and
+  widely used discounting techniques. It extends absolute discounting by adjusting
+  not only the observed n-gram probabilities but also the back-off distribution.
 
   $
-    R & = Q + R P \
-      & = Q + (Q + R P)P \
-      & = Q + Q P + R P^2 \
-      & = Q + Q P + (Q + R P)P^2 \
-      & = Q + Q P + Q P^2 + R P^3 \
-      & = dots \
-      & = Q + Q P + Q P^2 + dots + Q P^n + R P^(n + 1)
+    P_"KN" (w_n | w_(n-1), w_(n-2) , dots) =
+    (max(c(w_n) - D, 0))/(c(w_(n - 1) , w_(n - 2) , dots)) +
+    lambda P_"KN" (w_n | w_(n - 1) , dots)
   $
 
-  // Continuing this $k$ times for any integer $k >= 0$, we get:
+/ Backoff: backoff gives up the idea of trying to make the language model a true
+  probability distribution. There is no discounting of the higher-order
+  probabilities. If a higher-order n-gram has a zero count, we simply backoff to a
+  lower order n-gram, weighed by a fixed (context-independent) weight.
+  $
+    P(w_i|w_(i-1), dots, w_(i-N)) = cases(
+      display(c(w_(i), dots, w_(i-N)) / c(w_(i−1), dots, w_(i−N))) & "if" c(w_(i), dots, w_(i-N)) > 0,
+      lambda_N P(w_i|w_(i-1), dots, w_(i−N+1)) quad & "else"
+    )
+  $
 
-  From this expansion, every term $Q P^i$ (for all $i >= 0$) is a subset of $R$.
-  Taking the union over all $i >= 0$:
-
-  $ Q P^(*) = union.big_(i = 0)^(infinity) Q P^i subset.eq R $
-
-/ Step B: Show $R subset.eq Q P^(*)$
-
-  Let $w$ be any string in $R$ with length $v e r t w v e r t = n$. Using the
-  expansion from Step A with $k = n$:
-
-  $ w in Q + Q P + Q P^2 + dots + Q P^n + R P^(n + 1) $
-
-  Since $epsilon in.not P$, every string in $P$ has a length of at least $1$.
-  Consequently, every string in $P^(n + 1)$ (and therefore every string in
-  $R P^(n + 1)$) has a length of at least $n + 1$.
-
-  Because $|w| = n$, it is impossible for $w$ to belong to $R P^(n + 1)$. Therefore,
-  $w$ must belong to the remaining part of the union:
-
-  $ w in Q + Q P + Q P^2 + dots + Q P^n subset.eq Q P^(*) $
-
-  Since $w$ was an arbitrary string in $R$, we have $R subset.eq Q P^(*)$.
-
-/ Combining Step A and Step B:
-  Since $Q P^(*) subset.eq R$ and $R subset.eq Q P^(*)$, it follows that
-  $R = Q P^(*)$ is the unique solution.
-
+#pagebreak()
+#lorem(200)
 #pagebreak()
