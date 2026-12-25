@@ -52,6 +52,7 @@ below:
   - Explains cause-and-effect relationships.
 
 == Based on Nature of Study
+
 1. Experimental Research
   - Involves experiments and control of variables.
   - Tests hypotheses.
@@ -60,12 +61,14 @@ below:
   - Includes surveys and observational studies.
 
 == Based on Time
+
 1. Cross-Sectional Research
   - Conducted at one point in time.
 2. Longitudinal Research
   - Conducted over a long period of time.
 
 == Based on Data Source
+
 1. Primary Research
   - Data collected directly by researcher.
 2. Secondary Research
@@ -807,6 +810,7 @@ purposes, we will focus on four: simple random samples, systematic samples,
 stratified samples, and cluster samples.
 
 == Simple Random Sampling
+
 - everyone has random chance
 - Best for: Populations that are relatively small, geographically concentrated, and
   where a complete list of members already exists.
@@ -815,6 +819,7 @@ stratified samples, and cluster samples.
   very expensive.
 
 == Systematic Sampling
+
 - You list every member and then select every nth individual. It's similar to simple
   random sampling but often easier to conduct.
 - you calculate your "skip interval" (k) by dividing your total population size by
@@ -826,6 +831,7 @@ stratified samples, and cluster samples.
   your sample will be heavily biased
 
 == Stratified Sampling
+
 - The population is divided into distinct subgroups (called strata) that share
   similar characteristics (e.g., gender, age group, income level).
 - ensures that specific subgroups within a population are adequately represented in
@@ -834,6 +840,7 @@ stratified samples, and cluster samples.
   use a stratified sampling technique.
 
 == Cluster Sampling
+
 - Instead of selecting individuals, cluster sampling selects entire groups
   (clusters). It is primarily used for logistical efficiency, especially over large
   geographic areas.
@@ -885,6 +892,7 @@ generalizability is more of a theoretical or conceptual issue, and it is not pos
 to generalize back to the population.
 
 == Convenience Sampling
+
 - Just as the name suggests, this method involves selecting participants who are
   simply the easiest to reach.
 - How it works: The researcher gathers data from the people who are immediately
@@ -895,6 +903,7 @@ to generalize back to the population.
 - it is heavily biased.
 
 == Voluntary Response Sampling
+
 - Like convenience sampling, this method is based on ease of access, but the driving
   force comes from the participants rather than the researcher.
 - How it works: The researcher puts out a call for volunteers (e.g., via social
@@ -908,6 +917,7 @@ to generalize back to the population.
   moderate majority is completely ignored.
 
 == Purposive (Judgmental) Sampling
+
 - In this method, the researcher relies on their own expertise to handpick
   participants who are most relevant to the study's specific goals.
 - How it works: You establish strict criteria for who can participate based on the
@@ -920,6 +930,7 @@ to generalize back to the population.
   personal bias.
 
 == Quota Sampling
+
 - Quota sampling might look like stratified probability sampling at first glance, but
   it lacks the crucial element of random selection.
 - How it works: You divide the population into subgroups based on specific traits
@@ -935,6 +946,7 @@ to generalize back to the population.
   representative.
 
 == Snowball Sampling
+
 - This method is used when the target population is hidden, hard to reach, or
   naturally distrustful of outsiders.
 - How it works: You find one or two initial participants who meet your criteria.

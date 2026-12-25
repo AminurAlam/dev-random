@@ -875,6 +875,7 @@ $ e_1^T mat(X_(1k) - dash(X_1); X_(2k) - dash(X_2)) $
 = FEATURE SELECTION
 
 == Filter Methods
+
 Filter methods evaluate the relevance of features based only on their intrinsic
 properties (like statistical characteristics), completely independent of any machine
 learning algorithm.

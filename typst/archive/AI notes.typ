@@ -10,6 +10,7 @@ The goal of linear regression is to find a straight line that minimizes the erro
 helps us predict the dependent variable for new, unseen data.
 
 == Line Function
+
 $
   hat(y) & = m x + c                        &             "[2D]" \
   hat(y) & = w_0 + w_1 x_1 + w_2 x_2 + dots &            "[n-D]" \
@@ -19,6 +20,7 @@ $
 $
 
 == Objective Function
+
 $
   "total loss" & = display(sumin (y - hat(y))^2) \
 $
@@ -106,6 +108,7 @@ $zeta_i$ are slack variables that represent the degree of violation of the margi
 each data point.
 
 == Stochastic Gradient Descent
+
 The problem with GD is that converging to a local minimum takes extensive time and
 determining a global minimum is not guaranteed.
 
@@ -157,6 +160,7 @@ $
 = ANN
 
 == Activation Functions:
+
 $
        "ReLu"(x) & = cases(x "  " x>0, 0 "  " x≤0) \
         sigma(x) & = display(1/(1+e^(-x))) \
@@ -273,7 +277,9 @@ $
 // #img("assets/genetic.svg", height: 50%)
 
 == 1. Population Initialization
+
 == 2. Fitness Assessment
+
 == 3. Parent Selection
 
 - / Roulette Wheel: $P(x_i) = display(f(x_i)/(sum f(x_i)))$
@@ -308,6 +314,7 @@ $
 
 
 == 5. Mutation
+
 == 6. Terminate?
 
 // #grid(
@@ -542,6 +549,7 @@ $
 - / Consistent: all elements are same
 
 == Defuzzyfication
+
 - #math.alpha / #math.lambda cut: $A_lambda & = { x | mu_A (x) >= lambda }$
 - maximum effort
 - weighted average

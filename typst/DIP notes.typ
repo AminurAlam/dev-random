@@ -652,9 +652,11 @@ $display((Delta^2 f)/(Delta x^2)) = f(x+1) + f(x-1) - 2f(x)$
 #pagebreak()
 
 = IMAGE SAMPLING AND QUANTIZATION [TODO]
+
 #pagebreak()
 
 = IMAGE FORMATS
+
 - JPEG
 - GIF
 - PNG

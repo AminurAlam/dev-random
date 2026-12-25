@@ -204,6 +204,7 @@
 = CRYPTANALYSIS <B1>
 
 == Definition
+
 - Cryptology has two parts: Cryptography and Cryptanalysis
 - The person is called a Cryptanalyst
 - tries to break the security
@@ -383,6 +384,7 @@ some of the ancient types of cryptography:
 = DES #emoji.star <C1>
 
 == Characteristics
+
 - DES is an implementation of a Feistel Cipher
 - older encryption algorithm
 - 64-bit plaintext data -> 48-bit encrypted ciphertext
@@ -807,6 +809,7 @@ multiplication operations).
 = STREAM AND BLOCK CIPHERS #emoji.star
 
 == Stream Cipher <B3>
+
 A stream cipher encrypts data continuously, one binary digit (bit) or byte at a time.
 It works by taking a secret key and an initialization vector (IV) to generate a
 continuous, pseudorandom sequence of bits called a keystream. This keystream is then
@@ -818,6 +821,7 @@ data might not be known in advance, such as secure video or audio streaming.
   now considered insecure).
 
 == Block Cipher <B4>
+
 A block cipher breaks the plaintext data down into fixed-size chunks, or "blocks"
 (commonly 64 or 128 bits long), and encrypts each block one at a time. If the data
 being encrypted isn't perfectly divisible by the block size, the final block is

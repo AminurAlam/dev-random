@@ -1075,7 +1075,7 @@ file or saving a simple string), PHP offers convenient functions that open, proc
 and close the file all in one go.
 
 === 1. Reading an entire file: `file_get_contents()`
-<reading-an-entire-file-file_get_contents>
+
 This is the easiest way to read a file's contents into a string variable.
 
 ```php
@@ -1093,7 +1093,7 @@ if (file_exists($filename)) {
 ```
 
 === 2. Writing to a file: `file_put_contents()`
-<writing-to-a-file-file_put_contents>
+
 This function writes a string to a file. By default, it acts like the `w` mode
 (erasing existing content). You can pass a special flag to make it act like the `a`
 mode (appending).

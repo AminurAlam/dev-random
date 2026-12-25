@@ -36,9 +36,11 @@ $f_2$: frequency of post-modal class \
 $ sum (x_i - mu)^2/ n $
 
 == probablity
+
 $ P (A inter B) = P (A \| B) P (B) = P (B \| A) P (A) $
 
 == mean
+
 $
     "AM" & = (x_1 + x_2 + . . . + x_n) / n \
     "GM" & = zws^n sqrt(x_1 med x_2 med . . . med x_n) \
@@ -47,6 +49,7 @@ $
 $
 
 == integration
+
 $
   integral x^n d x & = (x^(n+1))/(n+1) \
   integral e^n d x & = e^n \
@@ -58,6 +61,7 @@ $
 #pagebreak()
 
 = DISCRETE
+
 $
                    "mean" (mu) & = E(x) \
                                & = sum_(i=1)^n f_i x_i \
@@ -96,6 +100,7 @@ $
 #pagebreak()
 
 = CONTINUOUS
+
 == uniform
 
 $
@@ -158,23 +163,28 @@ $
 #pagebreak()
 
 = JOINT DISTRIBUTION
+
 $ P (a < x < b , c < y < d) = integral_a^b integral_c^d f (x , y) d x $
 
 #pagebreak()
 
 = SKEWNESS
+
 $ ("mean" - "mode")/"std_dev" $
 
 == Karl Pearson’s measure of skewness
+
 $ (3("mean" - "median"))/"std_dev" $
 
 == Bowley’s measure of skewness
+
 $ (Q_3 - 2 "median" + Q_1)/(Q_3 - Q_1) $
 $Q_1$: find median with median class as $N slash 4$ \
 $Q_2$: find median with median class as $N slash 2$ \
 $Q_2$: find median with median class as $3 N slash 4$
 
 == Moment’s measure of skewness
+
 $
      mu_r & = 1 / n sum f_i (x_i - dash(x))^r \
      mu_r & = h^r / n sum f_i med x_i^r "    (for assumed mean)" \
@@ -183,6 +193,7 @@ $
 $
 
 == kurtosis
+
 $
    beta_2 & = mu_4 / mu_2^2 \
   gamma_2 & = beta_2 - 3
@@ -201,13 +212,16 @@ $
 = CORRELATION
 
 == Karl Pearson’s coefficient of correlation
+
 $
   r & = frac(n sum x y - sum x sum y, sqrt(n sum x^2 - (sum x)^2) sqrt(n sum y^2 - (sum y)^2)) \
   r & = frac(C o v (x , y), sigma_x med sigma_y)
 $
 
 == Spearmann’s rank correlation
+
 $ rho = 1 - (6 sum d^2 )/(n(n^2 - 1)) d_i = R x_i - R y_i $
 
 == concurrent deviations
+
 $ r c = sqrt((2C-N)/(N)) "        C: +ve " delta_x delta_y $

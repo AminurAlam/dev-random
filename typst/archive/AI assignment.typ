@@ -50,6 +50,7 @@ these various models, this paper aims to provide a clear understanding of their
 distinct characteristics
 
 = Introduction
+
 The dataset “Youth Tobacco Usage” provides a detailed cross-section of tobacco use
 behaviours among young individuals, capturing patterns of smoking, smokeless tobacco
 consumption, exposures to second-hand smoke, and related demographic factors.
@@ -120,6 +121,7 @@ The dataset contains the following major datatypes:
 All these numerical values are stored as float type after data cleanup.
 
 = Missing Values and Data correction
+
 To ensure the dataset is accurate and ready for modeling, several steps were taken to
 remove noise and correct inconsistencies. The dataset did not contain NaN values, but
 it did contain irrelevant columns and wrong entries that required correction. The
@@ -143,6 +145,7 @@ prdiction, correct values were manually inserted:
 - Students who saw anyone using tobacco on mass media in past 30 days: 63..4 → 63.4
 
 = Data Analysis
+
 The Youth Tobacco Survey dataset was explored through visual and statistical
 techniques to understand patterns in tobacco usage, exposure, awareness, and quitting
 behavior among students. This section presents the complete analysis using top-lists,
@@ -150,6 +153,7 @@ source comparisons, distribution plots, linear trends, and quit-related attribut
 evaluation.
 
 == Top 10 States/UTs Analysis
+
 To identify regions with high or low tobacco-related behaviors, four “Top 10”
 horizontal bar graphs were created using key survey attributes. These graphs allow
 easy comparison across states and show clear geographic differences.
@@ -668,6 +672,7 @@ metric to enable clear comparison and interpretation.
 // #figure(img("svg/43.svg", height: 28%), caption: [Error ranging from 8 to 14])
 
 == Mean Absolute Error
+
 MAE simply measures the difference between actual and predicted values. It reflects
 how far individual predictions deviate from the true output.
 
@@ -681,6 +686,7 @@ Features:
 #figure(img("svg/44.svg", height: 28%), caption: [Error ranging from 6 to 10])
 
 == Mean Squared Error
+
 Mean Squared Error represents the average squared difference between predicted and
 actual values.
 
@@ -694,6 +700,7 @@ Features:
 #figure(img("svg/45.svg", height: 28%), caption: [Error ranging from 75 to 180])
 
 == Root Mean Squared Error
+
 Root Mean Squared Error is derived by taking the square root of the MSE, providing an
 error metric in the same scale as the target variable. This makes interpretation more
 intuitive compared to MSE.
@@ -708,6 +715,7 @@ Features:
 #figure(img("svg/46.svg", height: 28%), caption: [Error ranging from 9 to 14])
 
 == R-Squared
+
 The R² Score measures how much of the variation in the target variable is explained
 by the model. It reflects goodness-of-fit rather than raw error.
 
@@ -725,6 +733,7 @@ Features:
 #figure(img("svg/47.svg", height: 28%), caption: [Score ranging from -0.5 to -0.4])
 
 = Conclusion
+
 This project aimed to analyze the Youth Tobacco Survey dataset and develop predictive
 models to estimate the percentage of "tobacco smokers who quit in the last 12
 months". The work involved a complete data science pipeline, beginning with data

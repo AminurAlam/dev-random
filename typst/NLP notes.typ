@@ -337,6 +337,7 @@ expressions, most commonly used to convert a Finite Automaton (DFA or NFA) into 
 equivalent regular expression.
 
 == Statement
+
 Let $P$ and $Q$ be two regular expressions over an alphabet $Sigma$. If $P$ does not
 contain the empty string $epsilon$, then the equation:
 

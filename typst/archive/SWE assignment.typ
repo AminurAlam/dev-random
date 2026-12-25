@@ -314,6 +314,7 @@ service listens on port 5000. Once running, this service provides endpoints like
 than public exposure.
 
 == Setup script
+
 // #zebraw(
 //   lang: false,
 //   numbering-separator: true,
@@ -339,6 +340,7 @@ Berlin map data ready for routing queries.
 #figure(img("assets/server start.png"), caption: [logs of server starting up])
 
 == Response
+
 OSRM returns a JSON object containing waypoints (snapped to the nearest road) and
 routes. The routes array contains the geometry and legs, which detail the specific
 turn-by-turn maneuvers. The backend transforms this raw data into a clean JSON format

@@ -283,6 +283,7 @@ general-purpose mapping.
 #pagebreak()
 
 = 2.3 OVERLAY SPECTRUM/FUNCTIONS?
+
 Mapping overlays is the process of layering different maps on top of each other to
 analyze how different types of geographic data relate to each other.
 
@@ -414,6 +415,7 @@ real world. This is why all digital cameras and scanners capture data in raster
 formats.
 
 == Vector
+
 Vector data model comprises discrete features. Features can be discrete locations or
 events (points), lines, or areas (polygons). This model uses the geometric objects of
 point, line and polygon. In vector model, the point is the fundamental object. Point
@@ -476,6 +478,7 @@ Vector data are also called shapefiles
 = IMAGE
 
 == Images (Binary, Colour & Grayscale) [TODO]
+
 == Images (Electro-Magnetic Spectrum) [TODO]
 
 == Image Resolution [TODO]
@@ -530,12 +533,15 @@ m-adjacent if:
   from V.
 
 == Connectivity
+
 == Paths
+
 == Regions and boundaries
 
 #pagebreak()
 
 = ELECTRO MAGNETIC SPECTRUM [TODO]
+
 / visible range: $0.4 mu m - 0.7 mu m$
 
 MAJOR USES:

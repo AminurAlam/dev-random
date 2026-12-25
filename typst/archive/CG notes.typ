@@ -52,6 +52,7 @@ tightly together. High-resolution displays allow for finer textures, more legibl
 text, and smoother curves, which helps eliminate aliasing.
 
 == Aspect Ratio
+
 Aspect ratio is the proportional relationship between the width and the height of an
 image, screen, or viewport. It is expressed as two numbers separated by a colon, such
 as 16:9, where the first number represents the width and the second represents the
@@ -327,6 +328,7 @@ $
 #figure(img("assets/pointclip.svg", width: 50%))
 
 == Line Clipping (Cohen–Sutherland)
+
 #grid(
   columns: 2,
   figure(img("assets/lc1.svg", width: auto)),

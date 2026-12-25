@@ -36,6 +36,7 @@ properties commonly recognized in modern computing.
 #align(center, img("assets/time.png", width: 50%))
 
 == Summary of Notations
+
 - / Best Case ($Omega$): The absolute minimum number of steps required
 - / Average Case ($Theta$): The expected number of steps for a random set of inputs
 - / Worst Case (O): The maximum number of steps required
@@ -246,6 +247,7 @@ $"maximize  " & sumin p_i x_i "      (optimal)" \
   the cut, that edge is part of the MST.
 
 == Kruskal's MST
+
 Kruskal's MST algorithm is to connect all the vertices of a graph with the minimum
 total edge weight while avoiding cycles. This algorithm employs a greedy approach,
 meaning it makes locally optimal choices at each step to achieve a globally optimal
@@ -291,6 +293,7 @@ ALGORITHM:
 #pagebreak()
 
 = DYNAMIC
+
 // https://www.geeksforgeeks.org/dsa/introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials/
 
 Dynamic Programming is a commonly used algorithmic technique used to optimize

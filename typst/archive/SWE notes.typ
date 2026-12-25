@@ -329,6 +329,7 @@ own machine.
     modern alternatives.
 
 == Modern Relevance
+
 Today, CORBA is considered a "legacy" or "niche" technology. While it is still used
 in massive, mission-critical systems (like banking backends, airline reservation
 systems, or military hardware), most modern companies have moved on. If you were
@@ -419,6 +420,7 @@ reduces the margin of error in the final estimate.
 #pagebreak()
 
 = COCOMO 2
+
 Since the time that COCOMO estimation model was proposed in the early 1980s, software
 development has changed a lot. The present day software projects are much larger in
 size and reuse of existing software to develop new products have become popular.

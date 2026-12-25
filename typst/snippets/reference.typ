@@ -66,6 +66,7 @@
 
 
 = TABLE
+
 #table(columns: 4)[No.][Topic][Date][Sign][][][][]
 #table(
   columns: 10,

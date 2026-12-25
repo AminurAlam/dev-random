@@ -108,6 +108,7 @@ software to perceive real-world conditions and physically respond to them withou
 human intervention.
 
 == Role of Sensing:
+
 / Data acquisition: Sensors detect physical, chemical, or environmental parameters
   such as temperature, humidity, soil moisture, light, motion, pressure, or gas
   concentration and convert them into electrical or digital signals.
@@ -423,9 +424,11 @@ protocols define how devices and applications exchange information.
 #pagebreak()
 
 = Write a short note on sensor networks and explain how sensor nodes communicate.
+
 #pagebreak()
 
 = Introduce Python programming in the context of IoT. Mention how Python can be used to collect or process sensor data.
+
 #pagebreak()
 
 = Explain the features of Raspberry Pi and its role in implementing an IoT solution.
@@ -622,6 +625,7 @@ devices (such as turning on smart porch lights) automatically.
 #pagebreak()
 
 = Write a short note on activity monitoring using IoT.
+
 #pagebreak()
 
 = Explain the architecture of an IoT-based smart home system with a neat diagram.
@@ -1239,40 +1243,55 @@ five foundational dimensions:
 #pagebreak()
 
 = Define Industrial IoT (IIoT) and explain its major features.
+
 #pagebreak()
 = Discuss any two applications of IIoT in industrial environments.
+
 #pagebreak()
 
 = Explain the role of IoT in smart grid systems.
+
 #pagebreak()
 = Describe how sensing, communication and monitoring support efficient electricity management.
+
 #pagebreak()
 
 = Discuss the applications of IoT in agriculture, such as crop/soil monitoring and smart irrigation.
+
 #pagebreak()
 = Explain the benefits of using IoT in agricultural management.
+
 #pagebreak()
 
 = Explain the architecture and working of an IoT-based healthcare monitoring system.
+
 #pagebreak()
 = Discuss the benefits and practical uses of IoT in patient monitoring.
+
 #pagebreak()
 
 = Describe the steps involved in designing an Arduino-based temperature monitoring system, including sensor connections.
+
 #pagebreak()
 = Write an illustrative Arduino program structure to read a sensor value and control an output device. Explain the main instructions.
+
 #pagebreak()
 
 = Explain how Raspberry Pi can be used as the processing unit in an IoT system.
+
 #pagebreak()
 = Describe a basic implementation workflow using Raspberry Pi and Python to collect sensor data.
+
 #pagebreak()
 
 = Explain the architecture of a sensor-network-based IoT system, identifying sensor nodes and the communication/networking component.
+
 #pagebreak()
 = Discuss the role of M2M communication in such a system.
+
 #pagebreak()
 
 = What is activity monitoring in IoT? Explain its working with a suitable system design.
+
 #pagebreak()
 = Discuss two practical applications of activity monitoring and the role of sensors in them.
