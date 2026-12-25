@@ -50,8 +50,9 @@
 #let dy = $Delta y$
 
 #let sumin = $sum_(i=1)^n$
-#let argmax = $limits("argmax")_(w)$
-#let argmin = $limits("argmin")_(w)$
+#let max = $"max" thick thick$
+#let argmax = $"argmax" thick thick$
+#let argmin = $"argmin" thick thick$
 
 // https://sitandr.github.io/typst-examples-book/book/typstonomicon/try_catch.html
 // https://github.com/typst/typst/issues/7599#issuecomment-3670866651
@@ -67,13 +68,9 @@
       caption: caption,
     ))
   } else {
-    let w = args.at("width", default: 50%)
-    if w == auto { w = 100% }
-    rect(
+    align(center, rect(
       stroke: 1pt,
-      width: w,
-      height: args.at("height", default: 25%),
-      align(center + horizon, args.at("alt", default: "404 not found")),
-    )
+      align(center + horizon, "404 not found"),
+    ))
   }
 }

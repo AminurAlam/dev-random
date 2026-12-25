@@ -4,44 +4,6 @@
 
 #pagebreak()
 
-= SYLLABUS
-
-== Unit I. Regular Expressions and Automata (4 Hr.)
-Regular Expression, Finite State Automata
-
-== Unit II. Basic Text Processing (8 Hr.)
-Word Tokenization, Normalization, Sentence Segmentation, Named Entity Recognition,
-Multi Word Extraction, Spell Checking - Bayesian Approach, Minimum Edit Distance;
-Morphology - Inflectional and Derivational Morphology, Finite State Morphological
-Parsing, The Lexicon and Morphotactics, Morphological Parsing with Finite State
-Transducers, Orthographic Rules and Finite State Transducers, Porter Stemmer
-
-== Unit III. Language Modeling (10 Hr.)
-Introduction to N-grams, Chain Rule, Smoothing - Add-One Smoothing, Witten-Bell
-Discounting; Backoff, Deleted Interpolation, N-grams for Spelling and Word
-Prediction, Evaluation of language models; Markov Chain, Hidden Markov Models,
-Forward Algorithm, Viterbi Algorithm, Part of Speech Tagging - Rule based and Machine
-Learning based approaches, Evaluation
-
-== Unit IV. Text Classification (8 Hr.)
-Text Classification, Naïve Bayes‟ Text Classification, Evaluation, Sentiment Analysis
--Opinion Mining and Emotion Analysis, Resources and Techniques
-
-== Unit V. CFG and Lexical Semantics (8 Hr.)
-Context Free Grammar and Constituency, Some common CFG phenomena for English,
-Top-Down and Bottom-up parsing, Probabilistic Context Free Grammar, Dependency
-Parsing; Introduction to Lexical Semantics - Homonymy, Polysemy, Synonymy, Thesaurus
--WordNet, Computational Lexical Semantics - Thesaurus based and Distributional Word
-Similarity
-
-== Unit VI. Information Retrieval (8 Hr.)
-Boolean Retrieval, Term-document incidence, The Inverted Index, Query Optimization,
-Phrase Queries, Ranked Retrieval - Term Frequency - Inverse Document Frequency based
-ranking, Zone Indexing, Query term proximity, Cosine ranking, Combining different
-features for ranking, Search Engine Evaluation, Relevance Feedback
-
-#pagebreak()
-
 = STEPS
 
 + data collection
@@ -712,11 +674,16 @@ verb, adjective or adverb.
 
 // https://web.stanford.edu/~jurafsky/slp3/A.pdf
 
-#img("assets/hmm.svg", caption: [A hidden Markov model for relating numbers of ice
+#img("assets/hmm1.svg", caption: [A hidden Markov model for relating numbers of ice
   creams eaten by Jason (the observations) to the weather (H or C, the hidden
   variables)])
-
-#img("assets/hmm2.svg")
+#img("assets/hmm2.svg", caption: [The forward trellis for computing the total
+  observation likelihood for the ice-cream events 3 1 3])
+#img("assets/hmm3.svg", caption: [The Viterbi trellis for computing the best path
+  through the hidden state space for the ice-cream eating events 3 1 3])
+#img("assets/hmm4.svg", caption: [The Viterbi backtrace. As we extend each path to a
+  new state account for the next observation, we keep a backpointer (shown with
+  broken lines) to the best path that led us to this state.])
 
 == Viterbi Algorithm
 
@@ -736,6 +703,25 @@ exponentially large number of state sequences.
 Instead, the most common decoding algorithms for HMMs is the Viterbi algorithm. Like
 the forward algorithm, Viterbi is a kind of dynamic programming that makes uses of a
 dynamic programming trellis
+
+/ Initialization:
+  $
+      v_1(j) & = pi_j b_j (o_1) & quad 1 <= j <= N \
+    b t_1(j) & = 0              & quad 1 <= j <= N
+  $
+
+/ Recursion:
+
+  $
+       v_t (j) & = max v_(t−1)(i) a_(i j) b_j (o_t)    & quad 1 <= j <= N, 1 < t <= T \
+    b t_t ( j) & = argmax v_(t−1)(i) a_(i j) b_j (o_t) & quad 1 <= j <= N, 1 < t <= T
+  $
+
+/ Termination:
+$
+          "The best score": & quad P*    && = max v_T (i) \
+  "The start of backtrace": & quad q_T*∗ && = argmax v_T (i) \
+$
 
 #pagebreak()
 
@@ -1395,7 +1381,3 @@ thereby preventing the model from assigning zero probability to any sequence.
       lambda_N P(w_i|w_(i-1), dots, w_(i−N+1)) quad & "else"
     )
   $
-
-#pagebreak()
-#lorem(200)
-#pagebreak()
