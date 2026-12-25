@@ -505,8 +505,7 @@ making text analysis and processing more efficient.
 
 = PORTER STEMMER
 
-#import "porter_stemmer.typ" as porter_stemmer
-#porter_stemmer
+#include "porter_stemmer.typ"
 
 #pagebreak()
 
