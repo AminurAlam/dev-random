@@ -22,48 +22,50 @@
 //   it(numbering: none)
 // }
 
-#let reuse(label) = context query(label).at(0, default: [404 not found])
-
 #pagebreak()
 
-/ Internet of Things (IoT): #[Iot is an ecosystem of connected physical object that
-    are accessible through internet. These devices use various sensors and actuators
-    for sending and receiving data. Iot means anything which can be connected to
-    internet and can be controlled or monitored using internet from smart devices or
-    PC.] <iot>
-/ Sensor: #[A sensor is a hardware device that detects changes in its physical
+#let notes = (
+  iot: [Iot is an ecosystem of connected physical object that are accessible through
+    internet. These devices use various sensors and actuators for sending and
+    receiving data. Iot means anything which can be connected to internet and can be
+    controlled or monitored using internet from smart devices or PC.],
+  sensor: [A sensor is a hardware device that detects changes in its physical
     environment (such as temperature, light, or motion) and converts those inputs
-    into measurable electrical signals.] <sensor>
-/ Actuator: #[An actuator is a component that receives an electrical control signal
+    into measurable electrical signals.],
+  actuator: [An actuator is a component that receives an electrical control signal
     and converts it into physical action or movement, such as a servo motor, solenoid
-    valve, or smart relay switch.] <actuator>
-/ Sensor network: #[A sensor network is a group of spatially distributed,
+    valve, or smart relay switch.],
+  sensor-network: [A sensor network is a group of spatially distributed,
     interconnected sensors that monitor environmental or physical conditions and
-    cooperatively transmit the collected data to a central
-    location.] <sensor-network>
-/ Machine-to-Machine (M2M) communication: #[It is a concept where two or more than
-    two machines communicate with each other without human interaction using a wired
-    or wireless mechanism. M2M is an technology that helps the devices to connect
-    between devices without using internet. M2M communications offer several
-    applications such as security, tracking and tracing, manufacturing and facility
-    management. M2M is only subset of IoT] <m2m>
-/ Interoperability in IoT: #[Interoperability in IoT is the ability of diverse
-    devices, sensors, networks, and software platforms from different manufacturers
-    to connect, exchange data, and work together seamlessly without requiring custom
-    integration for every pairing. It relies on shared communication protocols,
-    standardized data formats, and common application interfaces.] <interop>
-/ Function of an Arduino board: An Arduino board acts as a microcontroller that reads
-  incoming analog or digital data from sensors and executes programmed logic to
-  control output devices like actuators.
-/ Raspberry Pi: Raspberry Pi is a low-cost, credit-card-sized single-board computer
-  capable of running a full operating system and functioning as an edge gateway or
-  central controller in IoT applications.
-/ Fog computing: Fog computing is a decentralized computing architecture that brings
-  data storage, processing, and analytics closer to the IoT edge devices rather than
-  relying solely on a distant central cloud.
-/ Application of IoT (Healthcare/Agriculture): In healthcare, wearable IoT devices
-  continuously monitor a patient's vital signs like heart rate and blood glucose
-  levels to alert doctors of anomalies in real time.
+    cooperatively transmit the collected data to a central location.],
+  m2m: [It is a concept where two or more than two machines communicate with each
+    other without human interaction using a wired or wireless mechanism. M2M is an
+    technology that helps the devices to connect between devices without using
+    internet. M2M communications offer several applications such as security,
+    tracking and tracing, manufacturing and facility management. M2M is only subset
+    of IoT],
+  interop: [Interoperability in IoT is the ability of diverse devices, sensors,
+    networks, and software platforms from different manufacturers to connect,
+    exchange data, and work together seamlessly without requiring custom integration
+    for every pairing. It relies on shared communication protocols, standardized data
+    formats, and common application interfaces.],
+  arduino: [An Arduino board acts as a microcontroller that reads incoming analog or
+    digital data from sensors and executes programmed logic to control output devices
+    like actuators.],
+  "Raspberry PI": [Raspberry Pi is a low-cost, credit-card-sized single-board
+    computer capable of running a full operating system and functioning as an edge
+    gateway or central controller in IoT applications.],
+  "fog computing": [Fog computing is a decentralized computing architecture that
+    brings data storage, processing, and analytics closer to the IoT edge devices
+    rather than relying solely on a distant central cloud.],
+  "Application of IoT (Healthcare/Agriculture)": [In healthcare, wearable IoT devices
+    continuously monitor a patient's vital signs like heart rate and blood glucose
+    levels to alert doctors of anomalies in real time.],
+)
+
+#for note in notes {
+  terms.item(..note)
+}
 
 #pagebreak()
 
@@ -71,8 +73,8 @@
 
 / IoT Devices (Things): Physical objects such as appliances, machines, vehicles, or
   wearables that sense data from the environment or perform actions.
-/ Sensors: #reuse(<sensor>)
-/ Actuators: #reuse(<actuator>)
+/ Sensors: #notes.at("sensor")
+/ Actuators: #notes.at("actuator")
 / Data Processing:
   Once the data is collected and it gets to the cloud, the software performs
   processing on the acquired data. This can range from something very simple, such as
@@ -132,7 +134,7 @@ human intervention.
 
 == Actuator
 
-#reuse(<actuator>)
+#notes.at("actuator")
 
 / Role of Actuation:
   - Physical response: Actuators receive control commands from a microcontroller,
@@ -160,8 +162,8 @@ human intervention.
 
 = Compare IoT and M2M communication systems.
 
-/ Internet of Things: #reuse(<iot>)
-/ Machine to Machine: #reuse(<m2m>)
+/ Internet of Things: #notes.at("iot")
+/ Machine to Machine: #notes.at("m2m")
 
 #table(
   columns: (20%, auto, auto),
@@ -244,7 +246,7 @@ human intervention.
 
 = What is interoperability in IoT? Explain its importance with a suitable example.
 
-#reuse(<interop>)
+#notes.at("interop")
 
 The key dimensions of Interoperability are:
 - Device & Hardware Interoperability
