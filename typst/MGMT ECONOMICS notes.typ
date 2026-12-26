@@ -97,49 +97,59 @@ reward is profit.
 
 #pagebreak()
 
-= ECONOMIC ORDER QUANTITY (EOQ) [5]
+= QUANTITY DEMANDED TO A CHANGE [TODO][5]
 
-Economic Order Quantity, also known as EOQ, is a widely used inventory management
-technique that helps organizations determine the optimal level of order quantity for
-a particular item, which minimizes the total inventory costs. The primary goal of EOQ
-is to provide a balance between the costs associated with ordering and holding
-inventory efficiently. EOQ is useful for businesses in order to reduce costs and keep
-adequate stock levels in order to meet customer demand while minimizing all the
-related costs associated with holding excess inventory. EOQ is a valuable tool for
-optimizing inventory management, but it is based on simplifying assumptions that may
-only hold in some situations.
-/ Ordering Costs: Fixed costs incurred every time you place an order (processing
-  purchase orders, supplier fees, shipping setup, receiving inspections). Ordering
-  less often in larger batches lowers annual ordering costs.
-/ Holding Costs: Costs of storing unsold inventory (warehouse space, insurance,
-  capital tied up in stock, spoilage, shrinkage). Ordering more often in smaller
-  batches lowers annual holding costs.
-EOQ identifies the exact mathematical sweet spot where these two costs are equal and
-their combined total is as low as possible.
+#pagebreak()
 
-== Purpose
+= NATURE & SIGNIFICANCE OF ECONOMICS IN ENGINEERING & TECHNOLOGY [TODO][10]
 
-/ Minimize Total Inventory Cost: Prevents overspending on either excessive storage
-  fees (overstocking) or frequent shipping and administrative fees (under-ordering).
-/ Prevent Stockouts and Overstocking: Creates a predictable, disciplined
-  replenishment rhythm so businesses have enough stock to meet demand without tying
-  up excess cash in slow-moving goods.
-/ Improve Cash Flow: Frees up working capital that would otherwise sit idle inside
-  warehouse shelves.
-/ Streamline Purchasing: Gives procurement teams a clear, objective formula instead
-  of relying on guesswork when deciding order quantities.
-/ Quantity Discounts: When an organization properly plans and times the inventory or
-  raw material, it allows the organization to take advantage of the best bulk orders
-  or quantity discounts offered by the suppliers.
+In engineering and technology, economics provides the practical framework for turning
+technically feasible ideas into financially viable, sustainable, and impactful
+solutions. While engineering focuses on what is physically possible, economics
+answers what is worth building given limited resources, budgets, and time.
 
-== Formula
+== Nature of Engineering Economics
 
-$ E O Q = sqrt((2 D S)/H) $
+/ Applied and Decision-Oriented: Unlike pure economic theory, engineering economics
+  is hands-on. It uses quantitative tools (like Break-Even Analysis, Present Worth
+  Analysis, and Cost-Benefit Analysis) to choose between real-world technical
+  alternatives (eg: repairing an old machine vs. buying a new automated one).
+/ Resource-Constrained (Scarcity): Every technical project operates under limits
+  capital, raw materials, energy, skilled labor, and deadlines. Economics helps
+  engineers allocate these scarce resources efficiently.
+/ Forward-Looking: Engineering decisions involve long-term assets (factories,
+  software platforms, bridges, power grids). Economics evaluates future cash flows,
+  maintenance costs, depreciation, and the time value of money rather than looking
+  only at upfront price tags.
+/ Multidisciplinary Bridge: It connects technical design with finance, management,
+  operations, and market demand, ensuring engineers understand the business
+  consequences of their design choices.
+/ Dynamic and Risk-Aware: Technology evolves rapidly and markets shift. Engineering
+  economics incorporates forecasting, sensitivity analysis, and risk assessment to
+  account for uncertainty in costs, demand, and obsolescence.
 
-Where:
-- $D$ = Annual demand (total units sold or used per year)
-- $S$ = Ordering cost per order (fixed cost each time an order is placed)
-- $H$ = Holding cost per unit per year (cost to store one unit for a year)
+== Significance in Engineering & Technology
+
+/ Evaluating Project Feasibility: Before committing capital to a new product, plant,
+  or IT infrastructure, economic analysis tests whether the expected returns outweigh
+  the costs over the project's lifespan.
+/ Optimizing Design vs. Cost: Engineers constantly face trade-offs such as choosing
+  between a lighter, more expensive material and a heavier, cheaper one, or balancing
+  software performance against cloud hosting costs. Economics quantifies these
+  trade-offs to find the optimal value-to-cost ratio.
+/ Managing Costs and Budgets: Through tools like Economic Order Quantity (EOQ),
+  budgetary control, and life-cycle costing, engineers minimize waste in
+  manufacturing, supply chains, and operations.
+/ Supporting Innovation and R&D Decisions: Not every breakthrough invention succeeds
+  commercially. Economic principles help tech companies prioritize R&D projects that
+  solve real market demand and can be scaled affordably.
+/ Pricing and Competitiveness: Understanding production costs, demand elasticity, and
+  market structure helps engineering-driven firms price their products competitively
+  while maintaining healthy profit margins.
+/ Sustainability and Public Policy: For large-scale infrastructure and energy
+  projects, Cost-Benefit Analysis helps weigh long-term environmental, social, and
+  economic impacts guiding smarter decisions on renewable energy, transit systems,
+  and green manufacturing.
 
 #pagebreak()
 
@@ -350,6 +360,52 @@ The process usually follows four repeating steps:
     - Estimates Can Be Wrong
   ],
 )
+
+#pagebreak()
+
+= ECONOMIC ORDER QUANTITY (EOQ) [5]
+
+Economic Order Quantity, also known as EOQ, is a widely used inventory management
+technique that helps organizations determine the optimal level of order quantity for
+a particular item, which minimizes the total inventory costs. The primary goal of EOQ
+is to provide a balance between the costs associated with ordering and holding
+inventory efficiently. EOQ is useful for businesses in order to reduce costs and keep
+adequate stock levels in order to meet customer demand while minimizing all the
+related costs associated with holding excess inventory. EOQ is a valuable tool for
+optimizing inventory management, but it is based on simplifying assumptions that may
+only hold in some situations.
+/ Ordering Costs: Fixed costs incurred every time you place an order (processing
+  purchase orders, supplier fees, shipping setup, receiving inspections). Ordering
+  less often in larger batches lowers annual ordering costs.
+/ Holding Costs: Costs of storing unsold inventory (warehouse space, insurance,
+  capital tied up in stock, spoilage, shrinkage). Ordering more often in smaller
+  batches lowers annual holding costs.
+EOQ identifies the exact mathematical sweet spot where these two costs are equal and
+their combined total is as low as possible.
+
+== Purpose
+
+/ Minimize Total Inventory Cost: Prevents overspending on either excessive storage
+  fees (overstocking) or frequent shipping and administrative fees (under-ordering).
+/ Prevent Stockouts and Overstocking: Creates a predictable, disciplined
+  replenishment rhythm so businesses have enough stock to meet demand without tying
+  up excess cash in slow-moving goods.
+/ Improve Cash Flow: Frees up working capital that would otherwise sit idle inside
+  warehouse shelves.
+/ Streamline Purchasing: Gives procurement teams a clear, objective formula instead
+  of relying on guesswork when deciding order quantities.
+/ Quantity Discounts: When an organization properly plans and times the inventory or
+  raw material, it allows the organization to take advantage of the best bulk orders
+  or quantity discounts offered by the suppliers.
+
+== Formula
+
+$ E O Q = sqrt((2 D S)/H) $
+
+Where:
+- $D$ = Annual demand (total units sold or used per year)
+- $S$ = Ordering cost per order (fixed cost each time an order is placed)
+- $H$ = Holding cost per unit per year (cost to store one unit for a year)
 
 #pagebreak()
 

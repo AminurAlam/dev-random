@@ -1,5 +1,9 @@
 #import "snippets/note.typ": img
 
+= MAJOR FUNCTIONS OF MANAGEMENT [TODO][10]
+
+#pagebreak()
+
 = ORGANIZATIONAL BEHAVIOUR [10]
 
 Organizational Behaviour (OB) is the systematic study and careful application of
