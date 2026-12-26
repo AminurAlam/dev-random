@@ -72,11 +72,11 @@
 
 - #True Importance of Organizational Behaviour (all theory) (10 marks)
 - #True Functions of HRM (10 marks)
-- #False Performance Appraisal, Training, Industrial Relations & Collective
-  Bargaining process & importance \
+- #True Performance Appraisal, Training, Industrial Relations & Collective Bargaining
+  process & importance \
   (write 2 importance points and don't over-explain if asked alongside HRM) (10
   marks)
-- #False Maslow's Hierarchy/Theory (4/5 marks)
+- #True Maslow's Hierarchy/Theory (4/5 marks)
 - #False Motivation (all theory) make a comparison chart if asked for all motivation
   theories (10 marks)
 - #False Recruitment & Selection differences (4/5 marks)
