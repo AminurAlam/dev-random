@@ -73,42 +73,42 @@
 )
 
 
-// #pagebreak()
+#pagebreak()
 
-// #set align(center + horizon)
+#set align(center + horizon)
 
-// #table(
-//   columns: 3,
-//   stroke: 0pt,
-//   img("hana.jpg", 6cm, "original image"),
-//   img("1.b.Gra.png", 6cm, "gray image"),
-//   img("3.ori.png", 6cm, "original"),
+#table(
+  columns: 3,
+  stroke: 0pt,
+  img("hana.jpg", 6cm, "original image"),
+  img("1.b.Gra.png", 6cm, "gray image"),
+  img("3.ori.png", 6cm, "original"),
 
-//   img("1.a.Blu.png", 6cm, "blue channel"),
-//   img("1.a.Grn.png", 6cm, "green channel"),
-//   img("1.a.Red.png", 6cm, "red channel"),
+  img("1.a.Blu.png", 6cm, "blue channel"),
+  img("1.a.Grn.png", 6cm, "green channel"),
+  img("1.a.Red.png", 6cm, "red channel"),
 
-//   img("2.0.gray.png", 6cm, "original"),
-//   img("2.a.neg.png", 6cm, "negative"),
-//   img("2.b.log.png", 6cm, "log transformation"),
+  img("2.0.gray.png", 6cm, "original"),
+  img("2.a.neg.png", 6cm, "negative"),
+  img("2.b.log.png", 6cm, "log transformation"),
 
-//   [],
-//   img("2.c.bin.png", 6cm, "binirization"),
-//   img("2.d.hist.png", 6cm, "histogram equalization"),
+  [],
+  img("2.c.bin.png", 6cm, "binirization"),
+  img("2.d.hist.png", 6cm, "histogram equalization"),
 
-//   img("3.a.med.png", 6cm, "median filter"),
+  img("3.a.med.png", 6cm, "median filter"),
 
-//   img("3.b.max.png", 6cm, "max filter"),
-//   img("3.b.min.png", 6cm, "min filter"),
-//   img("3.c.smo.png", 6cm, "image smoothening"),
+  img("3.b.max.png", 6cm, "max filter"),
+  img("3.b.min.png", 6cm, "min filter"),
+  img("3.c.smo.png", 6cm, "image smoothening"),
 
-//   img("3.d.lap.png", 6cm, "laplacian operator"),
-//   img("3.e.sharp.png", 6cm, "sharpening"),
-// )
+  img("3.d.lap.png", 6cm, "laplacian operator"),
+  img("3.e.sharp.png", 6cm, "sharpening"),
+)
 
-// #grid(
-//   columns: 2,
-//   gutter: 0pt,
-//   rotate(270deg, image("assets/bit.svg", width: 200%)),
-//   rotate(270deg, image("assets/plot.svg", width: 200%)),
-// )
+#grid(
+  columns: 2,
+  gutter: 0pt,
+  rotate(270deg, image("assets/bit.svg", width: 200%)),
+  rotate(270deg, image("assets/plot.svg", width: 200%)),
+)

@@ -1,5 +1,5 @@
 #import "snippets/note.typ": *
-#show: template.with("Title")
+#show: template.with("DIP", depth: 2)
 
 #pagebreak()
 
@@ -61,6 +61,32 @@ Let $V$ be the set of intensity values
   - $q in n4$, or
   - $q in nd and N_4(p) inter N_4(q) inter V = emptyset$
 
+/ Connected Component: Connected component in a graph refers to a group of vertices
+  that are connected to each other through edges, but not connected to other vertices
+  outside the group. eg:
+
+  #grid(
+    gutter: 30pt,
+    columns: 2,
+    $
+      mat(
+        1, 1, 1, 0, 0, 0;
+        1, 1, 1, 0, 0, 0;
+        1, 1, 1, 0, 0, 0;
+        0, 0, 0, 1, 1, 1;
+        0, 0, 0, 1, 1, 1;
+        0, 0, 0, 1, 1, 1;
+      )
+    $,
+    align(horizon)[
+      - 4-point $=>$ there are 2 components
+
+      - 8-point $=>$ there is 1 component
+    ],
+  )
+
+
+
 == Path
 
 / 4-path: $q in n4$
@@ -74,6 +100,49 @@ Let $V$ be the set of intensity values
 / Euclidean Distance: $D_e (p,q) = sqrt((x-s)^2 + (y-t)^2)$
 / City Block Distance: $D_4 (p,q) = |x-s| + |y-t|$
 / Chess Board Distance: $D_8 (p,q) = max(|x-s|, |y-t|)$
+
+#let distance-matrix(type) = {
+  let n = 15
+  let center = calc.floor(n / 2)
+  let nums = range(n)
+    .map(r => {
+      range(n).map(c => {
+        let dx = calc.abs(c - center)
+        let dy = calc.abs(r - center)
+
+        if type == "euclidean" {
+          dx * dx + dy * dy
+        } else if type == "city" {
+          (dx + dy)
+        } else if type == "chessboard" {
+          (calc.max(dx, dy))
+        } else {
+          panic("Unknown type. Use 'euclidean', 'city', or 'chessboard'.")
+        }
+      })
+    })
+    .flatten()
+  table(
+    columns: n,
+    stroke: 0pt,
+    ..nums.map(x => table.cell(
+      [],
+      fill: color.map.coolwarm.at((calc.floor((x / calc.max(..nums)) * 255))),
+    ))
+  )
+}
+
+#grid(
+  columns: 3,
+  column-gutter: 1fr,
+  row-gutter: 6pt,
+
+  "EUCLIDEAN", "CITY", "CHESSBOARD",
+
+  distance-matrix("euclidean"),
+  distance-matrix("city"),
+  distance-matrix("chessboard"),
+)
 
 #pagebreak()
 
@@ -114,6 +183,121 @@ Let $V$ be the set of intensity values
     making image features more distinguishable.
   - The transformation preserves the relative ordering of pixel intensities while
     expanding their range.
+
+#img("assets/intensity_transformations.svg")
+
+#pagebreak()
+
+= HISTOGRAM EQUALIZATION
+
+Histogram equalization is an image processing technique used to improve the contrast
+of an image by spreading out its most frequent intensity values. If an image is
+washed out, too dark, or overly bright, its pixel intensities are typically bunched
+into a narrow range. Histogram equalization stretches that range across the full
+spectrum, making details in both the shadows and highlights easier to see.
+
+Mathematically, it works by transforming the image's pixel distribution so that its
+Cumulative Distribution Function (CDF) becomes approximately linear.
+
+== Steps
+
++ / Compute the Histogram: Count how many pixels $n_k$ have each intensity level
+    $r_k$
++ / Calculate the Probability Mass Function (PMF): Normalize the histogram by
+    dividing each intensity count by the total number of pixels $N$ to find the
+    probability of each intensity occurring:
+    $ "PMF"(r_k) = n_k / N $
++ / Compute the Cumulative Distribution Function (CDF): Calculate the running sum of
+    the probabilities up to each intensity level $k$:
+    $ "CDF"(k)= sum_(j = 0)^k "PMF"(r_j) $
++ / Map to New Intensity Levels: Multiply the CDF value for each intensity level by
+    the maximum possible intensity ($255$) and round to the nearest integer:
+    $ s_k = 255 * "CDF"(k) $
++ / Replace Pixel Values: Go through the original image and replace every pixel that
+    had intensity $r_k$ with its newly computed intensity $s_k$.
+
+#grid(
+  columns: 2,
+  gutter: 1fr,
+  [== Pros
+    - Reveals hidden details in shadows and highlights
+    - Easy to run (no input needed)
+    - Fast and computationally lightweight
+    - Good preprocessing step for computer vision
+  ],
+  [== Cons
+    - Over-amplifying noise
+    - Doesn't work on color images
+  ],
+)
+
+#img("assets/hist.svg")
+
+#pagebreak()
+
+= BIT-PLANE SLICING
+
+Bit-plane slicing is an image processing technique that highlights the contribution
+of specific bits to the total appearance of a digital image. Instead of looking at a
+pixel's overall brightness value as a single number, you decompose an $n$-bit image
+into $n$ separate 1-bit (binary) images one for each bit position.
+
+$I_"new" (x,y) = (I(x,y) >> k) med \& 1$
+
+== Applications
+
+/ Image Compression: Since the lower bit-planes (0--3) contribute very little to how
+  the human eye perceives an image, you can often reconstruct a recognizable version
+  using only the top 4 bit-planes (planes 4--7), cutting the raw bit-depth storage in
+  half.
+/ Steganography (Data Hiding): Because changing the LSB (Bit-plane 0) only alters a
+  pixel's brightness by $plus.minus 1$ out of $255$ secret messages, metadata, or
+  watermarks are commonly hidden inside bit-plane 0.
+/ Image Analysis & Thresholding: Examining the MSB plane provides an instant,
+  parameter-free binary segmentation of the image's brightest and darkest regions
+  (equivalent to thresholding at intensity $128$).
+
+#img("assets/bit.svg")
+
+#pagebreak()
+
+= SALT AND PEPPER NOISE
+
+Salt and pepper noise (also called impulse noise) is a type of digital image
+distortion characterized by sparsely scattered, randomly occurring pure white and
+pure black pixels resembling grains of salt and pepper sprinkled over an image. In an
+8-bit grayscale image, corrupted pixels are forced to the extreme minimum (0,
+black/"pepper") or extreme maximum (255, white/"salt"), while the remaining pixels
+are left untouched.
+
+#img("assets/grain.jpg", width: 50%)
+
+#grid(
+  columns: 2,
+  gutter: 1fr,
+  [== Causes
+    - Transmission errors
+    - Analog-to-digital conversion errors
+    - Faulty camera sensors
+    - Memory or storage corruption
+    - Sudden electronic disturbances
+  ],
+  [== Fixes
+    - Median Filter (Standard Fix)
+    - Adaptive Median Filter
+    - Rank-Order Filters
+    - Morphological Filtering
+    - Deep Learning Denoising
+    - Dark-Frame / Dead-Pixel Calibration
+  ],
+)
+
+== Filter effect
+
+/ Mean Filter: _Poor_. The extreme $0$ or $255$ pulls the average sharply up or down,
+  turning a crisp dot into a blurry smudge while softening the whole image.
+/ Median Filter: _Excellent_. Extreme outliers always land at the very ends of the
+  sorted list and get discarded, leaving edges sharp and untouched.
 
 #pagebreak()
 
@@ -160,12 +344,11 @@ a pixel is, the spectrum shows how fast intensity transitions occur:
   by a filter transfer function $H(u,v)$ (low-pass, high-pass, or notch), and apply
   the inverse transform back to pixels.
 
-== Key Differences at a Glance
+== Differences
 
 #table(
-  columns: 3,
-  align: (auto, auto, auto),
-  [Dimension], [Spatial Domain], [Frequency Domain],
+  columns: (20%, auto, auto),
+  [BASIS], [SPATIAL DOMAIN], [FREQUENCY DOMAIN],
 
   [Representation],
   [2D matrix of pixel intensities $f(x,y)$],
@@ -175,7 +358,7 @@ a pixel is, the spectrum shows how fast intensity transitions occur:
   [Direct pixel math and spatial convolution],
   [Spectral multiplication after Fourier/DCT transform],
 
-  [Local vs.~Global],
+  [Local vs. Global],
   [Local: each output pixel depends only on a small nearby window],
   [Global: every frequency coefficient is influenced by all pixels in the image],
 
@@ -203,15 +386,17 @@ across an image, computing a weighted sum of pixel neighborhoods at each positio
 The sole difference between them is whether the kernel is rotated by $180^degree$
 before multiplying.
 
+#let correlation = [#h(2pt)󰓒#h(5pt)]
+#let convolution = [#h(2pt)󰓎#h(5pt)]
+
 / Spatial Correlation:
   Correlation measures the similarity between a filter kernel and local regions of an
   image. You place the center of the kernel directly over each pixel $(x,y)$,
-  multiply overlapping elements in-place, and sum the products.
-
+  multiply overlapping elements in-place, and sum the products. \
   For an image $f(x,y)$ and a kernel $w$ of size $m times n$ (where $m = 2 a + 1$ and
   $n = 2 b + 1$):
 
-  $ (w star.stroked f)(x,y)= sum_(s = - a)^a sum_(t = - b)^b w(s,t)f(x + s,y + t) $
+  $ (w correlation f)(x,y)= sum_(s = - a)^a sum_(t = - b)^b w(s,t)f(x + s,y + t) $
 
   / Primary Use: Template matching and pattern detection, where you want to find
     where a specific unrotated shape or intensity pattern appears in an image.
@@ -221,7 +406,7 @@ before multiplying.
   operation, except the kernel is rotated by $180^degree$ (flipped both horizontally
   and vertically) prior to sliding over the image.
 
-  $ (w star f)(x,y)= sum_(s = - a)^a sum_(t = - b)^b w(s,t),f(x - s,y - t) $
+  $ (w convolution f)(x,y)= sum_(s = - a)^a sum_(t = - b)^b w(s,t),f(x - s,y - t) $
 
   / Primary Use: Linear shift-invariant (LSI) filtering (such as Gaussian blurring,
     sharpening, and edge detection) because convolution satisfies key algebraic
@@ -230,8 +415,8 @@ before multiplying.
 #table(
   columns: (18%, auto, auto),
   [Feature],
-  [Spatial Correlation ($w star.stroked f$)],
-  [Spatial Convolution ($w star f$)],
+  [Spatial Correlation ($w correlation f$)],
+  [Spatial Convolution ($w convolution f$)],
 
   [Kernel Orientation],
   [Unchanged (aligned directly with image)],
@@ -240,8 +425,8 @@ before multiplying.
   [Index Offsets], [$f(x + s,y + t)$], [$f(x - s,y - t)$],
 
   [Commutative?],
-  [No ($w star.stroked f != f star.stroked w$)],
-  [Yes ($w star f = f star w$)],
+  [No ($w correlation f != f correlation w$)],
+  [Yes ($w convolution f = f convolution w$)],
 
   [Associative?], [No], [Yes ($(w_1 w_2)f = w_1(w_2 f)$)],
   [Convolution Theorem],
@@ -413,7 +598,7 @@ blurred by optical defocus, motion, or averaging. While smoothing filters integr
 on spatial differentiation computing differences between adjacent pixels to isolate
 rapid intensity transitions and add them back to the original image.
 
-== Mathematical Foundation: First vs.~Second Derivatives
+== Mathematical Foundation: First vs. Second Derivatives
 
 In discrete images, derivatives are approximated using finite differences across
 neighboring pixels:
@@ -437,7 +622,7 @@ The Laplacian is the simplest isotropic (rotation-invariant) second-order deriva
 operator in 2D:
 
 $
-  nabla^2 f\(x\,y\)= (partial^2 f)/ (partial x^2) + (partial^2 f)/ (partial y^2)
+  nabla^2 f(x,y)= (partial^2 f)/ (partial x^2) + (partial^2 f)/ (partial y^2)
 $
 
 Using discrete finite differences in the $x$ and $y$ directions:
@@ -539,6 +724,128 @@ can highlight prominent object contours.
 
 #pagebreak()
 
+= FOURIER TRANSFORMATION
+
+#grid(
+  columns: 2,
+  img("assets/rec.svg"), img("assets/rec2.svg"),
+)
+
+/ Fourier Series: Any periodic function can be expressed as the sum of sines and /or
+  cosines of different frequencies, each multiplied by a different coefficients.
+/ Fourier Transform: Any function that is not periodic can be expressed as the
+  integral of sines and /or cosines multiplied by a weighing function.
+
+  #let iinf = $integral^(infinity)_(-infinity)$
+
+  $
+      F(u) & = iinf f(x) e^(-i 2 pi u x) thick d x \
+      f(x) & = iinf F(u) e^(i 2 pi u x) thick d u \
+    F(u,v) & = iinf iinf f(x,y) e^(-i 2 pi (u x + v y)) thick d x thick d y \
+    f(x,y) & = iinf iinf F(u,v) e^(i 2 pi (u x + v y)) thick d u thick d v \
+  $
+
+/ Discrete Fourier Transform: (DFT) is a discrete version of the Fourier transform
+  that converts a finite sequence of numbers into another sequence of the same
+  length, representing the amplitude and phase of different frequency components. In
+  this way, it changes data from a description in terms of sampled values to a
+  description in terms of oscillations. The inverse discrete Fourier transform
+  reverses this process and recovers the original sequence.
+  $
+    F(u) & = sum_(x = 0)^(M - 1) f(x) e^(-i 2 pi (u x)/M) \
+    f(x) & = 1/M sum_(u = 0)^(M - 1) F(u) e^(i 2 pi (u x)/M) \
+    F(u,v) & = sum_(x = 0)^(M - 1) sum_(y = 0)^(N - 1) f(x,y) e^(-i 2 pi ((u x)/M + (v y)/N) ) \
+    F(u,v) & = 1/(M N) sum_(u = 0)^(M - 1) sum_(v = 0)^(N - 1) F(u,v) e^(i 2 pi ((u x)/M + (v y)/N) ) \
+  $
+
+#pagebreak()
+
+= FREQUENCY FILTERS
+
+In image processing, low-pass and high-pass filters modify an image based on its
+spatial frequencies essentially, how quickly pixel brightness changes from one point
+to the next.
+
+/ Low-Pass Filter (Smoothing / Blurring): Low frequencies represent slow, gradual
+  changes in intensity. By keeping one group of frequencies and blocking the other,
+  you can either smooth an image out or make its edges stand out. A low-pass filter
+  blurs the image by averaging neighboring pixels together, softening sharp
+  transitions.
+/ High-Pass Filter (Sharpening / Edge Detection): High frequencies represent rapid,
+  abrupt changes in intensity. A high-pass filter highlights sudden changes in
+  brightness while darkening or suppressing flat, uniform regions.
+/ Notch Filter: A notch filter (specifically a notch reject filter) is a highly
+  selective frequency-domain filter that blocks frequencies inside small, targeted
+  regions around specific center points $(u_k,v_k)$, while leaving the rest of the
+  image's spectrum untouched.Where a low-pass or high-pass filter cuts out an entire
+  circular region from the center or edges, a notch filter acts like a surgical
+  eraser removing only the exact frequencies causing unwanted patterns. \
+  In image processing, notch filters are the go-to tool for removing periodic noise
+  repeating patterns like diagonal stripes, horizontal scanlines, halftone dots, or
+  moiré patterns (interference from photographing a screen or fine fabric).
+
+== Difference
+
+#table(
+  columns: (20%, auto, auto),
+
+  [FEATURE], [LOW-PASS FILTER (LPF)], [HIGH-PASS FILTER (HPF)],
+  [Region Passed],
+  [Center of the spectrum ($D(u,v)lt.eq D_0$)],
+  [Outer edges of the spectrum ($D(u,v)> D_0$)],
+
+  [Region Blocked],
+  [Outer frequencies (rapid intensity changes)],
+  [Center frequencies (slow intensity changes & DC component)],
+
+  [Visual Result],
+  [Smooths / blurs the image; suppresses noise],
+  [Isolates edges and fine details; darkens flat regions],
+
+  [Effect on Brightness],
+  [Preserves average image brightness (keeps DC at center)],
+  [Removes average brightness (image tends toward dark/gray)],
+)
+
+#table(
+  columns: (15%, 17%, 17%, auto, auto),
+  align: horizon,
+  [FILTER TYPE],
+  [LOW-PASS FORMULA],
+  [HIGH-PASS FORMULA],
+  [TRANSITION & CHARACTERISTICS],
+  [RINGING ARTIFACTS],
+
+  [Ideal],
+  [$cases(1 quad & D(u,v)<= D_0, 0 quad & D(u,v) > D_0)$],
+  [$cases(0 quad & D(u,v)<= D_0, 1 quad & D(u,v) > D_0)$],
+  [Instant, vertical cliff cutoff at $D_0$. Simple conceptually, rarely used directly
+    in practice.],
+  [Severe. Sharp cutoffs create wavy ripples ("ringing") around edges.],
+
+  [Butterworth (order $n$)],
+  [$1 / (1+[D(u,v)/ D_0]^(2n))$],
+  [$1 / (1+[D_0/ D(u,v)]^(2n))$],
+  [Smooth, controllable transition. Low order ($n = 1,2$) is gentle; high order
+    approaches the Ideal filter.],
+  [Minimal to Moderate. Few artifacts at low $n$; increases as $n$ grows.],
+
+  [Gaussian],
+  [$e^(- (D^2(u,v)) / (2 D_0^2))$],
+  [$1 - e^(- (D^2(u,v)) / (2 D_0^2))$],
+  [Very smooth bell-curve roll-off. Its inverse Fourier Transform is also a
+    Gaussian.],
+  [None. Completely free of ringing artifacts, though slightly softer cutoff.],
+)
+
+#img("assets/filters.svg")
+
+#v(-20pt)
+
+#img("assets/notch.svg")
+
+#pagebreak()
+
 = IMAGE SEGMENTATION
 
 is a computer vision technique used to divide an image into multiple segments or
@@ -611,6 +918,7 @@ processing
   [Complex real-world scenes, overlapping objects],
   [Requires large annotated datasets and high compute],
 )
+
 == Applications
 
 / Medical Imaging: Tumor boundary delineation, organ volumetry, retinal vessel
@@ -630,15 +938,11 @@ processing
 
 #pagebreak()
 
-= DERIVATIONS
+= EDGE DETECTION USING FIRST-ORDER DERIVATIVE
 
-$display((Delta f)/(Delta x)) = f(x+1) - f(x)$
+$display((partial f)/(partial x)) = f(x+1) - f(x)$
 
-$display((Delta^2 f)/(Delta x^2)) = f(x+1) + f(x-1) - 2f(x)$
-
-#pagebreak()
-
-= FOURIER TRANSFORMATION [TODO]
+$display((partial^2 f)/(partial x^2)) = f(x+1) + f(x-1) - 2f(x)$
 
 #pagebreak()
 

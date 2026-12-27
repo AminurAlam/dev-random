@@ -1,12 +1,4 @@
 #import "snippets/note.typ": *
-
-#show outline.entry: it => if (repr(it.element.body).match("[GROUP ") != none) {
-  v(15pt)
-  text(1.4em, strong(it))
-} else {
-  it
-}
-
 #show: template.with("MGMT", depth: 1)
 
 #let True = sym.ballot.check.heavy

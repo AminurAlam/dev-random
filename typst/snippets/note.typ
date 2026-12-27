@@ -37,6 +37,14 @@
 
   v(20pt)
   align(center, text(2em, strong(title)))
+
+  show outline.entry: it => if (repr(it.element.body).match("[GROUP ") != none) {
+    v(15pt)
+    text(1.4em, strong(it))
+  } else {
+    it
+  }
+
   outline(depth: depth)
 
   body
