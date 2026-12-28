@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 
-im = cv2.imread("assets/hana_conv.jpg", cv2.IMREAD_GRAYSCALE)
+im = cv2.imread("assets/hana.jpg", cv2.IMREAD_GRAYSCALE)
 assert im is not None
 im_log = (255 / np.log(np.max(im) + 1)) * np.log(im + 1)
 

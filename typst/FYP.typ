@@ -72,6 +72,17 @@
   - dedicated scrapers for popular websites
   - automated scraping for new websites
 
+== Learning Outcomes
+
+- API implementation
+- DB management
+- UI Design
+
+== Technology used
+
+- Python
+- NextJS
+
 == Future Work
 
 - actual store and delivery

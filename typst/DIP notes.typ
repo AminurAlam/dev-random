@@ -201,20 +201,20 @@ Cumulative Distribution Function (CDF) becomes approximately linear.
 
 == Steps
 
-+ / Compute the Histogram: Count how many pixels $n_k$ have each intensity level
-    $r_k$
++ / Compute the Histogram: Count number of pixels ($n_k$) that have intensity level
+    $k$
 + / Calculate the Probability Mass Function (PMF): Normalize the histogram by
     dividing each intensity count by the total number of pixels $N$ to find the
     probability of each intensity occurring:
-    $ "PMF"(r_k) = n_k / N $
+    $ P_k = n_k / N $
 + / Compute the Cumulative Distribution Function (CDF): Calculate the running sum of
     the probabilities up to each intensity level $k$:
-    $ "CDF"(k)= sum_(j = 0)^k "PMF"(r_j) $
+    $ "CDF"(k)= sum_(j = 0)^k P_j = P_0 + P_1 + dots + P_k $
 + / Map to New Intensity Levels: Multiply the CDF value for each intensity level by
     the maximum possible intensity ($255$) and round to the nearest integer:
-    $ s_k = 255 * "CDF"(k) $
+    $ k_"new" = 255 * "CDF"(k) $
 + / Replace Pixel Values: Go through the original image and replace every pixel that
-    had intensity $r_k$ with its newly computed intensity $s_k$.
+    had intensity $k$ with its newly computed intensity $k_"new"$.
 
 #grid(
   columns: 2,
@@ -406,7 +406,7 @@ before multiplying.
   operation, except the kernel is rotated by $180^degree$ (flipped both horizontally
   and vertically) prior to sliding over the image.
 
-  $ (w convolution f)(x,y)= sum_(s = - a)^a sum_(t = - b)^b w(s,t),f(x - s,y - t) $
+  $ (w convolution f)(x,y)= sum_(s = - a)^a sum_(t = - b)^b w(s,t)f(x - s,y - t) $
 
   / Primary Use: Linear shift-invariant (LSI) filtering (such as Gaussian blurring,
     sharpening, and edge detection) because convolution satisfies key algebraic
@@ -840,9 +840,7 @@ to the next.
 
 #img("assets/filters.svg")
 
-#v(-20pt)
-
-#img("assets/notch.svg")
+#img("assets/filters2.png")
 
 #pagebreak()
 
@@ -940,9 +938,386 @@ processing
 
 = EDGE DETECTION USING FIRST-ORDER DERIVATIVE
 
-$display((partial f)/(partial x)) = f(x+1) - f(x)$
+In digital image processing, edge detection using first-order derivatives identifies
+boundaries by looking for sharp jumps in pixel intensity. Because a derivative
+measures the rate of change, regions with constant brightness (flat backgrounds)
+produce a derivative near zero, while edges (where intensity rises or falls rapidly)
+produce large spikes either a local maximum (for a dark-to-light transition) or a
+local minimum (for a light-to-dark transition).
 
-$display((partial^2 f)/(partial x^2)) = f(x+1) + f(x-1) - 2f(x)$
+== Steps
+
+We approximate it by subtracting neighboring pixel values:
+
+#align(center, grid(
+  columns: 2,
+  gutter: 20pt,
+  [
+    / Horizontal change (along $x$): $
+        G_x (x,y) & = (partial I)/(partial x) \
+                  & approx I(x+1,y) - I(x,y)
+      $
+  ],
+  [
+    / Vertical change (along $y$): $
+        G_y (x,y) & = (partial I)/(partial y) \
+                  & approx I(x,y+1) - I(x,y)
+      $
+  ],
+
+  sym.arrow.br, sym.arrow.bl,
+))
+
+#align(center)[Together, $G_x$ and $G_y$ form the image gradient vector:
+
+  $ nabla f = mat(G_x; G_y) $
+
+  From this vector, we compute two key properties at every pixel:
+]
+#align(center, grid(
+  columns: 2,
+  gutter: 20pt,
+  sym.arrow.bl, sym.arrow.br,
+  [
+    / Gradient Magnitude: edge strength
+      $ |nabla f| = sqrt(G_x^2 + G_y^2) $
+  ],
+  [
+    / Gradient Direction: edge orientation
+      $ theta = arctan(G_y / G_x) $
+      The vector points perpendicular to the edge.
+  ],
+))
+
+
+== Common First-Order Derivative Operators
+
+To compute $G_x$ and $G_y$ across an entire image efficiently, we convolve the image
+with small filter kernels (masks).
+
+#grid(
+  columns: 2,
+  align: (left, center + horizon),
+  row-gutter: 20pt,
+  column-gutter: 10pt,
+  [
+    / Roberts Cross Operator (2×2): \
+      Computes diagonal differences using tiny 2×2 kernels. It is fast and responds
+      sharply to diagonal edges, though its small footprint makes it very sensitive
+      to noise.
+  ],
+  $ G_x = mat(1, 0; 0, - 1), quad G_y = mat(0, 1; - 1, 0) $,
+
+  [
+    / Prewitt Operator (3×3): \
+      Averages neighboring rows/columns equally while taking the difference, which
+      offers basic smoothing against noise.
+  ],
+  $
+    G_x = mat(- 1, 0, 1; - 1, 0, 1; - 1, 0, 1), quad G_y = mat(- 1, - 1, - 1; 0, 0, 0; 1, 1, 1)
+  $,
+
+  [
+    / Sobel Operator (3×3): \
+      The most widely used first-order operator. It is similar to Prewitt but gives
+      double weight (2) to the center row/column, reducing noise sensitivity while
+      preserving edge localization slightly better.
+  ],
+  $
+    G_x = mat(- 1, 0, 1; - 2, 0, 2; - 1, 0, 1), quad G_y = mat(- 1, - 2, - 1; 0, 0, 0; 1, 2, 1)
+  $,
+)
+== Features
+
+/ Produces thick edges: A ramp edge (gradual intensity transition over several
+  pixels) keeps the first derivative elevated across the whole transition, resulting
+  in thicker edge bands than second-order methods.
+/ Sensitive to noise: Random pixel spikes look like sharp changes, so in practice,
+  images are usually smoothed first with a Gaussian blur (the foundation of the Canny
+  edge detector, which builds on Sobel gradients).
+/ Simple thresholding step: After computing the gradient magnitude $|nabla f|$, a
+  threshold is applied so only pixels above a chosen strength are marked as edges.
+
+#pagebreak()
+
+= MARR-HILDRETH EDGE DETECTOR
+
+The Marr-Hildreth edge detector is a second-order derivative edge detection method.
+Instead of looking for peaks in the first derivative (like Sobel or Prewitt), it
+finds edges by locating zero-crossings points where the second derivative switches
+from positive to negative or negative to positive.
+
+Because second derivatives amplify noise far more severely than first derivatives,
+the algorithm solves this by smoothing the image with a Gaussian filter first before
+applying the Laplacian operator. This combined filter is known as the Laplacian of
+Gaussian (LoG), or the "Mexican hat" operator because of its 3D shape.
+
+== Laplacian of Gaussian (LoG)
+
+Rather than performing two separate steps (blur, then differentiate), the associative
+property of convolution lets us combine them into a single kernel:
+
+$ nabla^2[G(x,y)* I(x,y)]=[nabla^2 G(x,y)]* I(x,y) $
+$
+  nabla^2 & = frac(partial^2, partial x^2) + frac(partial^2, partial y^2) \
+  G(x,y) & = e^(- frac(x^2 + y^2, 2 sigma^2)) \
+  nabla^2 G(x,y) & = (frac(x^2 + y^2 - 2 sigma^2, sigma^4)) e^(- frac(x^2 + y^2, 2 sigma^2)) \
+$
+
+Here, the parameter $sigma$ (standard deviation) controls the scale:
+/ Small $sigma$: Detects fine, sharp details and edges, but retains more noise.
+/ Large $sigma$: Smooths out noise and fine textures, capturing only broad, major
+  boundaries.
+
+#img("assets/LoG.svg", width: 80%)
+
+== Step-by-Step Algorithm
+
+/ Convolve the image with the LoG filter: Apply the precomputed LoG mask (typically
+  sized around $n times n$ where $n approx ceil.l 6 sigma ceil.r$ and odd) to the
+  grayscale image $I(x,y)$. This simultaneously smooths noise and computes the second
+  derivative.
+/ Detect zero-crossings: Scan every pixel in the filtered output. A pixel sits on a
+  candidate edge if its value changes sign across opposing neighbors (for example,
+  left neighbor is positive and right neighbor is negative, or top-left is negative
+  and bottom-right is positive).
+/ Apply a threshold (optional but common): True edges have a large magnitude
+  difference across the zero-crossing (strong slope), whereas flat noisy regions
+  produce tiny, meaningless sign flips around zero. Keeping only zero-crossings whose
+  neighbor difference exceeds a threshold filters out weak false edges.
+
+== Pros and Cons
+
+#grid(
+  columns: 2,
+  [
+    == Pros:
+    - Isotropic (rotation-invariant): Responds equally to edges in all directions
+      with a single kernel (unlike Sobel, which needs $G_x$ and $G_y$).
+    - Single-pixel thick, closed contours: Zero-crossings typically produce thin,
+      continuous loops around objects.
+    - Multi-scale flexibility: Adjusting $sigma$ lets you inspect edges from fine
+      textures to coarse silhouettes.
+  ],
+  [
+    === Cons
+    - Breaks down at corners and curves: Second-order smoothing tends to round off
+      sharp corners and can distort the exact location of curved edges.
+    - No directional information: Gives edge locations but not their orientation
+      ($theta$).
+    - Less accurate than Canny: Mostly superseded in modern computer vision by the
+      Canny edge detector, which generally offers better localization and fewer false
+      edges.
+  ],
+)
+
+#pagebreak()
+
+= CANNY EDGE DETECTOR
+
+The Canny edge detector is widely considered the gold standard of classical edge
+detection algorithms. Unlike single-step operators such as Sobel or Laplacian, Canny
+is a multi-stage pipeline specifically designed to satisfy three optimal criteria:
+
+/ Low error rate (good detection): Catch as many true edges as possible while
+  minimizing false positives from noise.
+/ Good localization: Detected edge pixels should lie as close as possible to the
+  center of the true edge.
+/ Single response: Each true edge should produce only a single, thin line (no double
+  or thick edges).
+
+// #img("assets/canny.png")
+
+== Steps
+
++ / Noise Reduction (Gaussian Smoothing):
+    Because derivative-based edge detection is highly sensitive to noise, the image
+    is first smoothed by convolving it with a 2D Gaussian filter (typically
+    $5 times 5$):
+    $ G(x,y) = e^(-frac(x^2 + y^2, 2 sigma^2)) 1/(2 pi sigma^2) $
++ / Gradient Calculation (Intensity & Direction):
+    First-order derivative kernels are applied to the smoothed image to find the
+    gradient magnitude (edge strength) and direction (edge orientation) at every
+    pixel:
+    $ |nabla I| = sqrt(G_x^2 + G_y^2), quad theta = arctan(G_y / G_x) $
+    To make the next step fast on a discrete pixel grid, the angle $theta$ is rounded
+    to one of four directions:
+    - #sym.arrow.l.r $0^degree$
+    - #sym.arrow.tr.bl $45^degree$
+    - #sym.arrow.t.b $90^degree$
+    - #sym.arrow.tl.br $-45^degree$
++ / Non-Maximum Suppression (Edge Thinning):
+    Gradients produce thick, blurry bands across edges. Non-maximum suppression thins
+    these down to 1-pixel-wide ridges:
+    - For each pixel, compare its gradient magnitude against the two neighboring
+      pixels along its rounded gradient direction ($theta$).
+    - If the current pixel is greater than or equal to both neighbors, keep it.
+    - Otherwise, suppress it (set it to 0).
++ / Double Thresholding:
+    Even after thinning, some pixels are caused by noise or texture rather than real
+    boundaries. Instead of a single cutoff, Canny uses two thresholds (High ($T_H$)
+    and Low ($T_L$)) to classify every surviving pixel into three groups:
+    / Strong edge: almost certainly a true edge. \
+      $|nabla I| >= T_H$
+    / Weak edge: uncertain could be a real faint edge or noise. \
+      $T_L <= |nabla I| < T_H$
+    / Suppressed (non-edge): discarded immediately. \
+      $|nabla I| < T_L$
++ / Edge Tracking by Hysteresis:
+    - A weak edge pixel is kept if it is connected (directly or through a chain of
+      other weak pixels) to at least one strong edge pixel.
+    - Any weak edge pixel that sits isolated (not connected to a strong edge) is
+      discarded as noise.
+
+#grid(
+  columns: 2,
+  row-gutter: 10pt,
+  column-gutter: 20pt,
+
+  img("assets/canny1.jpg", caption: [original img]),
+  img("assets/canny2.png", caption: [Gaussian filtered]),
+
+  img("assets/canny3.png", caption: [intensity gradient]),
+  img("assets/canny4.png", caption: [Non-maximum suppression]),
+
+  img("assets/canny5.png", caption: [Double thresholding]),
+  img("assets/canny6.png", caption: [Hysteresis]),
+)
+
+== Difference
+
+#table(
+  columns: 5,
+  [METHOD], [ORDER], [EDGE THICKNESS], [NOISE HANDLING], [MAIN STRENGTH],
+  [Sobel / Prewitt],
+  [1st derivative],
+  [Thick],
+  [Moderate],
+  [Fast, gives gradient direction],
+
+  [Marr-Hildreth (LoG)],
+  [2nd derivative],
+  [Thin (zero-crossings)],
+  [Good (Gaussian pre-blur)],
+  [Rotation-invariant, closed contours],
+
+  [Canny],
+  [1st derivative (multi-stage)],
+  [Thin (1 pixel)],
+  [Strong (blur + hysteresis)],
+  [Best overall localization and continuity],
+)
+== Strengths and Limitations
+
+/ Strengths: Produces clean, thin, connected contours with far fewer false positives
+  than raw gradient operators.
+/ Limitations: Slower than simple filters like Sobel; choosing the right thresholds
+  ($T_L,T_H$) and $sigma$ often requires manual tuning for different lighting
+  conditions (though a common heuristic is deriving thresholds from the image's
+  median pixel intensity or Otsu's threshold).
+#pagebreak()
+
+= THRESHOLDING
+
+#grid(
+  columns: 2,
+  column-gutter: 60pt,
+  row-gutter: 20pt,
+  [Binary thresholding:], [Multiple thresholding:],
+  $
+    g(x,y) = cases(
+      1 quad "if" f(x,y) > T,
+      0 quad "if" f(x,y) <= T,
+    )
+  $,
+  $
+    g(x,y) = cases(
+      a quad "if" T_2 & < f(x,y) <= 255,
+      b quad "if" T_1 & < f(x,y) <= T_2,
+      c quad "if" 0 & <= f(x,y) <= T_1,
+    )
+  $,
+)
+
+== Basic Global Thresholding Steps
+
++ Select an initial estimate for the global threshold, $T$.
++ Segment the image using $T$. It will produce two groups of pixels: \
+  $G_1$ consisting of all pixels with intensity values $>T$ and $G_2$ consisting of
+  pixels with values $<=T$.
++ Compute the average intensity values $m_1$ and $m_2$ for the pixels in $G_1$ and
+  $G_2$, respectively.
++ Compute a new threshold value.
+  $ T = (m_1+m_2)/2 $
++ Repeat Steps 2 through 4 until the difference between values of $T$ in successive
+  iterations is smaller than a predefined parameter $Delta T$
+
+== Otsu's Thresholding Method
+
+Otsu's thresholding method is an automatic image segmentation algorithm that converts
+a grayscale image into a binary (black-and-white) image. Instead of requiring you to
+manually guess a threshold value $T$, it analyzes the image's intensity histogram to
+find the optimal threshold that best separates pixels into two classes: background
+and foreground.
+
+Otsu's method assumes the image contains two classes of pixels following a bimodal
+histogram (one peak for dark pixels, one for bright pixels). It searches through
+every possible intensity value (0 to 255 for an 8-bit image) and selects the
+threshold that makes each group as tightly clustered (low variance) and as far apart
+from the other group (high variance) as possible.
+
+The algorithm evaluates two equivalent criteria:
+/ Minimize intra-class variance ($sigma_w^2$): Keep pixels within the same group as
+  similar to each other as possible.
+/ Maximize inter-class variance ($sigma_b^2$): Push the average brightness of the
+  background and foreground as far apart as possible.
+
+Because total image variance is constant ($sigma_T^2 = sigma_w^2 + sigma_b^2$),
+maximizing $sigma_b^2$ is mathematically identical to minimizing $sigma_w^2$ and much
+faster to compute.
+
+== Step-by-Step Math
+
++ / Build the normalized histogram: Calculate the probability $p(i)$ of each pixel
+    intensity $i in[0,255]$
+    $ p(i)= n_i / N $
+2. / Compute class probabilities: (weights) for threshold $t$
+    $
+      w_0(t) = sum_(i = 0)^t p(i) quad "and" quad
+      w_1(t)= sum_(i = t + 1)^255 p(i)= 1 - w_0(t)
+    $
++ / Compute class means:
+    $
+      mu_0(t) = frac(1, w_0(t)) sum_(i = 0)^t i dot p(i) quad "and" quad
+      mu_1(t)= frac(1, w_1(t)) sum_(i = t + 1)^255 i dot p(i)
+    $
++ / Calculate between-class variance ($sigma_b^2$):
+    $ sigma_b^2(t) = w_0(t) dot w_1(t) dot [mu_0(t)- mu_1(t)]^2 $
++ / Pick the winner: Repeat steps 2-4 for all possible values of $t$ from $0$ to
+    $255$. The threshold $t^(*)$ that produces the maximum $sigma_b^2(t)$ is the
+    optimal Otsu threshold.
+
+== Strengths and Limitations
+
+#table(
+  columns: 2,
+  [STRENGTHS], [LIMITATIONS],
+
+  [Fully automatic: Requires no manual tuning or hyperparameters.],
+  [Assumes bimodal distribution: Struggles when the histogram has one peak or three+
+    distinct objects (unimodal/multimodal).],
+
+  [Fast: Runs in $O(L)$ time once the histogram is built (just 256 iterations for
+    8-bit images).],
+  [Sensitive to uneven lighting: Because it applies a single global threshold,
+    shadows or gradients across an image cause parts of the foreground or background
+    to be misclassified.],
+
+  [Effective on clean scans: Ideal for high-contrast document binarization,
+    silhouette extraction, and cell microscopy.],
+  [Noise and size imbalance: Heavy noise or a foreground object that makes up only a
+    tiny fraction of the image (eg: 1%) can skew the variance calculation.],
+)
 
 #pagebreak()
 
