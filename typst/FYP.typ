@@ -17,8 +17,21 @@
   ),
 )
 
+#import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
+#import fletcher.shapes: hexagon, house
+
+#let blob(pos, label, tint: white, ..args) = node(
+  pos,
+  align(center, label),
+  width: 25mm,
+  fill: tint.lighten(60%),
+  stroke: 1pt + tint.darken(20%),
+  corner-radius: 5pt,
+  ..args,
+)
+
 #set text(1.3em)
-// #let pause = none
+#let pause = none
 
 #title-slide()
 
@@ -95,7 +108,7 @@
 
 == data storage and query
 
-all the data is stored in a database that is accessabel through an API
+All the data is stored in a database that is accessible through an API
 
 available operations are:
 - / query: find medicines
@@ -103,22 +116,76 @@ available operations are:
 - / add data: add prices
 - / update: update prices
 
+= description
+
+== data addition
+
+#figure(diagram(
+  spacing: 60pt,
+  cell-size: (8mm, 10mm),
+  edge-stroke: 3pt,
+  edge-corner-radius: 5pt,
+  mark-scale: 70%,
+  blob((0, 1), image("assets/shop.svg")),
+  edge((0, 1), (1, 0.5), "->", label: []),
+  blob((0, 0), image("assets/users.svg")),
+  edge((0, 0), (1, 0.5), "->", label: []),
+  blob((1, 0.5), image("assets/webpage.svg")),
+  edge((1, 0.5), (2, 0.5), "->", label: []),
+  blob((2, 0.5), image("assets/db.svg")),
+  edge((2, 0.5), (3, 0.5), "<-", label: []),
+  blob((3, 0.5), image("assets/website.svg")),
+  // edge((0, 1), (1, 1)),
+  // edge((0, 2), (1, 1)),
+))
+
+== search flow
+
+#v(25%)
+#figure(diagram(
+  spacing: 100pt,
+  cell-size: (8mm, 10mm),
+  edge-stroke: 3pt,
+  edge-corner-radius: 5pt,
+  mark-scale: 70%,
+
+  blob((0, 0), image("assets/users.svg")),
+  edge((0, 0), (1, 0), "->", label: [query]),
+  blob((1, 0), image("assets/webpage.svg")),
+  edge((1, 0), (2, 0), "<->", label: []),
+  blob((2, 0), image("assets/db.svg")),
+  edge((2, 0), (3.7, 0), "<->", label: [if not cached]),
+  blob((3.7, 0), image("assets/website.svg")),
+  // blob((0, 1), image("assets/shop.svg")),
+  // edge((0, 1), (1, 1)),
+  // edge((0, 2), (1, 1)),
+))
+
+
+== user interface
+
+The website will allow users to
+- search by name
+- sort by price/quantity
+- filter by retailers
+
+= epilogue
+
 == learning outcomes
 
-- API implementation
 - DB management
+  - Python + sqlite DB
+- API implementation
+  - Python
 - UI Design
-
-== technology used
-
-- Python
-- NextJS
+  - NextJS
 
 == future work
 
-- actual store and delivery
-
+- reminders when price lowers
+- bookmark search results that you frequently buy
 - read prescription and fetch prices
+- historical price tracking
 
 == sources
 
