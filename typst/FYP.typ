@@ -18,78 +18,109 @@
 )
 
 #set text(1.3em)
+// #let pause = none
 
 #title-slide()
 
-== Problem Statement
+= introduction
+
+== problems faced
 
 - Widespread price variation
 - Comparison of prices if time consuming
 - Confusing pack sizes
 - Overlooked affordable options
-- Proposed solution
-- Core system value
 
-== Why It Is a Good Idea (Strengths)
+== solutions
 
-- Clear, relatable real-world impact
-- Strong core software engineering concepts
-- Actionable data modeling challenge
+- A database of medicine prices
+- Brings together various platforms
+- Makes it easy to compare prices
 
-== Project Objectives
+// == why it is a good idea
+
+// - Clear, relatable, real-world impact
+// - Strong core software engineering concepts
+// - Actionable data modeling challenge
+
+== project objectives
 
 - Centralized price database
 - Unit-price normalization
-- Prices directly from retailers and websites
-- Reliable updates & history
+- Regular updates & historical prices
 - Scalable architecture
+  - Add new websites easily
+  - Let new retailers upload data easily
 
-== Challenges
+== challenges
 
-- data-sourcing
-  - using a simulated/curated dataset
-  - crowd-sourcing/official datasets
-  - live scraping and caching
+- Data-sourcing
+  #pause
+  - Using a simulated/curated dataset
+  - Scraping and caching websites
+  - Crowd-sourcing/official datasets
 
+#pause
 - Regulatory and medical sensitivity
-  - we don't store any personal data, we only provide listings
+  #pause
+  - We don't store any personal data, we only provide listings
 
 #pagebreak()
 
-- historical price trend tracking
-  - will take few months of data scraping
+#pause
+- Historical price trend tracking
+  #pause
+  - Will take few months of data scraping
 
-- price-per-unit normalization
+#pause
+- Scraping/bot protection
+  #pause
+  - Rate limit scraping
+  - Simulate real browser using #link("https://pptr.dev/")[Puppeteer]
 
-- location-aware cost comparison
-  - scoped to city
+= implementation
 
-== Data Sources
+== data sources
 
-- manual entry
+- Manual entry
+  - By users/retailers
 
-- web scraping
-  - dedicated scrapers for popular websites
-  - automated scraping for new websites
+[TODO: image of form]
 
-== Learning Outcomes
+- Web scraping
+  - Dedicated scrapers for popular websites
+  - Automated scraping for new websites
+
+[TODO: image of website and data]
+
+== data storage and query
+
+all the data is stored in a database that is accessabel through an API
+
+available operations are:
+- / query: find medicines
+- / list sources: gives list of pharmacies
+- / add data: add prices
+- / update: update prices
+
+== learning outcomes
 
 - API implementation
 - DB management
 - UI Design
 
-== Technology used
+== technology used
 
 - Python
 - NextJS
 
-== Future Work
+== future work
 
 - actual store and delivery
 
 - read prescription and fetch prices
 
-== Sources
+== sources
 
 #end-slide()
 
