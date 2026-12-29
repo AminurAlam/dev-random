@@ -1,11 +1,6 @@
 #import "snippets/note.typ": *
 #show: template.with("MGMT", depth: 1)
 
-#let True = sym.ballot.check.heavy
-#let False = sym.ballot
-
-#pagebreak()
-
 = QUE
 
 == 5 Marks Questions
@@ -63,62 +58,31 @@
 + Explain the purpose of EOQ (transcribed from "80" / inventory context) & Selective
   Inventory Control Techniques.
 
-#pagebreak()
-
 = GROUPED QUE
-
-== Organizational Behavior (OB)
-
-/ main:
-  - #False Major Functions of Management (10 marks)
-  - #True Importance of Organizational Behaviour (all theory) (10 marks)
-  - #True Functions of HRM (10 marks)
-/ Human Resource Management (HRM):
-  - #True Performance Appraisal, Training, Industrial Relations & Collective
-    Bargaining process & importance \
-    (write 2 importance points and don't over-explain if asked alongside HRM) (10
-    marks)
-  - #True Maslow's Hierarchy/Theory (5 marks)
-  - #True Motivation (all theory) make a comparison chart if asked for all motivation
-    theories (10 marks)
-  - #True Recruitment & Selection differences (5 marks)
-  - #True Steps of the Selection Process (5 marks)
 
 == Economics
 
-/ main:
-  - #True Demand & Supply Forecasting and their factors (5 marks)
-  - #True Factors of Production explain the factors if the question is for 5 marks (5
-    marks)
-  - #False Quantity demanded to a change (5 marks)
-  - #False Nature & Significance of Economics in Engineering & Technology (10 marks)
-/ Financial Management & Cost Analysis:
-  - #True Break-Even Point (5 marks)
-  - #True Demand Elasticity, Cost-Benefit Analysis, Present Worth Analysis,
-    Break-Even Analysis & Budgetary Control (10 marks)
 / Materials & Inventory Management:
-  - #True Economic Order Quantity (EOQ) explain purpose & meaning (5 marks)
-  - #False ABC & VED Inventory Analysis explain meaning & 2 purposes (from Operations
-    & Supply Chain) (5 marks)
-  - #False Purpose of EOQ / Selective Inventory Control Techniques (OCR reads "280 &
+  - Economic Order Quantity (EOQ) explain purpose & meaning (5 marks)
+  - ABC & VED Inventory Analysis explain meaning & 2 purposes (from Operations &
+    Supply Chain) (5 marks)
+  - Purpose of EOQ / Selective Inventory Control Techniques (OCR reads "280 &
     Selective Inventory Control Techniques") (10 marks)
 / Production & Operations Management:
-  - #False Mass, Batch & Project Production differences (definition, examples, 4
+  - Mass, Batch & Project Production differences (definition, examples, 4
     differences) (5 marks)
-  - #False Production Management (all theory) (10 marks)
+  - Production Management (all theory) (10 marks)
 / Quality Management:
-  - #False Dimensions of Quality for goods & services (5 marks)
-  - #False Total Quality Management (TQM) principles, benefits & criticism (5
-    marks)\; explain how continuous quality improvement works (5 marks OCR partially
-    unclear: "contienbart to quality impling improvemes")
+  - Dimensions of Quality for goods & services (5 marks)
+  - Total Quality Management (TQM) principles, benefits & criticism (5 marks)\;
+    explain how continuous quality improvement works (5 marks OCR partially unclear:
+    "contienbart to quality impling improvemes")
 
 == Marketing
-- #False Selling & Marketing differences (5 marks)
-- #False 4 Elements of the Marketing Mix (5 marks)
-- #False Marketing Mix & its Approaches (10 marks)
-- #False SWOT Analysis, BCG Matrix & McKinsey Matrix diagrams and matrices (10 marks)
-
-#pagebreak()
+- Selling & Marketing differences (5 marks)
+- 4 Elements of the Marketing Mix (5 marks)
+- Marketing Mix & its Approaches (10 marks)
+- SWOT Analysis, BCG Matrix & McKinsey Matrix diagrams and matrices (10 marks)
 
 #{
   show heading: none

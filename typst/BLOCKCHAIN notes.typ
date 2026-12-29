@@ -1,4 +1,4 @@
-#import "/typst/snippets/note.typ": *
+#import "snippets/note.typ": *
 #show: template.with[BLOCKCHAIN]
 
 #pagebreak()

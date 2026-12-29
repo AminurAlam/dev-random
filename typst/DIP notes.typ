@@ -1,8 +1,6 @@
 #import "snippets/note.typ": *
 #show: template.with("DIP", depth: 2)
 
-#pagebreak()
-
 = INTRO
 
 / Radiance: total amount of energy
@@ -28,8 +26,6 @@
 + Segmentation
 + Object Recognition
 + Representation and Description
-
-#pagebreak()
 
 = PIXEL RELATIONS
 
@@ -145,8 +141,6 @@ Let $V$ be the set of intensity values
   distance-matrix("chessboard"),
 )
 
-#pagebreak()
-
 = OPERATIONS
 
 #grid(
@@ -178,7 +172,7 @@ Let $V$ be the set of intensity values
     / $A union B$: \
       ${ max(a, b) | a in A, b in B }$
   ],
-)#pagebreak()
+)
 
 = INTENSITY TRANSFORMATION
 
@@ -199,8 +193,6 @@ Let $V$ be the set of intensity values
     expanding their range.
 
 #img("assets/intensity_transformations.svg")
-
-#pagebreak()
 
 = HISTOGRAM EQUALIZATION
 
@@ -247,8 +239,6 @@ Cumulative Distribution Function (CDF) becomes approximately linear.
 
 #img("assets/hist.svg")
 
-#pagebreak()
-
 = BIT-PLANE SLICING
 
 Bit-plane slicing is an image processing technique that highlights the contribution
@@ -272,8 +262,6 @@ $I_"new" (x,y) = (I(x,y) >> k) med \& 1$
   (equivalent to thresholding at intensity $128$).
 
 #img("assets/bit.svg")
-
-#pagebreak()
 
 = SALT AND PEPPER NOISE
 
@@ -313,13 +301,9 @@ are left untouched.
 / Median Filter: _Excellent_. Extreme outliers always land at the very ends of the
   sorted list and get discarded, leaving edges sharp and untouched.
 
-#pagebreak()
-
 = AFFINE
 
 #image("assets/affine.svg")
-
-#pagebreak()
 
 = SPACIAL AND FREQUENCY DOMAIN
 
@@ -386,8 +370,6 @@ a pixel is, the spectrum shows how fast intensity transitions occur:
   [Removing periodic noise (notch filters), compression (JPEG DCT), large-kernel
     convolutions, watermark embedding],
 )
-
-#pagebreak()
 
 = SPACIAL FILTERING
 
@@ -498,8 +480,6 @@ before multiplying.
   [Generally slower (requires sorting or per-pixel logic)],
 )
 
-#pagebreak()
-
 = SMOOTHING FILTERS
 
 == Linear Smoothing Filters
@@ -601,8 +581,6 @@ values and avoid smearing sharp edges.
   [Dark pepper noise],
   [Bright salt noise],
 )
-
-#pagebreak()
 
 = SHARPENING FILTERS
 
@@ -736,8 +714,6 @@ can highlight prominent object contours.
   [Produces thicker edges; less natural for photo enhancement],
 )
 
-#pagebreak()
-
 = FOURIER TRANSFORMATION
 
 #grid(
@@ -771,8 +747,6 @@ can highlight prominent object contours.
     F(u,v) & = sum_(x = 0)^(M - 1) sum_(y = 0)^(N - 1) f(x,y) e^(-i 2 pi ((u x)/M + (v y)/N) ) \
     f(x,y) & = 1/(M N) sum_(u = 0)^(M - 1) sum_(v = 0)^(N - 1) F(u,v) e^(i 2 pi ((u x)/M + (v y)/N) ) \
   $
-
-#pagebreak()
 
 = FREQUENCY FILTERS
 
@@ -855,8 +829,6 @@ to the next.
 #img("assets/filters.svg")
 
 #img("assets/filters2.png")
-
-#pagebreak()
 
 = IMAGE SEGMENTATION
 
@@ -947,8 +919,6 @@ processing
   forensic object tracking across camera feeds
 / Video Conferencing & Media: Real-time background blur/replacement, rotoscoping in
   visual effects, and portrait depth effects
-
-#pagebreak()
 
 = EDGE DETECTION USING FIRST-ORDER DERIVATIVE
 
@@ -1052,8 +1022,6 @@ with small filter kernels (masks).
 / Simple thresholding step: After computing the gradient magnitude $|nabla f|$, a
   threshold is applied so only pixels above a chosen strength are marked as edges.
 
-#pagebreak()
-
 = MARR-HILDRETH EDGE DETECTOR
 
 The Marr-Hildreth edge detector is a second-order derivative edge detection method.
@@ -1124,8 +1092,6 @@ Here, the parameter $sigma$ (standard deviation) controls the scale:
       edges.
   ],
 )
-
-#pagebreak()
 
 = CANNY EDGE DETECTOR
 
@@ -1229,7 +1195,6 @@ is a multi-stage pipeline specifically designed to satisfy three optimal criteri
   ($T_L,T_H$) and $sigma$ often requires manual tuning for different lighting
   conditions (though a common heuristic is deriving thresholds from the image's
   median pixel intensity or Otsu's threshold).
-#pagebreak()
 
 = THRESHOLDING
 
@@ -1333,8 +1298,6 @@ faster to compute.
     tiny fraction of the image (eg: 1%) can skew the variance calculation.],
 )
 
-#pagebreak()
-
 = IMAGE COLORS MODELS [TODO]
 
 #text(weight: "bold")[
@@ -1344,11 +1307,7 @@ faster to compute.
   - LAB/LCH
 ]
 
-#pagebreak()
-
 = IMAGE SAMPLING AND QUANTIZATION [TODO]
-
-#pagebreak()
 
 = IMAGE FORMATS
 

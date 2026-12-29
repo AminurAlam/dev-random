@@ -1,10 +1,100 @@
 #import "snippets/note.typ": img
 
-= MAJOR FUNCTIONS OF MANAGEMENT [TODO][10]
+= MAJOR FUNCTIONS OF MANAGEMENT [10]
 
-#pagebreak()
+1. / Introduction (What Management Does ):
+    Management is the process of getting work done efficiently and effectively
+    through and with other people to achieve organizational goals. Across classic
+    management frameworks (such as Henri Fayol's administrative functions and Koontz
+    & O'Donnell's managerial functions), managers carry out five core functions
+    (Planning, Organizing, Staffing, Directing (Leading), and Controlling) while
+    Coordinating runs through all of them to keep efforts aligned. \
+    Rather than happening in rigid isolation, these functions form a continuous
+    cycle: plans guide structure and hiring, leadership mobilizes teams, and controls
+    feed back lessons into future plans.
++ / Planning:
+    Planning is deciding in advance what is to be done, why it is needed, when and
+    how it will be executed, and who is responsible. It bridges the gap between where
+    an organization currently stands and where it wants to go.
+    / Key Activities: Setting objectives and targets, forecasting demand or market
+      shifts, evaluating alternative courses of action, preparing budgets and
+      schedules, and identifying risks or contingencies.
+    / Importance: Gives clear direction, reduces guesswork and wasted effort, sets
+      benchmarks for control, and forces managers to look ahead rather than merely
+      reacting to crises.
+    / Example: Before a festive retail season, an operations and sales team sets
+      target unit volumes, allocates promotional spend, plans warehouse stock builds,
+      and establishes contingency suppliers in case a shipping route is delayed.
++ / Organizing:
+    Organizing involves establishing the structure of roles, responsibilities,
+    authority relationships, and resource allocations needed to carry out the plan
+    smoothly.
+    / Key Activities: Grouping tasks into jobs and departments (functional, product,
+      geographic, or matrix structures), defining reporting lines and span of
+      control, delegating authority alongside accountability, and allocating budgets,
+      equipment, and workspace.
+    / Importance: Prevents overlap and confusion over "who owns what," clarifies
+      decision-making authority, and enables specialist coordination across teams.
+    / Example: A growing SaaS company splits its single engineering team into
+      dedicated squads for Core Platform, Integrations, and Customer Onboarding,
+      assigning clear product and technical leads to each squad.
++ / Staffing:
+    Staffing focuses on acquiring, deploying, training, appraising, and retaining the
+    right human talent to fill roles across the organization.
+    / Key Activities: Human resource planning, recruitment and selection, onboarding
+      and orientation, training and skill development, performance appraisal,
+      compensation/benefits administration, and career progression or succession
+      planning.
+    / Importance: Even the best strategy and org chart fail without capable, well-
+      matched people; strong staffing improves productivity, morale, and retention
+      while lowering turnover costs.
+    / Example: When opening a new regional distribution center, management forecasts
+      headcount needs, recruits warehouse supervisors and forklift operators, runs
+      safety and WMS (warehouse management system) training, and sets clear shift
+      performance metrics before launch.
++ / Directing (Leading):
+    Directing (often termed Leading) is the interpersonal function of guiding,
+    influencing, motivating, and communicating with employees so they willingly put
+    forth high effort toward organizational goals.
+    / Key Activities: Leadership and setting direction, motivating staff through
+      financial and non-financial incentives, maintaining clear two-way
+      communication, resolving conflicts, and coaching teams through change.
+    / Importance: Plans and structures remain on paper until people act on them;
+      effective directing turns policies into daily execution, builds trust, and
+      sustains engagement during tough deadlines.
+    / Example: During a tight ERP software rollout, a project manager holds short
+      daily stand-ups to unblock issues quickly, explains why new workflows matter,
+      recognizes overtime problem-solvers, and calms friction between IT and
+      accounting teams.
++ / Controlling:
+    Controlling is the systematic process of measuring actual performance against
+    planned standards, spotting significant deviations, and taking corrective action.
+    / Key Activities: Establishing performance standards (cost, quality, output,
+      schedule, or financial KPIs), tracking actual results, comparing actuals with
+      targets to spot variances, diagnosing root causes, and correcting operations or
+      revising unrealistic standards.
+    / Importance: Keeps execution on track, protects margins and quality, catches
+      problems early before small defects become major losses, and informs better
+      future planning.
+    / Example: A manufacturing plant tracks daily scrap rates against a $2%$ target.
+      When a shift's scrap jumps to $5%$, the supervisor traces it to a worn die on
+      Press #3, schedules recalibration, and retrains operators on setup checks.
++ / Coordinating (The Integrating Thread):
+    While often treated alongside or across the core functions, coordinating is the
+    ongoing synchronization of people, departments, and timelines so different parts
+    of the business move in harmony rather than working at cross-purposes.
+    / Example: In launching a new consumer product, R&D finalizes specs, Procurement
+      orders packaging, Production schedules runs, Logistics books freight, and
+      Marketing times ad campaigns, coordination ensures ads do not go live when
+      shelves are still empty.
++ / Summary & Conclusion:
+    Together, Planning charts the course, Organizing builds the structure, Staffing
+    puts the right people in place, Directing energizes and guides them, and
+    Controlling verifies results and corrects course. Mastery of these interconnected
+    functions allows managers to turn strategic intent into consistent, measurable
+    performance.
 
-= ORGANIZATIONAL BEHAVIOUR [10]
+= OB AND ITS IMPORTANCE [10]
 
 Organizational Behaviour (OB) is the systematic study and careful application of
 knowledge about how individuals and groups act within organizations. In the context
@@ -45,9 +135,7 @@ absenteeism, labor unrest, quality defects, and operational bottlenecks.
 / Drives a Quality Culture: Fosters ownership and accountability among frontline
   workers, making initiatives like TQM and Kaizen work effectively in practice.
 
-#pagebreak()
-
-= HRM [10]
+= FUNCTIONS OF HRM [10]
 
 The functions of Human Resource Management (HRM) are broadly divided into two main
 categories: Managerial Functions (how HR managers run the department and lead people)
@@ -80,8 +168,6 @@ workforce).
 / Separation/Managing Exits: Handling retirements, resignations, layoffs, and
   terminations smoothly with exit interviews and legal compliance.
 
-#pagebreak()
-
 = PERFORMANCE APPRAISAL, TRAINING, INDUSTRIAL RELATIONS, AND COLLECTIVE BARGAINING. [10]
 
 Here is a detailed, exam-oriented breakdown of the Process and Importance of each of
@@ -113,6 +199,7 @@ potential performance against pre-determined job standards.
     - Legal & Administrative Documentation
   ],
 )
+
 == Training (Training & Development)
 
 Training is a structured, short-term educational process through which employees
@@ -137,6 +224,7 @@ effectively.
     - Employee Retention
   ],
 )
+
 == Industrial Relations (IR)
 
 Industrial Relations refers to the complex network of relationships among employers,
@@ -160,6 +248,7 @@ employees, trade unions, and the government within an industrial setting.
     - Smooth Change Implementation
   ],
 )
+
 == Collective Bargaining
 
 Collective Bargaining is a formal negotiation process between management and union
@@ -184,8 +273,6 @@ hours, benefits, and working conditions.
     - Predictability & Stability
   ],
 )
-#pagebreak()
-
 
 = RECRUITMENT VS. SELECTION [5]
 
@@ -259,8 +346,6 @@ the best person out of a number of prospective candidates is called Selection.
     exams],
 )
 
-#pagebreak()
-
 = STEPS OF SELECTION [5]
 
 + / Preliminary Screening: Check basic eligibility; Filters out clearly unqualified
@@ -281,8 +366,6 @@ the best person out of a number of prospective candidates is called Selection.
     certain details that are verified and attested by the candidate. It is a document
     that may be beneficial in the future. It is also important to prepare a contract
     of employment.
-
-#pagebreak()
 
 = MOTIVATION [10]
 
@@ -410,4 +493,3 @@ completely separate sets of factors:
   increased responsibility, career advancement, and opportunities for personal
   growth.
 
-#pagebreak()

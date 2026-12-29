@@ -2,6 +2,22 @@
 // #show: template.with("Title")
 
 #let template(title, depth: 2, body) = {
+  let to-string(it) = {
+    if type(it) == str {
+      it
+    } else if type(it) != content {
+      str(it)
+    } else if it.has("text") {
+      it.text
+    } else if it.has("children") {
+      it.children.map(to-string).join()
+    } else if it.has("body") {
+      to-string(it.body)
+    } else if it == [ ] {
+      " "
+    }
+  }
+
   set page(height: auto)
   // not needed since we dont break on pages
   // show table: set block(breakable: false)
@@ -13,6 +29,16 @@
   set math.mat(delim: "[")
 
   show link: it => text(fill: blue, underline(it))
+
+  show heading.where(level: 1): it => if (
+    to-string(it.body).match(regex("[a-z]")) != none
+  ) {
+    it
+  } else {
+    pagebreak()
+    it
+  }
+
   show raw: it => {
     if it.block {
       block(
@@ -82,3 +108,6 @@
     ))
   }
 }
+
+
+

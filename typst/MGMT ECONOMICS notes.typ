@@ -47,8 +47,6 @@ analysis, moving averages, trends and econometric models.
   ],
 )
 
-#pagebreak()
-
 = FACTORS OF PRODUCTION [5]
 
 Factors of production are resources used to produce goods and services. Land includes
@@ -95,63 +93,76 @@ reward is profit.
   and shipping. Managing cycle time and lead time directly affects costs, inventory,
   and a firm's ability to meet market demand.
 
-#pagebreak()
+= QUANTITY DEMANDED TO A CHANGE [5]
 
-= QUANTITY DEMANDED TO A CHANGE [TODO][5]
+Change in Quantity Demanded vs. Change in Demand
 
-#pagebreak()
+In economics, a change in quantity demanded refers to a change in the specific amount
+of a product buyers are willing and able to purchase solely because of a change in
+that product's own price, holding all other determinants constant. Managers and exam
+answers distinguish this carefully from a change in demand, which occurs when
+non-price factors alter buying behavior at every price level.
 
-= NATURE & SIGNIFICANCE OF ECONOMICS IN ENGINEERING & TECHNOLOGY [TODO][10]
+1. Change in Quantity Demanded (Movement Along the Curve)
+  / Meaning: Occurs when the price of the product rises or falls while income,
+    tastes, prices of related goods, and expectations remain unchanged (ceteris
+    paribus). It appears as a movement from one point to another along a single
+    demand curve—an extension (expansion) of quantity demanded when price drops, or a
+    contraction of quantity demanded when price rises.
+  / Example: If a bakery lowers the price of a croissant from $\$4$ to $\$3$ and
+    daily sales at that same price point rise from $120$ to $160$ units with no other
+    market changes, that is an extension in quantity demanded (a downward movement
+    along the existing demand curve).
+2. Change in Demand (Shift of the Curve)
+  / Meaning: Occurs when a factor other than the product's own price changes— such as
+    consumer income, tastes and preferences, prices of substitutes or complements,
+    population, or expectations—shifting the entire demand curve outward (increase in
+    demand) or inward (decrease in demand).
+  / Example: If consumer income rises or a viral health trend boosts interest in
+    plant-based snacks so buyers purchase more at every price level, the entire
+    demand curve shifts rightward (increase in demand).
+
+== Two Purposes of Making This Distinction
+
+1. Separates Price Effects from Market Shifts: Helps managers tell whether a sales
+  jump came from a temporary price cut/discount or from a lasting rise in underlying
+  customer demand.
+2. Guides Pricing and Capacity Decisions: Prevents misreading a price-driven volume
+  spike as permanent market expansion when planning inventory, promotions, or
+  production capacity.
+
+= NATURE & SIGNIFICANCE OF ECONOMICS IN ENGINEERING & TECHNOLOGY [10]
 
 In engineering and technology, economics provides the practical framework for turning
 technically feasible ideas into financially viable, sustainable, and impactful
 solutions. While engineering focuses on what is physically possible, economics
 answers what is worth building given limited resources, budgets, and time.
 
-== Nature of Engineering Economics
-
-/ Applied and Decision-Oriented: Unlike pure economic theory, engineering economics
-  is hands-on. It uses quantitative tools (like Break-Even Analysis, Present Worth
-  Analysis, and Cost-Benefit Analysis) to choose between real-world technical
-  alternatives (eg: repairing an old machine vs. buying a new automated one).
-/ Resource-Constrained (Scarcity): Every technical project operates under limits
-  capital, raw materials, energy, skilled labor, and deadlines. Economics helps
-  engineers allocate these scarce resources efficiently.
-/ Forward-Looking: Engineering decisions involve long-term assets (factories,
-  software platforms, bridges, power grids). Economics evaluates future cash flows,
-  maintenance costs, depreciation, and the time value of money rather than looking
-  only at upfront price tags.
-/ Multidisciplinary Bridge: It connects technical design with finance, management,
-  operations, and market demand, ensuring engineers understand the business
-  consequences of their design choices.
-/ Dynamic and Risk-Aware: Technology evolves rapidly and markets shift. Engineering
-  economics incorporates forecasting, sensitivity analysis, and risk assessment to
-  account for uncertainty in costs, demand, and obsolescence.
+Every technical project operates under limits money, time, materials, labour, energy,
+and capacity. Economics helps engineers allocate these scarce resources efficiently.
 
 == Significance in Engineering & Technology
 
-/ Evaluating Project Feasibility: Before committing capital to a new product, plant,
-  or IT infrastructure, economic analysis tests whether the expected returns outweigh
-  the costs over the project's lifespan.
-/ Optimizing Design vs. Cost: Engineers constantly face trade-offs such as choosing
-  between a lighter, more expensive material and a heavier, cheaper one, or balancing
-  software performance against cloud hosting costs. Economics quantifies these
-  trade-offs to find the optimal value-to-cost ratio.
-/ Managing Costs and Budgets: Through tools like Economic Order Quantity (EOQ),
-  budgetary control, and life-cycle costing, engineers minimize waste in
-  manufacturing, supply chains, and operations.
-/ Supporting Innovation and R&D Decisions: Not every breakthrough invention succeeds
-  commercially. Economic principles help tech companies prioritize R&D projects that
-  solve real market demand and can be scaled affordably.
-/ Pricing and Competitiveness: Understanding production costs, demand elasticity, and
-  market structure helps engineering-driven firms price their products competitively
-  while maintaining healthy profit margins.
-/ Sustainability and Public Policy: For large-scale infrastructure and energy
-  projects, Cost-Benefit Analysis helps weigh long-term environmental, social, and
-  economic impacts guiding smarter decisions on renewable energy, transit systems,
-  and green manufacturing.
-
-#pagebreak()
+/ Cost estimation: Sets project budgets and control baselines.
+/ Cost-benefit analysis: Weighs total financial and non-monetary gains against
+  life-cycle costs.
+/ Project appraisal: Evaluates overall viability and return (NPV, IRR) before
+  funding.
+/ Replacement decisions: Identifies the optimal time to upgrade aging assets.
+/ Depreciation: Allocates an asset's purchase cost across its useful life.
+/ Demand forecasting: Predicts future requirements to size systems and capacity
+  accurately.
+/ Pricing: Balances design and production costs against market value to ensure
+  margins.
+/ Resource allocation: Distributes finite capital, labor, and materials for maximum
+  output.
+/ Inventory: Minimizes holding and storage costs without risking operational
+  stockouts.
+/ Productivity: Measures how efficiently inputs convert into useful technical output.
+/ Energy economics: Balances energy capital costs against efficiency, reliability,
+  and sustainability.
+/ Technology investment: Evaluates the risk, scalability, and long-term return of new
+  innovations.
 
 = DEMAND ELASTICITY [5/10]
 
@@ -210,8 +221,6 @@ $
   ),
 )
 
-#pagebreak()
-
 = COST-BENEFIT ANALYSIS (CBA) [5/10]
 
 Cost-Benefit Analysis (CBA) is a systematic process used to evaluate the strengths
@@ -241,8 +250,6 @@ This is dependent on correct assesment of the costs like:
   deliver the highest return per dollar spent.
 / Early Risk Visibility: Forces decision-makers to identify hidden, indirect, or
   long-term costs before committing funds.
-
-#pagebreak()
 
 = PRESENT WORTH ANALYSIS [5/10]
 
@@ -277,9 +284,7 @@ $ P W = - C_0 + sum_(t = 1)^n frac(C F_t, (1 + i)^t) $
 / Multiple Mutually Exclusive Projects (equal lifespans): Choose the alternative with
   the highest positive PW.
 
-#pagebreak()
-
-= BREAK EVEN POINT [5/10]
+= BREAK EVEN POINT [REPEAT][5/10]
 
 #img("assets/bep.svg")
 
@@ -317,9 +322,7 @@ $
 / Goal Setting: Gives sales teams a concrete minimum target required to keep
   operations sustainable.
 
-#pagebreak()
-
-= BUDGETING  CONTROL [5/10]
+= BUDGETING CONTROL [5/10]
 
 Budgetary control refers to the process of planning, controlling, and monitoring the
 organization's revenue and expenses to ensure that they align with the budget. It
@@ -360,8 +363,6 @@ The process usually follows four repeating steps:
     - Estimates Can Be Wrong
   ],
 )
-
-#pagebreak()
 
 = ECONOMIC ORDER QUANTITY (EOQ) [5]
 
@@ -407,6 +408,44 @@ Where:
 - $S$ = Ordering cost per order (fixed cost each time an order is placed)
 - $H$ = Holding cost per unit per year (cost to store one unit for a year)
 
-#pagebreak()
+= PURPOSE OF EOQ & SELECTIVE INVENTORY CONTROL TECHNIQUES
+
+= ABC & VED INVENTORY ANALYSIS [5]
+
+== ABC
+ABC analysis classifies inventory items based on their annual consumption value
+(annual usage quantity multiplied by unit cost), typically following the Pareto
+principle (a small share of items accounts for most of the value).
+/ A Items: High value, low volume (e.g., microprocessors or main chassis parts in an
+  electronics plant).
+/ B Items: Moderate value, moderate volume (e.g., standard cables or secondary
+  sub-assemblies).
+/ C Items: Low value, high volume (e.g., packaging tape, washers, or routine
+  fasteners).
+
+/ Purposes:
+  1. Focuses Managerial Control on High-Value Stock: Concentrates close tracking,
+    accurate forecasting, and tight cost monitoring on A items where financial impact
+    is greatest.
+  2. Simplifies Routine Inventory Handling: Allows low-cost C items to be managed
+    with simpler rules so time and administrative effort match their monetary
+    importance.
+
+== VED Analysis
+
+VED analysis classifies inventory items according to their operational
+criticality—how severely a shortage disrupts operations, safety, or service delivery.
+/ Vital (V): Items whose shortage halts operations or threatens safety (e.g.,
+  critical turbine bearings in a power plant or essential medicines in a hospital).
+/ Essential (E): Items whose shortage lowers efficiency or causes delays without
+  stopping core work immediately (e.g., standard filters or spare belts).
+/ Desirable (D): Items whose short-term shortage causes minor inconvenience without
+  disrupting key operations (e.g., extra stationery or non-urgent packaging items).
+
+/ Purposes:
+  1. Protects Critical Operations from Downtime: Ensures Vital items receive priority
+    availability and safety stock even if their unit cost is low.
+  2. Guides Risk-Based Stock Allocation: Helps managers weigh operational disruption
+    risk alongside cost so critical items are not under-stocked.
 
 #lorem(200)
