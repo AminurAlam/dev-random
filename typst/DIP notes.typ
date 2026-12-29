@@ -25,8 +25,9 @@
 + Wavelets and Multiresolution Processing
 + Compression
 + Morphological processing
++ Segmentation
++ Object Recognition
 + Representation and Description
-+ Recognition
 
 #pagebreak()
 
@@ -148,23 +149,36 @@ Let $V$ be the set of intensity values
 
 = OPERATIONS
 
-/ sum: $f(x,y) + g(x,y)$
-/ difference: $f(x,y) – g(x,y)$
-/ product: $f(x,y) times g(x,y)$
-/ division: $f(x,y) div g(x,y)$ #v(10pt)
-/ array product: $mat(
-    a_(1 1) b_(1 1), dots, a_(1n) b_(1n);
-    dots.v, dots.down, dots.v;
-    a_(m 1) b_(m 1), dots, a_(m n) b_(m n)
-  )$
-  #v(10pt)
-/ matrix product: $mat(
-    a_(1 1) b_(1 1) + a_(2 1) b_(2 1), dots;
-    dots.v, dots.down;
-  )$
-/ $A union B$: $= { max(a, b) | a in A, b in B }$
+#grid(
+  columns: 2,
+  gutter: 140pt,
+  [
+    / sum: \ $f(x,y) + g(x,y)$
+    / difference: \ $f(x,y) – g(x,y)$
+    / product: \ $f(x,y) times g(x,y)$
+    / division: \ $f(x,y) div g(x,y)$ #v(10pt)
+  ],
 
-#pagebreak()
+  [
+    / array product: \
+
+      $mat(
+        a_(1 1) b_(1 1), dots, a_(1n) b_(1n);
+        dots.v, dots.down, dots.v;
+        a_(m 1) b_(m 1), dots, a_(m n) b_(m n)
+      )$
+
+    / matrix product: \
+
+      $mat(
+        a_(1 1) b_(1 1) + a_(2 1) b_(2 1), dots;
+        dots.v, dots.down;
+      )$
+
+    / $A union B$: \
+      ${ max(a, b) | a in A, b in B }$
+  ],
+)#pagebreak()
 
 = INTENSITY TRANSFORMATION
 
@@ -321,10 +335,10 @@ $f(x,y)$, where $(x,y)$ are spatial coordinates and $f$ is the brightness or col
 value at that exact point. Operations modify pixel values directly using either
 single-pixel formulas or local neighborhoods (kernels).
 
-/ Point operations: Adjust pixels individually based on intensity alone (e.g.,
+/ Point operations: Adjust pixels individually based on intensity alone (eg:
   brightness adjustment, contrast stretching, gamma correction, thresholding).
 / Neighborhood (spatial filtering) operations: Slide a small matrix (kernel) across
-  the image and compute a weighted sum of neighboring pixels (e.g., Gaussian blur,
+  the image and compute a weighted sum of neighboring pixels (eg: Gaussian blur,
   median filtering for salt-and-pepper noise, Sobel edge detection).
 / Mathematical form: $g(x,y)= T[f(x,y)]$, where $T$ is an operator defined over a
   neighborhood of $(x,y)$.
@@ -477,7 +491,7 @@ before multiplying.
 
   [Impulse (Salt-and-Pepper) Noise],
   [Smears spikes into surrounding pixels],
-  [Removes outliers cleanly (e.g., median filter)],
+  [Removes outliers cleanly (eg: median filter)],
 
   [Computational Cost],
   [Fast (separable kernels, FFT acceleration)],
@@ -755,7 +769,7 @@ can highlight prominent object contours.
     F(u) & = sum_(x = 0)^(M - 1) f(x) e^(-i 2 pi (u x)/M) \
     f(x) & = 1/M sum_(u = 0)^(M - 1) F(u) e^(i 2 pi (u x)/M) \
     F(u,v) & = sum_(x = 0)^(M - 1) sum_(y = 0)^(N - 1) f(x,y) e^(-i 2 pi ((u x)/M + (v y)/N) ) \
-    F(u,v) & = 1/(M N) sum_(u = 0)^(M - 1) sum_(v = 0)^(N - 1) F(u,v) e^(i 2 pi ((u x)/M + (v y)/N) ) \
+    f(x,y) & = 1/(M N) sum_(u = 0)^(M - 1) sum_(v = 0)^(N - 1) F(u,v) e^(i 2 pi ((u x)/M + (v y)/N) ) \
   $
 
 #pagebreak()
@@ -1323,10 +1337,12 @@ faster to compute.
 
 = IMAGE COLORS MODELS [TODO]
 
-- RGB
-- CMY
-- HSL
-- LAB/CLH
+#text(weight: "bold")[
+  - #text(red)[R]#text(green)[G]#text(blue)[B]
+  - #text(blue)[C]#text(rgb("#ec008c"))[M]#text(yellow)[Y]#text(black)[K]
+  - HSL/HSV
+  - LAB/LCH
+]
 
 #pagebreak()
 
