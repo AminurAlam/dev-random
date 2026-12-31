@@ -1,245 +1,51 @@
-// #import "@preview/catppuccin:1.0.1": catppuccin, flavors
-// #show: catppuccin.with(flavors.macchiato)
-#import "@preview/lilaq:0.7.0" as lq
 #import "snippets/note.typ": *
 #show: template.with("MGMT", depth: 1)
 
-// #show strong: it => text(flavors.macchiato.colors.mauve.rgb, it)
-
-= QUE
-
-== 5 Marks Questions
-
-+ Demand & Supply Forecasting & their factors.
-+ Dimensions of Quality for goods & services.
-+ Economic Order Quantity (EOQ): Explain purpose & meaning.
-+ Purpose & Meaning of ABC & VED Inventory Analysis (From Operations & Supply Chain):
-  - Explain meaning & 2 purposes.
-  - ABC Analysis:
-    - Class A: High value, low share of items.
-    - Class B: Moderate value & share.
-    - Class C: Low value, high share.
-  - VED Analysis (Vital, Essential, Desirable):
-    - V (Vital): Items whose absence immediately halts production, breaks equipment,
-      & cannot be substituted. They require high safety stock, continuous monitoring,
-      & backup suppliers.
-    - E (Essential): Items whose absence causes noticeable inefficiency, temporary
-      slowdown, or higher repair cost, though operations can keep running for a short
-      time. They require moderate safety stock & regular review.
-    - D (Desirable): Items whose absence causes little to no immediate disruption;
-      operations continue normally while waiting for replenishments. They need
-      minimal safety stock & can be ordered as needed.
-+ Factors of Production (Explain the factors if it is of 5 marks).
-+ Break-even Point.
-+ Quantity demanded to a change
-+ Recruitment & Selection: Differences.
-+ Steps of the Selection Process.
-+ Maslow's Theory.
-+ Difference between Mass, Batch & Project Production: Definition, examples, & 4
-  differences.
-+ Selling & Marketing: Differences.
-+ 4 Elements of the Marketing Mix.
-
-== 10 Marks Questions (Around 3 pages)
-
-+ Nature & Significance of Economics in Engineering & Technology.
-+ Explain Demand Elasticity, Cost-Benefit Analysis, Present Worth Analysis,
-  Break-Even Analysis, & Budgetary Control.
-+ Major Functions of Management.
-+ Importance of Organizational Behaviour (All theories).
-+ Motivation (All theories).
-  - Tip: Make a comparison chart if asked for all Motivation Theories.
-+ Functions of HRM.
-+ Process & Importance of: Performance Appraisal, Training, Industrial Relations, and
-  Collective Bargaining.
-  - Note: Write 2 points of importance & don't explain the process if asked alongside
-    HRM.
-+ TQM (Total Quality Management): Principles, benefits, & criticism (5 marks).
-  - Explain how Control Charts, Acceptance Sampling, & Quality Circles contribute to
-    quality improvement (5 marks).
-+ Production Management (All theories).
-+ Marketing Mix & its approaches.
-+ SWOT Analysis, BCG Matrix, & McKinsey Matrix: Include diagrams & matrices.
-+ Explain the purpose of EOQ and Selective Inventory Control Techniques.
+#import "@preview/lilaq:0.7.0" as lq
 
 #{
   show heading: none
   heading[GROUP OB]
 }
 
-= MAJOR FUNCTIONS OF MANAGEMENT [10]
+#pagebreak()
 
-1. / Introduction (What Management Does ):
-    Management is the process of getting work done efficiently and effectively
-    through and with other people to achieve organizational goals. Across classic
-    management frameworks (such as Henri Fayol's administrative functions and Koontz
-    & O'Donnell's managerial functions), managers carry out five core functions
-    (Planning, Organizing, Staffing, Directing (Leading), and Controlling) while
-    Coordinating runs through all of them to keep efforts aligned. \
-    Rather than happening in rigid isolation, these functions form a continuous
-    cycle: plans guide structure and hiring, leadership mobilizes teams, and controls
-    feed back lessons into future plans.
-+ / Planning:
-    Planning is deciding in advance what is to be done, why it is needed, when and
-    how it will be executed, and who is responsible. It bridges the gap between where
-    an organization currently stands and where it wants to go.
-    / Key Activities: Setting objectives and targets, forecasting demand or market
-      shifts, evaluating alternative courses of action, preparing budgets and
-      schedules, and identifying risks or contingencies.
-    / Importance: Gives clear direction, reduces guesswork and wasted effort, sets
-      benchmarks for control, and forces managers to look ahead rather than merely
-      reacting to crises.
-    / Example: Before a festive retail season, an operations and sales team sets
-      target unit volumes, allocates promotional spend, plans warehouse stock builds,
-      and establishes contingency suppliers in case a shipping route is delayed.
-+ / Organizing:
-    Organizing involves establishing the structure of roles, responsibilities,
-    authority relationships, and resource allocations needed to carry out the plan
-    smoothly.
-    / Key Activities: Grouping tasks into jobs and departments (functional, product,
-      geographic, or matrix structures), defining reporting lines and span of
-      control, delegating authority alongside accountability, and allocating budgets,
-      equipment, and workspace.
-    / Importance: Prevents overlap and confusion over "who owns what," clarifies
-      decision-making authority, and enables specialist coordination across teams.
-    / Example: A growing SaaS company splits its single engineering team into
-      dedicated squads for Core Platform, Integrations, and Customer Onboarding,
-      assigning clear product and technical leads to each squad.
-+ / Staffing:
-    Staffing focuses on acquiring, deploying, training, appraising, and retaining the
-    right human talent to fill roles across the organization.
-    / Key Activities: Human resource planning, recruitment and selection, onboarding
-      and orientation, training and skill development, performance appraisal,
-      compensation/benefits administration, and career progression or succession
-      planning.
-    / Importance: Even the best strategy and org chart fail without capable, well-
-      matched people; strong staffing improves productivity, morale, and retention
-      while lowering turnover costs.
-    / Example: When opening a new regional distribution center, management forecasts
-      headcount needs, recruits warehouse supervisors and forklift operators, runs
-      safety and WMS (warehouse management system) training, and sets clear shift
-      performance metrics before launch.
-+ / Directing (Leading):
-    Directing (often termed Leading) is the interpersonal function of guiding,
-    influencing, motivating, and communicating with employees so they willingly put
-    forth high effort toward organizational goals.
-    / Key Activities: Leadership and setting direction, motivating staff through
-      financial and non-financial incentives, maintaining clear two-way
-      communication, resolving conflicts, and coaching teams through change.
-    / Importance: Plans and structures remain on paper until people act on them;
-      effective directing turns policies into daily execution, builds trust, and
-      sustains engagement during tough deadlines.
-    / Example: During a tight ERP software rollout, a project manager holds short
-      daily stand-ups to unblock issues quickly, explains why new workflows matter,
-      recognizes overtime problem-solvers, and calms friction between IT and
-      accounting teams.
-+ / Controlling:
-    Controlling is the systematic process of measuring actual performance against
-    planned standards, spotting significant deviations, and taking corrective action.
-    / Key Activities: Establishing performance standards (cost, quality, output,
-      schedule, or financial KPIs), tracking actual results, comparing actuals with
-      targets to spot variances, diagnosing root causes, and correcting operations or
-      revising unrealistic standards.
-    / Importance: Keeps execution on track, protects margins and quality, catches
-      problems early before small defects become major losses, and informs better
-      future planning.
-    / Example: A manufacturing plant tracks daily scrap rates against a $2%$ target.
-      When a shift's scrap jumps to $5%$, the supervisor traces it to a worn die on
-      Press #3, schedules recalibration, and retrains operators on setup checks.
-+ / Coordinating (The Integrating Thread):
-    While often treated alongside or across the core functions, coordinating is the
-    ongoing synchronization of people, departments, and timelines so different parts
-    of the business move in harmony rather than working at cross-purposes.
-    / Example: In launching a new consumer product, R&D finalizes specs, Procurement
-      orders packaging, Production schedules runs, Logistics books freight, and
-      Marketing times ad campaigns, coordination ensures ads do not go live when
-      shelves are still empty.
-+ / Summary & Conclusion:
-    Together, Planning charts the course, Organizing builds the structure, Staffing
-    puts the right people in place, Directing energizes and guides them, and
-    Controlling verifies results and corrects course. Mastery of these interconnected
-    functions allows managers to turn strategic intent into consistent, measurable
-    performance.
-
-= OB AND ITS IMPORTANCE [10]
-
-Organizational Behaviour (OB) is the systematic study and careful application of
-knowledge about how individuals and groups act within organizations. In the context
-of Industrial Management which traditionally focuses on optimizing production
-processes, machinery, supply chains, and operational efficiency OB serves as the
-critical human-centric bridge.
-
-While classical industrial engineering maximizes the efficiency of machines and
-layouts, Organizational Behaviour maximizes the efficiency of the workforce operating
-them. Without understanding human motivation, group dynamics, and leadership, even
-the most technologically advanced manufacturing plant will suffer from high
-absenteeism, labor unrest, quality defects, and operational bottlenecks.
-
-== Importance of OB
-
-/ Enhances Productivity and Efficiency: Applies motivational theories to design
-  incentives and better working conditions, boosting output per labor hour and
-  reducing waste.
-/ Improves Skill Development and Retention: Analyzes job satisfaction and employee
-  perception to lower turnover and absenteeism, keeping a stable, skilled workforce
-  on the floor.
-/ Maintains Industrial Relations: Equips managers with negotiation and
-  conflict-resolution skills to minimize friction with unions, helping prevent
-  strikes and slowdowns.
-/ Enables Smooth Change Management: Uses frameworks like Lewin's and Kotter's models
-  to reduce worker resistance and secure buy-in during automation, ERP, or process
-  upgrades.
-/ Strengthens Teamwork: Applies group dynamics to build cohesive cross-functional
-  teams, improve coordination across departments, and break down operational silos.
-/ Develops Adaptive Leadership: Helps supervisors shift from rigid, autocratic styles
-  to situational or transformational leadership suited to modern shop-floor teams.
-/ Promotes Safety and Reduces Stress: Cultivates a strong safety culture where
-  workers feel comfortable reporting hazards, lowering fatigue, accident rates, and
-  downtime.
-/ Improves Communication and Decision-Making: Identifies barriers (like filtering or
-  groupthink) so operational data flows accurately between the shop floor and
-  management, reducing rework.
-/ Drives a Quality Culture: Fosters ownership and accountability among frontline
-  workers, making initiatives like TQM and Kaizen work effectively in practice.
-
-= FUNCTIONS OF HRM [10]
-
-The functions of Human Resource Management (HRM) are broadly divided into two main
-categories: Managerial Functions (how HR managers run the department and lead people)
-and Operative Functions (the day-to-day activities directly related to managing the
-workforce).
-
-== Managerial Functions
-
-/ Planning: Forecasting manpower needs, identifying skill gaps, and aligning HR goals
-  with business strategy.
-/ Organizing: Structuring the HR department, defining roles, allocating budgets, and
-  setting reporting lines.
-/ Directing: Guiding, motivating, and leading employees through effective
-  communication and supervision.
-/ Controlling: Tracking HR metrics (like turnover and absenteeism) against targets
-  and taking corrective action.
-
-== Operative Functions
-
-/ Hiring: Acquiring talent through job analysis, HR planning, recruitment, selection,
-  placement, and onboarding.
-/ Development: Building capabilities via training, executive development,
-  career/succession planning, and performance appraisals.
-/ Compensation/Reward: Ensuring fair, competitive pay through job evaluation,
-  wage/salary administration, incentives, and benefits.
-/ Protecting & Retaining: Supporting employees via health and safety standards,
-  welfare facilities, and statutory social security.
-/ Integration/Aligning: Building harmony through employee/union relations, grievance
-  redressal, discipline, and engagement.
-/ Separation/Managing Exits: Handling retirements, resignations, layoffs, and
-  terminations smoothly with exit interviews and legal compliance.
+#grid(
+  columns: 3,
+  gutter: 1fr,
+  [= FUNCTIONS Of MANAGEMENT
+    + hire
+    + organize
+    + planning events
+    + assign task
+    + directing/leading/controlling
+    + evaluating
+    + coordinating
+  ],
+  [= FUNCTIONS Of HRM
+    + hire
+    + *Payroll*
+    + organize
+    + planning events
+    + assign task
+    + directing/leading/controlling
+    + evaluating
+    + coordinating
+  ],
+  [= OB And Its IMPORTANCE
+    + hire
+    + satisfaction
+    + conflict resolution
+    + resistance
+    + Culture
+    + teamwork
+    + communication
+    + productivity
+    + safety, stress
+  ],
+)
 
 = PERFORMANCE APPRAISAL, TRAINING, INDUSTRIAL RELATIONS, AND COLLECTIVE BARGAINING. [10]
-
-Here is a detailed, exam-oriented breakdown of the Process and Importance of each of
-the four core HRM & Industrial Management concepts, structured clearly for easy
-revision and scoring high marks in an MBA examination.
 
 == Performance Appraisal
 
@@ -253,17 +59,17 @@ potential performance against pre-determined job standards.
     - Establish Performance Standards
     - Communicate Standards
     - Measure Actual Performance
-    - Compare Actual vs.~Standards
-    - Discuss the Appraisal (Feedback)
+    - Compare Actual vs. Standards
+    - Discuss the Feedback
     - Initiate Corrective Action
   ],
   [
     === Importance
+    - Productivity
+    - encouragement
     - Compensation & Rewards
-    - Training Needs Identification
-    - Career & Succession Planning
-    - Feedback & Motivation
-    - Legal & Administrative Documentation
+    - Gaps in work
+    - Feedback
   ],
 )
 
@@ -415,24 +221,14 @@ the best person out of a number of prospective candidates is called Selection.
 
 = STEPS OF SELECTION [5]
 
-+ / Preliminary Screening: Check basic eligibility; Filters out clearly unqualified
-    resumes
-+ / Selection Test: Measure skills & aptitude; validate practical and cognitive
-    ability
-+ / Employment Interview: Assess fit & communication; Evaluates interpersonal and
-    technical depth
-+ / Reference and Background Checks: Verify claims & integrity; Reduces risk of
-    negligent or dishonest hires
-+ / Selection Decision: the manager makes the decision as to who will be selected
-    among candidates qualifying for that particular job.
-+ / Medical Examination: Confirm physical fitness; Ensures workplace safety
-    compliance
-+ / Job Offer: Formalize employment; Converts finalist into an incoming employee
-+ / Contract of Employment: both the employer and the candidate are required to put
-    into effect certain documents, like an attestation form. Such a form contains
-    certain details that are verified and attested by the candidate. It is a document
-    that may be beneficial in the future. It is also important to prepare a contract
-    of employment.
++ check eligibility
++ check skills
++ check commmunicaton/knnowledge
++ Reference and Background Checks
++ Selection Decision
++ Medical Examination
++ Job Offer
++ Contract of Employment
 
 = MOTIVATION [10]
 
@@ -455,38 +251,15 @@ rewards and opportunities for intrinsic motivation.
 Maslow's Hierarchy of Needs is a foundational motivation theory proposed by
 psychologist Abraham Maslow in 1943. It states that human behavior is driven by five
 distinct levels of needs, typically arranged in a pyramid from the most basic
-survival requirements at the bottom to personal fulfillment at the top.
-
-The core premise is progressive satisfaction: individuals generally seek to fulfill
+survival requirements at the bottom to personal fulfillment at the top. The core
+premise is progressive satisfaction: individuals generally seek to fulfill
 lower-level needs before higher-level needs become primary motivators.
 
-/ Physiological Needs (Basic Survival): Adequate base wages/salary (to afford basic
-  living), reasonable working hours, clean drinking water, canteen facilities, and
-  proper ventilation or rest breaks on the shop floor.
-/ Safety Needs (Security & Protection): Job security (permanent contracts), safe
-  working conditions and protective equipment (PPE), health insurance,
-  pension/provident funds, and transparent grievance policies that protect workers
-  from arbitrary termination.
-/ Love and Belonging Needs (Social Needs): Supportive teamwork, friendly peer
-  relationships, approachable supervisors, collaborative work cultures, employee
-  clubs, and informal social gatherings or team lunches.
-/ Esteem Needs (Recognition & Status): Job titles, promotions, public recognition
-  ("Employee of the Month"), performance-based awards, autonomy over work, and
-  challenging assignments that validate an employee's expertise.
-/ Self-Actualization (Personal Fulfillment): Opportunities for innovation, leadership
-  of strategic projects, continuous learning and upskilling, mentorship roles, and
-  alignment between personal values and organizational mission.
-
-== Key Limitations / Criticisms of Maslow's Hierarchy
-
-/ Lack of Rigid Progression: In reality, needs do not always follow a strict
-  bottom-to-top sequence; some individuals pursue esteem or creative passion even
-  while sacrificing basic comfort.
-/ Cultural Bias: The theory largely reflects individualistic Western values; in
-  collectivist cultures, social belonging often ranks higher than individual
-  self-actualization.
-/ Individual Differences: Different employees prioritize different needs depending on
-  their career stage, age, and personal circumstances.
+/ Physiological Needs: Basic Survival
+/ Safety Needs: Security & Protection
+/ Love and Belonging Needs: Social Needs
+/ Esteem Needs: Recognition & Status
+/ Self-Actualization: Personal Fulfillment
 
 == Alderfer's ERG Theory [5]
 
@@ -505,7 +278,7 @@ hierarchy depending on their circumstances.
   within a department or union.
 / Growth Needs (G): Challenging assignments, skill development, leadership
   opportunities, autonomy over decision-making, and involvement in process
-  improvements (like Kaizen or innovation projects).
+  improvements.
 
 == ERG's Key Mechanisms
 
@@ -711,7 +484,7 @@ and capacity. Economics helps engineers allocate these scarce resources efficien
 / Cost estimation: Sets project budgets and control baselines.
 / Cost-benefit analysis: Weighs total financial and non-monetary gains against
   life-cycle costs.
-/ Project appraisal: Evaluates overall viability and return (NPV, IRR) before
+/ Project viability: Evaluates overall viability and return (NPV, IRR) before
   funding.
 / Replacement decisions: Identifies the optimal time to upgrade aging assets.
 / Depreciation: Allocates an asset's purchase cost across its useful life.
@@ -752,7 +525,8 @@ For example, if the price elasticity of the demand of a good is −2, then a 10%
 increase in price will cause the quantity demanded to fall by 20%.
 
 $
-  "Elasticity of Demand" (epsilon) = "% change in quantity Q" / "% change in price P"
+  "Elasticity of Demand" (epsilon) & = "% change in quantity Q" / "% change in price P" \
+  & = (Delta Q slash Q_0) / (Delta P slash P_0)
 $
 
 / Perfectly Elastic Demand: situation where the demand is infinite at the prevailing
@@ -1043,6 +817,21 @@ only hold in some situations.
   - Preventing Both Overstocking and Stockouts
   - Optimizing Warehouse Space and Operations
   - Replacing Guesswork with Objective Benchmarks
+
+/ Numerical:
+  #table(
+    columns: (30%, auto),
+    inset: 20pt,
+    [EOQ], $ "EOQ" & = sqrt((2 D S)/H) $,
+    [Num of Orders per Year ($N$)], $ N = D / "EOQ" $,
+    [Time Between Two Consecutive Orders ($T$)], $ T = frac(360 "days", N) $,
+    [Annual Purchase Cost], $ D times P $,
+    [Annual Ordering Cost],
+    $ "No of orders" times "cost of order" = D / "EOQ" times S $,
+
+    [Annual Holding (Carrying) Cost], $ "EOQ" / 2 times H $,
+    [Total Cost], $ (D times P) + (D / "EOQ" times S) + ("EOQ" / 2 times H) $,
+  )
 
 == ABC
 
@@ -1532,7 +1321,7 @@ marketing aligns all four elements with customer needs and positioning.
 
 = STP [TODO]
 
-= SWOT Analysis [5/10]
+= SWOT ANALYSIS [5/10]
 
 SWOT analysis is a strategic planning framework used to evaluate the Strengths,
 Weaknesses, Opportunities, and Threats facing a business, project, or even an

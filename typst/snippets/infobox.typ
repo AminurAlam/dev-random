@@ -37,19 +37,21 @@
   lorem(30),
 )
 
-#infobox[#lorem(30)]
+#infobox(lorem(30))
 
 #let todo(heading, body) = block(
   above: 2em,
   stroke: gray,
   width: 100%,
   inset: 14pt,
-)[
-  #place(
-    dy: -6pt - 14pt,
-    block(fill: white, inset: 2pt, text(1.2em, heading)),
-  )
-  #body
-]
+  [
+    #place(dy: -6pt - 14pt, block(
+      fill: white,
+      inset: 2pt,
+      text(1.2em, heading),
+    ))
+    #body
+  ],
+)
 
 #todo("HELLO WOLRLD", lorem(50))

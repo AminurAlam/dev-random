@@ -1,4 +1,4 @@
-#import "@preview/catppuccin:1.0.1": catppuccin, flavors
+#import "@preview/catppuccin:1.1.0": catppuccin, flavors
 
 #show: catppuccin.with(flavors.macchiato)
 

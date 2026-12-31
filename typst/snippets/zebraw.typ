@@ -1,6 +1,6 @@
 // https://typst.app/universe/package/zebraw/
 
-#import "@preview/zebraw:0.5.5": *
+#import "@preview/zebraw:0.6.3": *
 
 #zebraw(
   lang: true,
@@ -18,7 +18,7 @@
   lang: false,
   numbering-separator: true,
   raw(
-    read("code.typ", encoding: "utf8"),
+    read("zebraw.typ", encoding: "utf8"),
     lang: "typ",
     block: true,
     tab-size: 2,

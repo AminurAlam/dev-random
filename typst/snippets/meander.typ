@@ -1,5 +1,5 @@
 https://typst.app/universe/package/meander/ \
-#import "@preview/meander:0.3.0"
+#import "@preview/meander:0.4.6"
 
 #let img1 = box(width: 7cm, height: 7cm, fill: orange)
 #let img2 = box(width: 5cm, height: 3cm, fill: blue)

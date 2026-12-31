@@ -1,5 +1,5 @@
 https://typst.app/universe/package/tdtr
-#import "@preview/tdtr:0.4.3": *
+#import "@preview/tdtr:0.6.1": *
 
 #tidy-tree-graph()[
   - $integral_0^infinity e^(-x) dif x = 1$
